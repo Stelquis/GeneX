@@ -1,0 +1,28 @@
+# =========================================================
+# DeepMethyGene Python 依赖
+# =========================================================
+#
+# 本文件列出 DeepMethyGene 项目实际需要的 Python 包。
+# Dockerfile 中通过 uv pip 安装，使用 CPU 版 torch。
+# 当前已安装版本见注释。
+
+# 深度学习框架 (Dockerfile: pip install torch --index-url https://download.pytorch.org/whl/cpu)
+torch>=2.0.0        # 实际: 2.12.0+cpu
+
+# 数据处理与分析
+pandas>=1.5.0       # 实际: 3.0.3
+numpy>=1.23.0       # 实际: 2.4.5
+scipy>=1.9.0        # 实际: 1.17.1
+
+# 机器学习
+scikit-learn>=1.2.0 # 实际: 1.8.0
+
+# 进度条
+tqdm>=4.65.0        # 实际: 4.67.3
+
+# =========================================================
+# 说明
+# =========================================================
+# - torchvision/torchaudio 不需要 (模型代码未引用)
+# - cascade_forest 使用项目内置实现 (Model/cascade_forest.py)
+# - 完整安装: uv pip install -r requirements.txt

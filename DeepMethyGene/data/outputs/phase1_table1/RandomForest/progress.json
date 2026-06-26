@@ -1,0 +1,15 @@
+{
+  "experiment": "RandomForest",
+  "cancer": "BRCA",
+  "outer_n_jobs": 16,
+  "rf_internal_n_jobs": 1,
+  "updated_at": "2026-05-22T17:10:12",
+  "stage": "completed",
+  "n_genes_total": 13982,
+  "n_genes_completed": 13979,
+  "n_genes_failed": 3,
+  "genes_processed": 13982,
+  "genes_completed": 13979,
+  "mean_r2": 0.3285,
+  "wall_clock_hours": 0.24
+}

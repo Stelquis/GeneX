@@ -1,0 +1,14 @@
+{
+  "experiment": "SVM",
+  "cancer": "BRCA",
+  "n_jobs": 16,
+  "updated_at": "2026-05-21T17:50:12",
+  "stage": "completed",
+  "n_genes_total": 13979,
+  "n_genes_completed": 13979,
+  "n_genes_failed": 0,
+  "genes_processed": 13979,
+  "genes_completed": 13979,
+  "mean_r2": 0.3268,
+  "wall_clock_hours": 2.63
+}

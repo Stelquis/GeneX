@@ -1,0 +1,18 @@
+{
+  "experiment": "DeepMethyGene",
+  "cancer": "LUAD",
+  "figure": "Fig 2B",
+  "gene_list": "gene_list_PLUS.csv",
+  "n_genes_total": 140,
+  "n_genes_completed": 137,
+  "mean_r2": 0.3753,
+  "median_r2": 0.3250,
+  "std_r2": 0.2077,
+  "max_r2": 0.8540,
+  "min_r2": 0.0347,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "device": "NVIDIA L40 (GPU OOM → CPU fallback for some genes)",
+  "date_completed": "2026-05-24",
+  "assignee": "D",
+  "notes": "PLUS gene list subset (140 genes, 137 completed, 3 pending). GPU OOM triggered automatic CPU fallback due to zombie processes occupying ~37 GiB. Contains 10 duplicate entries cleaned from predictions.tsv."
+}

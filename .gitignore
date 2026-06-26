@@ -1,0 +1,64 @@
+# =========================================================
+# Python
+# =========================================================
+__pycache__/
+*.pyc
+*.pyo
+
+# =========================================================
+# MoleculeFormer 实验中间产物
+# =========================================================
+
+# =========================================================
+# R 临时文件
+# =========================================================
+.Rhistory
+.RData
+.Rproj.user/
+
+*.pt
+
+# =========================================================
+# LaTeX 编译中间文件
+# =========================================================
+*.aux
+# *.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+/workspace/P34/report/demo.log
+/workspace/MoleculeFormer/report/demo.log
+
+# =========================================================
+# DeepMethyGene 实验中间产物 (断点续跑的 partial chunks)
+# =========================================================
+**/partial/
+# **/progress.json
+DeepMethyGene/data/outputs/phase1_table1/DeepMethyGene/model
+DeepMethyGene/data/outputs/phase1_table1/NoConvLayer/model
+DeepMethyGene/data/outputs/phase3_normal/BRCA_normal/model
+
+DeepMethyGene/data/Cancer_Data/BRCA
+DeepMethyGene/data/Cancer_Data/COAD
+DeepMethyGene/data/Cancer_Data/GBM
+DeepMethyGene/data/Cancer_Data/LUAD
+
+DeepMethyGene/data/outputs/phase3_cross_dataset/LUAD/model
+DeepMethyGene/data/outputs/phase3_cross_dataset/COAD/model
+DeepMethyGene/data/outputs/phase3_cross_dataset/GBM/model
+
+DeepMethyGene/data/Simplify/*.tsv
+DeepMethyGene/data/Simplify/*.json
+
+DeepMethyGene/data/Cancer_Data/Homo_sapiens.gene_info
+
+DeepMethyGene/data/gene_list_PLUS.csv

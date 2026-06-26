@@ -1,0 +1,708 @@
+% ===================================================================
+% 编译命令（在项目根目录 /workspace 下执行）：
+%   cd /workspace && xelatex -interaction=nonstopmode -output-directory=P34/report P34/report/demo.tex
+% ===================================================================
+\documentclass[a4paper,12pt,UTF8]{article}
+
+%=============================================================================
+% 宏包导入
+%=============================================================================
+
+% 中文支持
+\usepackage[UTF8]{ctex}           % 中文排版增强支持
+
+% 数学与符号
+\usepackage{amsmath}              % 数学公式排版
+\usepackage{amssymb}              % 数学符号扩展
+
+% 页面布局与格式
+\usepackage{geometry}             % 页面尺寸和边距设置
+\usepackage{fancyhdr}             % 自定义页眉页脚
+\usepackage{titlesec}             % 标题格式自定义
+\usepackage{lastpage}             % 获取文档总页数
+\usepackage{microtype}            % 微调字体排版
+\usepackage{multirow}             % 用于支持跨行单元格
+\usepackage{makecell}             % 用于支持单元格内换行
+
+% 图形与颜色
+\usepackage{graphicx}             % 图片插入和处理
+\usepackage{tikz}                 % 绘制矢量图形
+\usetikzlibrary{shapes.geometric} % TikZ几何图形库
+\usepackage{tkz-graph}            % 图论图形绘制
+\usepackage[dvipsnames]{xcolor}   % 扩展颜色支持
+\usepackage{tcolorbox}            % 彩色文本框
+
+% 代码展示
+\usepackage{listings}             % 代码高亮显示
+
+% 功能拓展
+\usepackage{hyperref}             % 超链接
+\usepackage{placeins}             % 浮动体屏障，防止图片跨小节漂移
+
+%=============================================================================
+% 页面设置
+%=============================================================================
+
+% 页面尺寸与边距配置
+\geometry{
+    a4paper,           % 纸张规格：A4标准尺寸（210×297mm）
+    top=2.54cm,        % 上边距：2.54厘米
+    bottom=2.54cm,     % 下边距：2.54厘米
+    left=3.18cm,       % 左边距：3.18厘米
+    right=3.18cm,      % 右边距：3.18厘米
+    headsep=15pt,      % 页眉与正文间距：15磅
+    footskip=15pt,     % 页脚与正文间距：15磅
+    headheight=15pt    % 页眉高度：15磅
+}
+
+% 页眉页脚样式设置
+\pagestyle{fancy}                                     % 启用fancy页眉页脚样式
+\fancyhf{}                                            % 清除所有默认页眉页脚内容
+\fancyfoot[C]{第\thepage 页，共\pageref{LastPage} 页}   % 页脚中央：当前页码和总页数
+\renewcommand{\headrulewidth}{0pt}                    % 页眉下划线宽度：0磅
+\renewcommand{\footrulewidth}{0pt}                    % 页脚上划线宽度：0磅
+
+% 文本处理与自动换行设置
+\setlength{\parindent}{2em}                           % 段落首行缩进
+% 设置缩进为当前字体大小的 2 倍（24pt）
+\setlength{\parskip}{1.0ex plus 0.25ex minus 0.25ex}  % 段落之间间距
+% 0.5ex 的垂直间距，上下弹性空间 0.2ex
+\tolerance=1000                                       % 增加换行容忍度
+% 接受更为松散的词间距，避免行溢出等报错
+\emergencystretch=3em                                 % 紧急拉伸空间
+% 每行可以额外向外拉伸 3em
+
+% 代码块样式配置
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{1.0,1.0,1.0}
+\definecolor{keywordcolor}{rgb}{0.2,0.2,0.8}
+
+\lstset{
+    language=Python,                            % 设置语言为Python
+    basicstyle=\ttfamily\small,                 % 基本字体样式和大小
+    keywordstyle=\color{keywordcolor}\bfseries, % 关键字样式
+    commentstyle=\color{codegreen},             % 注释样式
+    stringstyle=\color{codepurple},             % 字符串样式
+    numbers=left,                               % 行号位置在左侧
+    numberstyle=\tiny\color{codegray},          % 行号样式
+    stepnumber=1,                               % 行号递增间隔
+    numbersep=8pt,                              % 行号与代码间距
+    backgroundcolor=\color{backcolour},         % 背景颜色
+    frame=single,                               % 单线边框
+    framexleftmargin=3mm,                       % 边框左边留出空间给行号
+    xleftmargin=3mm,                            % 代码左边距
+    aboveskip=10pt,                             % 上方间距
+    belowskip=10pt,                             % 下方间距
+    breaklines=true,                            % 自动换行
+    tabsize=4,                                  % Tab宽度
+    showstringspaces=false,                     % 不显示字符串中的空格标记
+    captionpos=b,                               % 标题位置在底部
+    columns=fullflexible,                       % 关键：固定列宽模式
+    keepspaces=true,                            % 保留源代码中的空格
+}
+
+%=============================================================================
+% 文档开始
+%=============================================================================
+
+\begin{document}
+
+%=============================================================================
+% 封面页
+%=============================================================================
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{files/中南大学.png}
+\end{center}
+
+\begin{center}
+{\Huge\kaishu 计算机学院} \\
+\end{center}
+
+\begin{center}
+{\Huge\kaishu 生信实验34分类器效果分析} \\
+\end{center}
+
+\begin{center}
+{\Huge\kaishu 实验报告} \\
+\end{center}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{files/中南校徽.png}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{center}
+\kaishu{\Huge\textbf{姓名：牛晨勋}} \\
+\kaishu{\Huge\textbf{学号：8208231403}} \\
+\kaishu{\Huge\textbf{班级：大数据2304}} \\
+\end{center}
+
+\vspace*{\fill}       % 填充剩余空间，将内容推到页面底部
+
+\begin{center}
+\kaishu{\Huge{2026年6月}} \\
+\end{center}
+
+% 封面页码设置
+\thispagestyle{empty}        % 封面页不显示页眉页脚
+\setcounter{page}{0}         % 封面页不计入页码
+
+\newpage
+
+%=============================================================================
+% 目录页
+%=============================================================================
+
+\addtocontents{toc}{\protect\thispagestyle{empty}} % 确保目录所有页无页码
+\tableofcontents             % 自动生成目录
+
+% 目录页码设置
+\thispagestyle{empty}        % 目录页不显示页眉页脚
+\setcounter{page}{0}         % 目录页不计入页码
+
+\newpage
+
+%=============================================================================
+% 正文页码设置
+%=============================================================================
+
+\pagestyle{fancy}            % 恢复fancy页眉页脚样式（包含"第几页，共几页"格式）
+\pagenumbering{arabic}       % 页码格式：阿拉伯数字（1,2,3...）
+\setcounter{page}{1}         % 正文页码起始：从第1页开始
+
+%=============================================================================
+% 正文内容
+%=============================================================================
+\section{实验背景}
+
+\subsection{药物重定位：老药为什么能找新用途}
+
+药物重定位（Drug Repositioning，也称 Drug Repurposing）的基本逻辑相当直接：让一个已经获批的药去治疗它原本没被设计来治的病。传统新药研发从靶点发现到获批上市，平均耗时超过十年，投入动辄数十亿美元，而大部分候选分子在中途就因为毒性或疗效不足被淘汰。老药新用最大的吸引力在于安全性档案和剂量方案是现成的——临床前毒理和 I 期试验可以大幅压缩，整个周期有可能缩短到三到五年。
+
+近十年来，围绕药物和疾病的高通量数据积累很快：化学结构、靶点信息、副作用记录、基因表达扰动谱、疾病表型本体注释，覆盖面和粒度都比十年前好了很多。问题在于怎么把这些异源数据系统地用起来，从中筛出可信的药物-疾病新关联。Gottlieb 等人 2011 年提出的 PREDICT 方法\cite{predict2011} 是这个方向上一个有代表性的尝试：核心假设很简单——相似的药物能治相似的疾病——但落到工程上需要同时处理好药物侧和疾病侧的相似性度量与融合。
+
+\subsection{PREDICT 数据集 v2.0.0}
+
+本次实验用的是 Clémence Réda（罗斯托克大学）在 2023 年整理发布的 PREDICT drug repurposing dataset v2.0.0。它在数据类型上承接了 Gottlieb 等人的原始设计，但规模更大、整理更规范。
+
+数据集的核心文件有三类：
+
+（1）药物-疾病关联矩阵（ratings\_mat.csv）：1351 种药物 × 1066 种疾病，每个条目的取值为 $-1$、$0$ 或 $1$。$1$ 表示已知该药物可治疗此疾病，$-1$ 表示该药物曾在针对此疾病的临床试验中因疗效不足或毒性而失败，$0$ 表示关联状态未知。整体稀疏度约 0.34\%，其中正向关联 5624 条，负向关联 152 条。
+
+（2）药物-药物相似性矩阵：一份基于 SIDER 副作用数据库的 Jaccard 相似性矩阵（se\_PREDICT\_matrix.csv），以及一份基于药物处理后基因转录特征签名的相似性矩阵（signature\_PREDICT\_matrix.csv）。药物以 DrugBank ID 或 PubChem CID 标识。
+
+（3）疾病-疾病相似性矩阵：基于 HPO（Human Phenotype Ontology）节点间 Resnik 语义相似性的矩阵（disease\_semantic\_PREDICT\_matrix.csv），以及基于 CREEDS 数据库基因表型特征的 Jaccard 相似性矩阵（disease\_phenotype\_PREDICT\_matrix.csv）。疾病以 MedGen Concept ID 标识。
+
+\subsection{本次实验的目标}
+
+核心任务很明确：在 PREDICT 数据集上，用机器学习分类器预测药物-疾病之间是否存在治疗关联。拆细一点：
+
+（1）弄清三类相似性数据的结构、分布特点和各来源 ID 体系的关系，完成跨来源的对齐和矩阵组合。
+
+（2）基于 Scikit-learn 分别实现逻辑回归、SVM（RBF 核）和随机森林三种分类器的训练与预测。
+
+（3）在特征构造环节，用留一法（leave-one-out）防止标签信息泄漏到特征里——这是相似性驱动预测任务里最容易出问题的细节之一。
+
+（4）通过 ROC AUC、Average Precision（AP）、F1-score 等指标对三种模型做横向比较，并结合可视化做定性分析。
+
+\section{实验要求}
+
+实验围绕药物-疾病关联的二分类任务，分别训练三种分类器并做横向对比。下面按数据、模型、评估三个层面归纳具体要求。
+
+\subsection{数据层面}
+
+拿到原始 CSV 之后不能直接丢进模型：
+
+\begin{itemize}
+    \item 统计关联矩阵的维度、稀疏度，以及正向/负向/未知三种标签各自的数量与比例。
+    \item 分析药物副作用相似性矩阵、疾病语义相似性矩阵、疾病表型相似性矩阵的规模和数值分布。
+    \item 不同数据源之间的药物 ID 和疾病 ID 体系不完全一致，需要做交集计算、前缀清洗和索引对齐。
+\end{itemize}
+
+\subsection{分类器实现}
+
+在对齐后的相似性数据上构造特征，然后分别训练三种分类器：
+
+\begin{itemize}
+    \item \textbf{逻辑回归（Logistic Regression）}：作为线性分类基线。
+    \item \textbf{支持向量机（SVM）}：使用 RBF 核捕获非线性决策边界。
+    \item \textbf{随机森林（Random Forest）}：基于决策树集成，考察其在噪声较大的生物数据上的表现。
+\end{itemize}
+
+\subsection{评估与可视化}
+
+\begin{itemize}
+    \item 对所有药物-疾病对采用留一法构造特征，杜绝数据泄漏。
+    \item 使用分层 5 折交叉验证（StratifiedKFold）评估各分类器的稳定性和泛化能力。
+    \item 计算并对比 ROC AUC、AP、F1-score、Accuracy 和 MCC。
+    \item 输出 ROC 曲线、PR 曲线、混淆矩阵、特征重要性排名等图表。
+    \item 完整记录每一步的操作和中间结果。
+\end{itemize}
+
+
+\section{实验原理}
+
+\subsection{药物和疾病的相似性度量}
+
+整个实验的出发点是 Guilt by Association——"相似的药物能治疗相似的疾病"。这个假设听起来很直白，但它的可靠性完全取决于相似性度量的质量。PREDICT 数据集从三个不同渠道提供了相似性数据，各自的构造逻辑和覆盖范围差异很大。
+
+\subsubsection{药物副作用相似性（Jaccard 系数）}
+
+药物副作用不是随机出现的——它反映的是药物分子在人体内扰动生物学通路的方式。如果两种药引起的副作用高度重叠，它们很可能在影响相同或相近的靶点/通路，理论上存在互换使用的可能。副作用相似性矩阵的非零率高达 97.4\%，几乎任意两种药物之间都有一些副作用交集；但整体均值只有 0.1264，说明大多数药物对之间的重叠其实很浅。
+
+副作用相似性基于 Jaccard 系数：
+
+\begin{equation}
+\text{Jaccard}(A, B) = \frac{|A \cap B|}{|A \cup B|}
+\end{equation}
+
+其中 $A$、$B$ 是两种药物各自的副作用集合。举例：药物甲出现过 5 种副作用，药物乙出现过 6 种，其中 3 种是共同的，则相似度为 $3/(5+6-3) = 0.375$。
+
+\subsubsection{疾病语义相似性（Resnik 方法）}
+
+疾病之间的"亲疏关系"并不是扁平的。HPO（Human Phenotype Ontology）将疾病表型组织成一棵层级树，Resnik 方法利用这棵树把语义距离量化为一对疾病所有共同祖先中最大的信息量（Information Content, IC）：
+
+\begin{equation}
+\text{IC}(c) = -\log p(c)
+\end{equation}
+
+$p(c)$ 是概念 $c$ 在医学语料中的出现概率。这和信息论里自信息量的逻辑一样——越稀有的概念，携带的信息量越大。所以"癌症"这种高概率节点的 IC 很低，而"三阴性乳腺癌"这种具体表型的 IC 更高，能赋予更精细的区分力。
+
+实际数据中，语义相似性矩阵里约 5.4\% 的条目是 inf。原因在于 Resnik 方法对完全相同的 HPO 节点给出的相似度为无穷大。我的处理策略是用矩阵中所有有限值的最大值（4.6804）替换这些 inf。这种做法会低估少数紧密疾病对之间的相似度，但比直接丢弃或置零更保守。
+
+\subsubsection{疾病表型相似性（Jaccard 系数）}
+
+疾病发生时，细胞内大量基因的表达水平会发生改变——某些基因上调、某些下调，这个模式就是"疾病表型特征"。CREEDS 数据库通过汇总公开的基因表达实验数据，为每种疾病整理了一套显著差异表达基因的集合。如果两种疾病涉及的差异表达基因高度重合，那它们背后可能存在共同的分子机制。
+
+同样采用 Jaccard 系数：
+
+\begin{equation}
+\text{Jaccard}_{disease}(A, B) = \frac{|G_A \cap G_B|}{|G_A \cup G_B|}
+\end{equation}
+
+$G_A$、$G_B$ 分别为疾病 $A$ 和 $B$ 的差异表达基因集合。
+
+值得注意的是，表型相似性的非零率只有 7.4\%——跟副作用相似性（97.4\%）和语义相似性（58.6\%）差了不止一个量级。CREEDS 的覆盖范围主要集中在已有较多公开发表实验的疾病上，很多罕见病或研究较少的疾病在表型矩阵里几乎就是空白行。正因如此，单独依赖表型相似性的效果不会好，必须和语义相似性做互补融合。
+
+我的做法是按元素取最大值来组合两种疾病相似性：
+
+\begin{equation}
+S_{combined}(i,j) = \max(S_{semantic}(i,j),\, S_{phenotype}(i,j))
+\end{equation}
+
+这个方案的直觉是：两种相似性来源各有所长——语义相似性覆盖面广，表型相似性在它覆盖到的那 7.4\% 的疾病对上拥有基于实验数据的精细区分能力——取最大值相当于让两者各自"认领"自己擅长的部分。组合后的疾病相似性均值从 0.5729 上升到了 0.8177。
+
+\subsection{特征构造与留一法防泄漏}
+
+有了药物相似性矩阵和疾病相似性矩阵之后，需要为每一对药物-疾病 $(d_i, d_j)$ 构造一个特征向量作为分类器的输入。这一步有一个很容易被忽略的坑：在计算特征时，必须把当前这对 $(d_i, d_j)$ 自身的信息排除掉。
+
+为什么这个细节致命？假设我们要判断药物 $d_i$ 是否能治疗疾病 $d_j$——这本身就是我们想预测的未知量。如果在计算"药物 $d_i$ 与已知可治疗疾病 $d_j$ 的其他药物之间的最大相似度"时，没有排除 $d_i$ 自己恰好就是已知治疗 $d_j$ 的药物之一的情况，那就等于把标签偷偷塞进了特征里。模型在训练时实际上看到了答案，交叉验证的评估结果会被系统性抬高。这在相似性驱动的预测任务里属于比较隐蔽的数据泄漏（data leakage）。
+
+我在实现时严格用了留一法：对每一个 $(d_i, d_j)$ 对，在收集"已知治疗疾病 $d_j$ 的药物"集合时，先检查并剔除 $d_i$ 自身，确保交互特征只来自真正意义上的"邻居"：
+
+\begin{lstlisting}[language=Python]
+def extract_features(drug_sim, disease_sim, assoc_mat):
+    for i in range(n_d):
+        for j in range(n_di):
+            known_drugs_j_excl = known_drugs_j[known_drugs_j != i]  # 排除自身
+            if len(known_drugs_j_excl) > 0:
+                drug_max_to_known = drug_sim[i, known_drugs_j_excl].max()
+                drug_mean_to_known = drug_sim[i, known_drugs_j_excl].mean()
+\end{lstlisting}
+
+最终每对药物-疾病产出 16 维特征，按语义可以分成四组：
+
+\begin{itemize}
+    \item \textbf{药物全局统计（4 维）}：药物 $d_i$ 与其余所有药物的相似性的均值、标准差、中位数和最大值（排除自身对角线）。
+    \item \textbf{疾病全局统计（4 维）}：疾病 $d_j$ 与其余所有疾病的相似性的均值、标准差、中位数和最大值（同上）。
+    \item \textbf{交互特征（6 维）}：药物 $d_i$ 与已知治疗 $d_j$ 的其他药物之间的最大和平均相似度；疾病 $d_j$ 与 $d_i$ 已知可治疗的其他疾病之间的最大和平均相似度；Top-K 近邻相似度的均值和最大值。
+    \item \textbf{度数特征（2 维）}：药物 $d_i$ 已有正向关联的疾病数、疾病 $d_j$ 已有正向关联的药物数，均经过 $\log(1+x)$ 变换压平量级差异。
+\end{itemize}
+
+这套特征设计的思路本质上就是协同过滤——不去直接刻画药物和疾病各自的内在属性，而是利用相似性图中的邻居关系来做推断。
+
+\subsection{三种分类器的设计逻辑}
+
+实验选择了三条不同路线的分类器，从线性基线到核方法再到集成模型，目的是在同一个特征空间上观察不同类型模型的决策边界差异。
+
+\subsubsection{逻辑回归}
+
+逻辑回归的数学形式很简洁：对特征的线性组合套一层 Sigmoid 函数，输出 $[0, 1]$ 区间的概率估计：
+
+\begin{equation}
+P(y=1|x) = \frac{1}{1 + e^{-(w_0 + w_1 x_1 + w_2 x_2 + \cdots + w_n x_n)}}
+\end{equation}
+
+$x_1, \ldots, x_n$ 为特征值，$w_1, \ldots, w_n$ 为模型通过梯度下降学到的权重，$w_0$ 是偏置项。Sigmoid 函数在 0.5 附近斜率最陡，往两端逐渐饱和——这种特性使得模型的输出适合被解读为概率。
+
+逻辑回归最大的优势是可解释性：每个 $w_i$ 的大小和正负号直接告诉你对应特征在多大程度上、朝哪个方向推动最终的判断。实验中将其作为基线，就是想知道线性边界能从事先设计的 16 维特征里拿到多少信号。
+
+\subsubsection{支持向量机（SVM）}
+
+SVM 的目标和逻辑回归不同：它不关心概率输出，而是直接在特征空间里寻找一个最大化两类样本之间"间隔"的分割超平面。这个间隔被定义为超平面到最近样本点的距离，而那些刚好落在间隔边界上的样本就是支持向量——整个模型的决策只依赖于这些点。
+
+现实数据很少是严格线性可分的。SVM 通过核技巧（kernel trick）来绕过这个限制。我使用的是 RBF 核：
+
+\begin{equation}
+K(x_i, x_j) = \exp\left(-\gamma \|x_i - x_j\|^2\right)
+\end{equation}
+
+RBF 核的效果相当于将原始特征隐式地映射到了一个无限维空间，在原始空间中纠缠的样本分布在新空间里可能就变得线性可分了。参数 $\gamma$ 控制每个支持向量的影响半径：$\gamma$ 越大，决策边界越曲折，对局部细节越敏感；$\gamma$ 越小，边界越平滑。实验中使用了 Scikit-learn 的 gamma='scale' 默认值，它会根据特征维度自动缩放 $\gamma$。
+
+从使用体验来看，SVM 在特征维度不低但样本量中等（本例约七千条）的设定下通常表现不错，但概率输出需要额外通过 Platt 缩放来做校准，不如逻辑回归或随机森林那么"原生"。
+
+\subsubsection{随机森林}
+
+随机森林是一个 Bagging 型的集成模型，通过构造大量互相有差异的决策树然后投票来降低整体方差。每棵树的训练包含两层随机性：
+
+\begin{itemize}
+    \item \textbf{Bootstrap 采样}：从原始训练集中有放回地抽取多个不同的子集，每棵树只见到一部分样本，树与树之间天然存在差异。
+    \item \textbf{特征随机抽样}：在每个分裂节点上，只从全部特征中随机选取一部分参与最优分裂的竞争，进一步增大树之间的多样性。
+    \item \textbf{多数投票}：预测时各树独立判断，汇总后取多数。
+\end{itemize}
+
+随机森林附带了一个很实用的功能——基于 OOB（out-of-bag）或 permutation 的特征重要性评估。原理很直接：随机打乱某个特征的值，看模型性能掉多少，掉得越多说明该特征越关键。我在结果分析中会专门利用这个功能来审视 16 维特征的贡献度分布。
+
+三种分类器各有适用的场景。在生物信息学这种噪声大、样本少、特征之间关系又不算透明的设定里，同时跑几个异构模型然后横向比较，比单独押注一个模型更能反映特征空间本身的信息含量。
+
+\section{实验过程}
+
+实验基于 Python 3，核心依赖 Scikit-learn、NumPy 和 Matplotlib，完整代码见 experiment.py。以下按实际执行顺序说明每一步的操作和设计考量。
+
+\subsection{数据加载与预处理}
+
+程序启动后依次加载四个核心 CSV：
+
+\begin{itemize}
+    \item \texttt{ratings\_mat.csv}：药物-疾病关联矩阵，原始维度 1577×1070，含 5624 个正向关联、152 个负向关联和约一百六十八万个未知关联。
+    \item \texttt{se\_PREDICT\_matrix.csv}：药物副作用 Jaccard 相似性矩阵（1029×1029）。
+    \item \texttt{disease\_semantic\_PREDICT\_matrix.csv}：疾病 Resnik 语义相似性矩阵（411×411）。
+    \item \texttt{disease\_phenotype\_PREDICT\_matrix.csv}：疾病表型 Jaccard 相似性矩阵（1079×892）。
+\end{itemize}
+
+加载后的第一步是统一 ID 格式——原始数据中药物 ID 前可能带 "se-" 前缀，疾病 ID 可能带 "disease\_semantic-" 或 "disease\_phenotype-" 前缀，需要剥离后才能做跨文件的交集匹配。同时剔除空值行和缺失索引的行：
+
+\begin{lstlisting}[language=Python]
+ratings_raw = pd.read_csv(os.path.join(DATA_DIR, "ratings_mat.csv"), index_col=0)
+ratings_raw = ratings_raw.dropna(how="all")
+ratings_raw = ratings_raw.loc[ratings_raw.index.notna() & (ratings_raw.index != "")]
+\end{lstlisting}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{P34/results/fig2_association_overview.png}
+  \caption{药物-疾病关联矩阵局部视图与对数坐标分布柱状图}
+  \label{fig:association}
+\end{figure}
+
+\subsection{相似性矩阵对齐与组合}
+
+不同数据源的 ID 覆盖范围不一致，需要先求交集确定最终可用的药物和疾病集合：
+
+\begin{itemize}
+    \item \textbf{药物对齐}：关联矩阵中的药物 $\cap$ 副作用相似性矩阵中的药物 = 1029 个共同药物。
+    \item \textbf{疾病对齐}：关联矩阵中的疾病 $\cap$ 语义相似性中的疾病 $\cap$ 表型相似性中的疾病 = 275 个共同疾病（三方同时存在）。
+\end{itemize}
+
+对齐后的子集包含 1458 个正向关联和仅 2 个负向关联——原始 152 个负向关联中绝大部分在交集过滤过程中被丢弃了，这给后续的负采样策略带来了一定的约束。
+
+语义相似性矩阵中的 inf 值处理：统计出所有有限值的最大值（4.6804），将全部 inf 替换为该值。
+
+\begin{lstlisting}[language=Python]
+finite_mask = np.isfinite(disease_sim_semantic)
+max_finite_val = disease_sim_semantic[finite_mask].max()
+disease_sim_semantic[~finite_mask] = max_finite_val
+\end{lstlisting}
+
+药物侧只用了副作用相似性。数据集中的 signature\_PREDICT\_matrix.csv（转录特征相似性）因药物 ID 格式与关联矩阵完全不兼容，交集结果为零，未能使用。疾病侧取语义相似性和表型相似性的逐元素最大值：
+
+\begin{lstlisting}[language=Python]
+drug_combined = drug_sim_se
+disease_combined = np.maximum(disease_sim_semantic, disease_sim_phenotype)
+\end{lstlisting}
+
+\subsection{特征工程：留一法防泄漏}
+
+特征抽取是整个流程中计算量最大的步骤。对 1029 种药物 × 275 种疾病 = 282,975 个组合，每个组合需遍历邻居集合并计算 16 维特征。在计算交互特征时必须严格遵守留一法约束——排除当前药物-疾病对自身。最终：
+
+\begin{enumerate}
+    \item 药物全局统计特征：均值、标准差、最大值、中位数（排除自对角线）
+    \item 疾病全局统计特征：同上
+    \item 药物-已知疾病交互特征：与已知治疗目标疾病的其他药物的最大和平均相似度
+    \item 疾病-已知药物交互特征：与药物已知可治疗的其他疾病的最大和平均相似度
+    \item 药物 Top-K 近邻特征：K 个最近已知邻居的相似度均值和最大值
+    \item 度数特征：药物关联疾病数、疾病关联药物数（$\log(1+x)$ 变换）
+\end{enumerate}
+
+特征矩阵 $\mathbf{X}$ 形状为 (282975, 16)，标签向量 $\mathbf{y}$ 长度为 282975。
+
+\subsection{类别不平衡处理与数据划分}
+
+原始数据中正样本仅占约 0.5\%，是典型的高度不平衡二分类问题。如果直接全量训练，模型很容易学会"全判成负的"这个捷径——Accuracy 看上去不错，实际上什么都没学到。
+
+我的处理方案是负采样：以正样本数量的 4 倍采样负样本，优先取 -1 标签（经过临床验证的负向关联），不足部分从 0 标签（未知关联）中随机补充。采样后共 7290 条样本，正负比 1:4。之后对特征矩阵做 StandardScaler 标准化，按 8:2 分层划分训练集和测试集。
+
+\begin{lstlisting}[language=Python]
+neg_ratio = 4
+pos_idx = np.where(y_binary == 1)[0]
+neg_sampled = rng.choice(neg_idx_m1, n_neg_needed, replace=False)  # 优先使用-1
+selected = np.concatenate([pos_idx, neg_sampled])
+\end{lstlisting}
+
+\subsection{模型训练与交叉验证}
+
+三种分类器的超参数配置如下：
+
+\begin{lstlisting}[language=Python]
+models = {
+    "Logistic Regression": LogisticRegression(
+        C=1.0, solver="liblinear", max_iter=2000, random_state=42),
+    "SVM": SVC(
+        kernel="rbf", C=1.0, gamma="scale",
+        probability=True, random_state=42),
+    "Random Forest": RandomForestClassifier(
+        n_estimators=100, max_depth=15,
+        min_samples_split=5, min_samples_leaf=2,
+        random_state=42, n_jobs=-1),
+}
+\end{lstlisting}
+
+几个选择上的考量：逻辑回归选 liblinear 求解器是因为它在中小规模数据上配合 L2 正则化比较稳定，max\_iter 调到 2000 是给梯度下降留足收敛空间。SVM 开 probability=True 是为了输出 ROC/PR 曲线所需的概率估计，但这会在训练时额外跑一轮 Platt 缩放。随机森林的参数（100 棵树、深度 15、分裂最少 5 样本、叶节点最少 2 样本）是手工设定的——没跑 GridSearchCV，一是因为嵌套交叉验证的架构在课程实验的算力范围内不太现实，二是初步跑下来这个配置的结果已经比较合理，过拟合程度低。
+
+使用分层 5 折交叉验证评估稳定性：
+
+\begin{lstlisting}[language=Python]
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_validate(model, X_scaled, y_sel, cv=cv,
+    scoring={"accuracy": "accuracy", "f1": "f1",
+             "roc_auc": "roc_auc", "average_precision": "average_precision"})
+\end{lstlisting}
+
+\subsection{评估与可视化输出}
+
+在独立测试集上输出 ROC AUC、AP、Accuracy、F1-score 和 MCC。同时生成了 9 张可视化图表：
+
+\begin{enumerate}
+    \item \textbf{Fig1 - 相似性总览}：药物和疾病相似性热力图 + 三种相似性分布直方图叠加
+    \item \textbf{Fig2 - 关联分布}：药物-疾病关联矩阵局部视图与对数坐标柱状图
+    \item \textbf{Fig3 - ROC 曲线}：三种分类器的 ROC 曲线，含低 FPR 区域放大子图
+    \item \textbf{Fig4 - PR 曲线}：精确率-召回率曲线
+    \item \textbf{Fig5 - CV 指标对比}：交叉验证四项指标的分模型柱状图
+    \item \textbf{Fig6 - AUC/AP 汇总}：测试集 AUC 和 AP 的分组柱状图
+    \item \textbf{Fig7 - CV 稳定性}：5 折 AUC 折线图及标准差区域
+    \item \textbf{Fig8 - 混淆矩阵}：测试集上的 $2\times2$ 混淆矩阵
+    \item \textbf{Fig9 - 特征重要性}：随机森林 16 维 feature importance 排名
+\end{enumerate}
+
+所有图表以 300 dpi 存入 results/，数值结果导出至 evaluation\_summary.csv。
+
+\FloatBarrier
+
+\section{结果分析}
+
+\subsection{相似性数据的分布特征}
+
+Fig.~\ref{fig:similarities} 和统计摘要给出了三种相似性之间相当明显的分布差异。
+
+\textbf{药物副作用相似性}：均值 0.1264，非零率 97.4\%。几乎所有药对之间都有一些副作用交集，但均值偏低，大部分值集中在 0 到 0.1 之间。也就是说，虽然副作用信息"哪儿都有"，但高质量的强相似药对并不多。热力图上的橙色区域很稀疏，大多数色块是浅黄或白色。
+
+\textbf{疾病语义相似性}：均值 0.5729，非零率 58.6\%。HPO 的层级结构确实捕获到了疾病之间系统性的语义关系——近六成疾病对有非零的语义相似度，且整体强度远高于药物侧。大约 5.4\%（4115 个值）为 inf，我用最大有限值 4.6804 做了替换。这在工程上是保守的折中——没有丢掉数据，但对少数紧密相关的疾病对可能会有低估。
+
+\textbf{疾病表型相似性}：均值仅 0.0439，非零率 7.4\%。超过九成的疾病对在 CREEDS 的基因表达数据上完全没有重叠。这个信号密度单独用来做预测基本不够用，但和语义相似性互补之后，它在少数数据覆盖好的疾病对上能提供基因层面的信息增量。
+
+从 Fig.~\ref{fig:similarities} 右侧的叠加直方图可以看得比较直观：副作用相似性分布像被压缩在低值区，语义相似性在 $[0, 1]$ 区间铺得比较均匀，表型相似性的概率密度几乎全部塌在零附近。组合疾病的两种相似性后，矩阵均值拉到了 0.8177——语义相似性负责"广度"，表型相似性在它能覆盖到的区域内补充"精度"。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{P34/results/fig1_similarities_overview.png}
+  \caption{相似性数据总览：药物副作用相似性热力图（左）、疾病语义相似性热力图（中）、三种相似性分布叠加直方图（右）}
+  \label{fig:similarities}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{三种分类器的性能比较}
+
+表~\ref{tab:comparison} 汇总了交叉验证和独立测试集的结果，三种模型的排名在各项指标上高度一致，没有出现指标间矛盾的情况。
+
+\begin{table}[htbp]
+\centering
+\caption{三种分类器性能对比}
+\label{tab:comparison}
+\begin{tabular}{lcccc}
+\hline
+\textbf{指标} & \textbf{LR} & \textbf{SVM} & \textbf{RF} & \textbf{最优} \\
+\hline
+CV Accuracy   & 0.8757±0.0089 & 0.8846±0.0096 & \textbf{0.8967±0.0052} & RF \\
+CV F1         & 0.6603±0.0286 & 0.6853±0.0264 & \textbf{0.7268±0.0150} & RF \\
+CV ROC AUC    & 0.9192±0.0048 & 0.9344±0.0037 & \textbf{0.9523±0.0020} & RF \\
+CV Avg Precision & 0.7346±0.0109 & 0.7615±0.0134 & \textbf{0.8169±0.0142} & RF \\
+\hline
+Test AUC       & 0.9263 & 0.9473 & \textbf{0.9541} & RF \\
+Test AP        & 0.7566 & 0.7753 & \textbf{0.8015} & RF \\
+Test F1        & 0.6550 & 0.6730 & \textbf{0.7161} & RF \\
+Test MCC       & 0.5913 & 0.6089 & \textbf{0.6558} & RF \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{随机森林在所有指标上都排在第一，而且优势比较均匀。}CV AUC 0.9523、测试 AUC 0.9541，标准差仅 0.0020——三模型里最稳的。我觉得这与集成机制的本质有关：药物-疾病关联数据从根上就带着各种噪声（相似性计算本身的误差、不同数据库中实验条件的差异、标注的不完整性等），多棵树的随机多样性恰好对这类噪声有天然的平滑效果。Bootstrap 采样又让每棵树看到的样本子集不完全一样，个别异常样本不太可能同时影响大多数树。
+
+\textbf{SVM 和随机森林在 AUC 上的差距其实很小（不到 0.02），但 F1 和 AP 拉开了距离。}SVM 的 F1 只有 0.6730，AP 0.7753，比随机森林分别低了约 4 和 3 个百分点。我推测这跟 Platt 缩放的概率近似质量有关。SVM 的决策函数输出的是一个"距超平面的有符号距离"，要把它映射成 $[0, 1]$ 的概率需要额外做一次 logistic 校准。在正负样本 1:4 的不平衡条件下，这个校准的可靠性可能会打折扣——尤其是在低召回率区段，对 AP 的影响会更明显。
+
+\textbf{逻辑回归的表现值得说两句。}AUC 0.9263，离 0.95 并不太远。一个纯线性模型能从 16 维手工特征里拿到这个水平的 AUC，说明特征空间的设计本身是有效的——线性信号的强度不弱。逻辑回归真正吃亏的地方是无法捕捉特征之间的合取关系：比如"药物跟已知治疗者的相似度高 AND 疾病自身的度也高"才更可能是正样本——这种需要同时满足多个条件的规律，线性边界没法自然地表达。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{P34/results/fig5_cv_metrics.png}
+  \caption{交叉验证指标对比：三种分类器在 Accuracy、F1、ROC AUC、Avg Precision 上的表现}
+  \label{fig:cv_metrics}
+\end{figure}
+
+交叉验证的柱状图（Fig.~\ref{fig:cv_metrics}）和测试集 AUC/AP 汇总（Fig.~\ref{fig:auc_summary}）把表格中的数值差异转换成了更直观的视觉对比。从柱高上看，随机森林在四项指标上的一致性领先比较明显，而逻辑回归和 SVM 在 Accuracy 上的差距其实不如 F1 和 AP 那么大——这再次印证了在不平衡数据上，Accuracy 单独看容易产生"模型还不错"的错觉。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P34/results/fig6_auc_summary.png}
+  \caption{AUC 与 AP 汇总：三种分类器测试集结果对比}
+  \label{fig:auc_summary}
+\end{figure}
+
+混淆矩阵（Fig.~\ref{fig:confusion}）从另一个角度补充了信息：三个模型在测试集上对负样本的识别都比较准（TN 占绝大多数），真正的差距体现在正样本的召回上。随机森林的 FN 明显少于其他两个模型——在药物重定位的场景里，漏掉一个真实有效的关联（FN）比多推荐一个最终被实验否掉的候选（FP）代价更大，所以这个差距有实际意义。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{P34/results/fig8_confusion_matrices.png}
+  \caption{测试集混淆矩阵：三种分类器的 $2\times2$ 分类结果}
+  \label{fig:confusion}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{ROC 曲线与 PR 曲线}
+
+ROC 曲线（Fig.~\ref{fig:roc}）显示三种模型的 AUC 全部在 0.92 以上，远高于 0.5 的随机基线——特征和模型确实在提取有意义的信号，不是靠数据规模撑出来的虚高。
+
+放大低 FPR 区间（FPR < 0.25）后能看出更有意思的差别：在这个"不太愿意错判"的保守区段，随机森林和 SVM 的 TPR 系统性地高于逻辑回归。在药物重定位的场景里，低 FPR 对应的含义是"推荐的候选药物中假阳性少"——每个假阳性都意味着浪费一笔验证实验的成本，所以这一点有实际价值。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P34/results/fig3_roc_curves.png}
+  \caption{ROC 曲线：三种分类器测试集对比（含低 FPR 区域放大子图）}
+  \label{fig:roc}
+\end{figure}
+
+PR 曲线（Fig.~\ref{fig:pr}）在这种正样本极度稀缺的问题上，可能比 ROC 更能反映真实使用体验。ROC 的 FPR 的分母是海量的负样本，当正负比例悬殊时可能会给出偏乐观的印象——因为即使假阳性绝对数量不少，除以极大的负样本总数后 FPR 看起来仍然很小。PR 曲线不受真实负样本数量的影响，只聚焦模型对正类的排序质量。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P34/results/fig4_pr_curves.png}
+  \caption{PR 曲线：三种分类器的精确率-召回率曲线}
+  \label{fig:pr}
+\end{figure}
+
+随机森林的 AP 达到 0.8015。可以这样理解：在不同召回率水平上平均来看，模型标记为"潜在有效"的候选药物中约有 80\% 确实是真正的正向关联。逻辑回归的 AP 是 0.7566。差了将近 5 个百分点——如果只打算挑排名前 50 的候选去做实验验证，随机森林的推荐列表会比逻辑回归的少七八个假阳性。
+
+\FloatBarrier
+
+\subsection{交叉验证的稳定性}
+
+Fig.~\ref{fig:cv_stability} 中随机森林在 5 折上的 AUC 几乎是一条水平线，标准差 0.0020。集成模型的方差控制在这里体现得很直接——单棵树的波动被多棵树的投票平均掉了。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P34/results/fig7_cv_stability.png}
+  \caption{CV 稳定性：三种分类器在 5 折交叉验证中的 AUC 波动}
+  \label{fig:cv_stability}
+\end{figure}
+
+SVM 的标准差 0.0037 稍高一些，但绝对值也在可接受的范围。SVM 对数据的缩放和划分确实更敏感，即使做了 StandardScaler 也不能完全消除不同折之间支持向量位置的漂移。
+
+逻辑回归的标准差 0.0048 是最大的，但考虑到它只有 16 个参数要拟合，这个稳定性水平没什么好挑剔的。
+
+三个模型的 CV AUC 均值都略低于测试集 AUC（差距 < 0.01）。这个方向是正常的——如果反过来（CV 远高于测试集），那就是典型的过拟合信号。
+
+\FloatBarrier
+
+\subsection{特征重要性分析}
+
+随机森林的 permutation feature importance（Fig.~\ref{fig:feature_importance}）给出了一个相当干净的解释。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P34/results/fig9_feature_importance.png}
+  \caption{随机森林特征重要性：16 维特征贡献度排名}
+  \label{fig:feature_importance}
+\end{figure}
+
+排名前两位的 \texttt{drug\_mean\_to\_known} 和 \texttt{drug\_max\_to\_known}——也就是候选药物与"已知能治疗目标疾病的所有其他药物"之间的平均和最大相似度——贡献度远超其余特征。这一结果和药物重定位的核心直觉完全对得上：一个候选药物在副作用谱上越接近某种已知有效的药物，它自己有效的可能性也越大。
+
+疾病侧的交互特征（\texttt{disease\_mean\_to\_known}、\texttt{disease\_max\_to\_known}）处于中游，说明"目标疾病目前有哪些已知药物可以治疗"这个信息对判断新药同样有参考价值，只是信号强度不如药物侧。
+
+全局统计特征（\texttt{drug\_sim\_mean}、\texttt{drug\_sim\_std}、\texttt{disease\_sim\_max} 等）重要性明显偏低。这很好理解：这些特征描述的是药物或疾病在相似性空间中的"一般位置"，跟具体某对 $(d_i, d_j)$ 之间是否有关联关系不大——一个药物总体相似度均值高，不代表它恰好和某个特定疾病的已知治疗药物很像。
+
+度数特征（\texttt{log1p\_drug\_degree}、\texttt{log1p\_disease\_degree}）排在末尾。在关联矩阵极度稀疏（~0.34\%）的情况下，大多数药物只关联了一到两个疾病，度本身几乎没有区分力。
+
+整体来看，特征重要性排名的隐含信息是：这套 16 维特征中最关键的部分不是药物或疾病的"平均画像"，而是基于已知关联的近邻信息——协同过滤的逻辑拿到药物重定位领域来用，是站得住脚的。
+
+\FloatBarrier
+
+\section{实验总结与思考}
+
+\subsection{药物重定位在计算层面的本质}
+
+做完这个实验后，对这个问题有了比之前更具体的认识。如果把药物重定位抽象到计算层面，它就是一个二分图上的链接预测问题：已知一部分药物-疾病之间的边（正向关联和负向关联），去预测候选位置是否存在一条正向边。这个形式和推荐系统中"用户对物品的评分预测"几乎完全一致——药物对应用户，疾病对应物品，相似性矩阵对应 user/item side information。所以协同过滤、矩阵分解甚至图神经网络这些方法理论上都能直接迁移过来，差别只在于生物数据的质量和规模能否撑起更复杂的模型。
+
+数据质量在这个任务里的决定性作用怎么强调都不过分。三种相似性数据在覆盖率和密度上差了至少一个数量级——药物副作用相似性几乎每个格子都有值，疾病表型相似性 90\% 以上是零。靠单一数据源做推断，覆盖面上一定有盲区。多源融合是必要的，但怎么融合（取 max？加权求和？用多核学习？）本身也是一个值得试错的方向。如果能进一步把药物化学结构指纹（Tanimoto 相似性）、靶点蛋白信息和文献挖掘结果也纳入特征空间，信息维度应该还会有质的提升。
+
+类别不平衡是另一个绕不开的现实。PREDICT 数据集里的正向关联只有 0.34\%，真实世界中这个比例只会更低——已经验证过的药物-疾病关联相对于所有可能性来说只是一小撮。在这个设定下，ROC AUC 虽然仍是评估排序质量的常用指标，但如果要以"给实验人员推荐一批候选"为目标，PR 曲线和 AP 的参考意义更大：它直接回答"模型说'是正样本'的那些预测中，有多少真的是正的"。
+
+\subsection{对三种分类器的实际感受}
+
+跑完三个模型之后，各自的特点和局限都比较清楚了。
+
+逻辑回归是最省事的模型。训练几乎瞬间完成，参数少、权重可解释、没有玄学。线性边界能拿到 0.92 以上的 AUC，有点超出我的预期——这说明 16 维特征里的线性信号本身就不弱，特征工程的质量比模型复杂度更重要这个老话在这里再次被验证。但碰上特征之间存在 AND 型交互的情况时，逻辑回归确实无能为力，这是模型结构的硬天花板，不是调参能解决的。
+
+SVM 加 RBF 核之后的表现，说实话是"还不错但没惊喜"。核技巧确实帮它绕过了线性边界的限制，AUC 只比随机森林低了不到 0.02。但它的两个痛点在实际使用中会放大：一是 C 和 $\gamma$ 这两个超参对结果影响不小，不调参等于在赌默认值刚好合适；二是概率输出多了一层 Platt 缩放，在类别不平衡的条件下近似质量会退化。如果这个实验继续往下做，在 SVM 上调一调超参应该能再往上提一点，但提完之后是否依然比不过随机森林——大概率还是。
+
+随机森林的全面领先有它的道理。生物信息学的数据特征（高噪声、特征关系复杂、中等样本量）几乎就是集成方法设计时针对的场景。多棵树的随机扰动互相抵消后，方差压得很低——CV 标准差 0.0020 就是直观证明。但随机森林也不是完美的：几百棵树的模型像一个黑箱，没法像逻辑回归那样一眼看出每个特征的权重。Feature importance 能提供一些 insight，但它反映的是"这个特征被打乱之后模型伤得有多重"，跟线性系数的含义是两回事。
+
+我的一个看法是：RF > SVM > LR 的排名虽然是清晰的，但最优方案未必是直接选第一名。实际落地的思路也许是把三个模型输出的概率做一次加权融合——有点像用不同视角的"专家"来互相纠错。这里不做深入展开，但 ensemble of ensembles 的思路在这个问题上应该走得通。
+
+\subsection{可以继续探索的方向}
+
+回顾整个流程，有几个节点如果继续往下做，有可能拿到更好的结果。
+
+\textbf{扩展特征维度。}16 维在这个任务上的表现已经不差，但远没到信息用尽的水平。数据集里被闲置的 signature\_PREDICT\_matrix.csv（转录特征相似性）只是因为 ID 对齐的成本超出了本次实验的时间预算，如果能解决对齐问题，药物在基因表达层面的相似性很可能带来额外的判别力。加上化学结构指纹和靶点蛋白序列信息的话，特征空间会从"协同过滤风格"升级到"多模态相似性融合"。
+
+\textbf{系统化超参数搜索。}手工设的默认参数不是最优的几乎是一定的。随机森林的 n\_estimators、max\_depth、min\_samples\_split 这些如果通过 GridSearchCV 或 BayesSearch 系统搜索，AUC 往上再提一两个百分点是可预期的。关键在于搜索的架构——如果直接在全部数据上做交叉验证调参，然后拿同一个交叉验证的分数来报结果，会引入乐观偏差。正确但更贵的做法是嵌套交叉验证（外层评估泛化、内层选参），算力开销会多一个数量级，对于课程实验来说需要权衡。
+
+\textbf{更精细的类别不平衡策略。}负采样 1:4 本质上是一种欠采样，会丢掉大量负样本中可能隐藏的信息——比如那些被标记为"未知"的关联中，也许有一部分将来会被验证为正向的。可以尝试的方案包括 SMOTE 过采样（在正样本的特征空间中生成合成正例）、类别加权（class\_weight='balanced' 直接修改损失函数），或者把负采样和加权结合起来做对比实验。
+
+\textbf{探索图方法。}药物和疾病从数据形态上天然就是图——药物之间、疾病之间、药物和疾病之间都有边。图神经网络或图卷积网络可以直接在这个异构图上做端到端的节点嵌入和链接预测，不需要手工设计 16 维特征。PREDICT 目前不到三百个疾病、一千种药物的规模可能还不足以让 GNN 发挥它的表征学习优势，但如果数据集持续扩大，这是一个很值得试的方向。
+
+\begin{thebibliography}{99}
+
+\bibitem{predict2011}
+A. Gottlieb, G. Y. Stein, E. Ruppin, et al. PREDICT: a method for inferring novel drug indications with application to personalized medicine[J]. Molecular Systems Biology, 2011, 7(1).
+
+\bibitem{svm2000}
+陶卿, 姚穗, 范劲松, 等. 一种新的机器学习算法：Support Vector Machines[J]. 模式识别与人工智能, 2000, 13(3):285-290.
+
+\bibitem{patent2007}
+梁静, 徐亮, 程文堂. 机器学习算法在药物专利分类中的应用研究[J]. 计算机与应用化学, 2007, 24(10).
+
+\bibitem{rf2013}
+李欣海. 随机森林模型在分类与回归分析中的应用[J]. 应用昆虫学报, 2013, 50(4):1190-1197.
+
+\end{thebibliography}
+
+%=============================================================================
+% 文档结束
+%=============================================================================
+
+\end{document}

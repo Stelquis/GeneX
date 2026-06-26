@@ -1,0 +1,19 @@
+{
+  "experiment": "DeepMethyGene",
+  "cancer": "GBM",
+  "figure": "Table 1",
+  "n_genes_total": 141,
+  "n_genes_completed": 141,
+  "n_genes_failed": 0,
+  "mean_r2": 0.6175,
+  "median_r2": 0.6164,
+  "std_r2": 0.1407,
+  "max_r2": 0.9082,
+  "min_r2": 0.2269,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "wall_clock_hours": 1.86,
+  "device": "cuda:0",
+  "date_completed": "2026-05-23",
+  "assignee": "D",
+  "notes": "CANCER=GBM; epochs=700, patience=90; gene-level resume only"
+}

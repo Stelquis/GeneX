@@ -1,0 +1,12 @@
+{
+  "experiment": "NoConvLayer",
+  "cancer": "BRCA",
+  "device": "cuda:0",
+  "updated_at": "2026-05-22T00:18:38",
+  "stage": "completed",
+  "n_genes_total": 141,
+  "n_genes_completed": 141,
+  "n_genes_failed": 0,
+  "mean_r2": 0.3578,
+  "wall_clock_hours": 0.2
+}

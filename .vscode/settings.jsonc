@@ -1,0 +1,21 @@
+{
+    "r.lsp.promptToInstall": false,
+    "gitblame.inlineMessageFormat": "${author.name} (${commit.shortHash})",
+    "terminal.integrated.suggest.enabled": true,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "chat.disableAIFeatures": true,
+    "terminal.integrated.shellIntegration.environmentReporting": true,
+    "editor.formatOnSave": true,
+    "python.defaultInterpreterPath": "/opt/venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.formatting.provider": "black",
+    "r.sessionWatcher": false,
+    "extensions.disabledExtensions": [],
+    // "remote.autoForwardPorts": false,
+    // "remote.autoForwardPortsSource": "output",
+    "workbench.colorTheme": "Default Light+",
+    "workbench.iconTheme": "vs-seti",
+    "editor.fontSize": 14,
+    "editor.lineHeight": 1.6,
+    "editor.fontFamily": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace"
+}

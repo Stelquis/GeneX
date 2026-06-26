@@ -1,0 +1,10 @@
+{
+  "experiment": "geneEXPLORE",
+  "cancer": "BRCA",
+  "stage": "completed",
+  "n_genes_total": 13992,
+  "n_genes_completed": 13992,
+  "n_genes_failed": 0,
+  "mean_r2": 0.4485,
+  "updated_at": "2026-05-20T23:36:49"
+}

@@ -1,0 +1,96 @@
+# ===================================================================
+# 云原生构建配置文件
+# ===================================================================
+
+# -----------------------------------------------------------------------------
+# 制品推送（纯CPU构建，节省GPU核时）
+# -----------------------------------------------------------------------------
+main:
+  push:
+    - services:
+        - docker
+      stages:
+        - name: check main repo
+          script: |
+            GIT_REMOTE=$(git remote get-url origin 2>/dev/null || echo "unknown")
+            echo "远程仓库: ${GIT_REMOTE}"
+            if echo "${GIT_REMOTE}" | grep -qi "orionseeker/GeneX"; then
+              echo "IS_MAIN_REPO=true" >> /tmp/build_env
+            else
+              echo "IS_MAIN_REPO=false" >> /tmp/build_env
+            fi
+
+        - name: check config changes
+          script: |
+            source /tmp/build_env 2>/dev/null || true
+            if [[ "${IS_MAIN_REPO}" != "true" ]]; then
+              echo "非主仓库，跳过变更检查"
+              echo "HAS_CONFIG_CHANGE=false" >> /tmp/build_env
+              exit 0
+            fi
+            CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "")
+            echo "变更文件列表:"
+            echo "${CHANGED_FILES:-无变更}"
+            BUILD_TRIGGER_FILES="Dockerfile"
+            HAS_CONFIG_CHANGE="false"
+            for file in ${CHANGED_FILES}; do
+              for trigger in ${BUILD_TRIGGER_FILES}; do
+                if [[ "${file}" == "${trigger}" ]] || [[ "${file}" == *"/${trigger}" ]]; then
+                  echo "检测到配置变更: ${file}"
+                  HAS_CONFIG_CHANGE="true"
+                  break 2
+                fi
+              done
+            done
+            echo "HAS_CONFIG_CHANGE=${HAS_CONFIG_CHANGE}" >> /tmp/build_env
+
+        - name: docker login
+          script: |
+            source /tmp/build_env 2>/dev/null || true
+            if [[ "${IS_MAIN_REPO}" != "true" ]] || [[ "${HAS_CONFIG_CHANGE}" != "true" ]]; then
+              echo "跳过 docker login"
+              exit 0
+            fi
+            docker login -u cnb -p "83HXv76pf186deSTCRofNKd1R9J" docker.cnb.cool
+
+        - name: docker build
+          timeout: 7200s
+          script: |
+            source /tmp/build_env 2>/dev/null || true
+            if [[ "${IS_MAIN_REPO}" != "true" ]] || [[ "${HAS_CONFIG_CHANGE}" != "true" ]]; then
+              echo "跳过 docker build"
+              exit 0
+            fi
+            docker build -t docker.cnb.cool/orionseeker/genex:latest .
+
+        - name: docker push
+          script: |
+            source /tmp/build_env 2>/dev/null || true
+            if [[ "${IS_MAIN_REPO}" != "true" ]] || [[ "${HAS_CONFIG_CHANGE}" != "true" ]]; then
+              echo "跳过 docker push"
+              exit 0
+            fi
+            docker push docker.cnb.cool/orionseeker/genex:latest
+
+# -----------------------------------------------------------------------------
+# 云原生GPU开发环境
+# -----------------------------------------------------------------------------
+$:
+  vscode:
+    - name: GeneX
+      runner:
+        tags: cnb:arch:amd64:gpu:L40
+      # ✅ 显式申请1张L40 GPU卡
+      docker:
+        image: docker.cnb.cool/orionseeker/genex:latest
+      services:
+        - vscode
+        - docker
+      stages:
+        - name: verify-gpu
+          script: |
+            nvidia-smi
+            /opt/venv/bin/python -c "import torch; print('CUDA:', torch.cuda.is_available())"
+        - name: ready
+          script: |
+            echo "GPU训练环境就绪"

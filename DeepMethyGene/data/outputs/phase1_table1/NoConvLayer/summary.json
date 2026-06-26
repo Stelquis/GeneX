@@ -1,0 +1,19 @@
+{
+  "experiment": "NoConvLayer",
+  "cancer": "BRCA",
+  "figure": "Table 1",
+  "n_genes_total": 141,
+  "n_genes_completed": 141,
+  "n_genes_failed": 0,
+  "mean_r2": 0.3578,
+  "median_r2": 0.3524,
+  "std_r2": 0.1536,
+  "max_r2": 0.6831,
+  "min_r2": 0.0681,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "wall_clock_hours": 0.2,
+  "device": "cuda:0",
+  "date_completed": "2026-05-22",
+  "assignee": "",
+  "notes": "CANCER=BRCA; FC(512)→FC(1); epochs=700, patience=90; gene-level resume only"
+}

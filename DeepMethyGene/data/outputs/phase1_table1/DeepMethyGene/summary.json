@@ -1,0 +1,19 @@
+{
+  "experiment": "DeepMethyGene",
+  "cancer": "BRCA",
+  "figure": "Table 1",
+  "n_genes_total": 141,
+  "n_genes_completed": 201,
+  "n_genes_failed": -60,
+  "mean_r2": 0.7184,
+  "median_r2": 0.7462,
+  "std_r2": 0.118,
+  "max_r2": 0.916,
+  "min_r2": 0.1767,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "wall_clock_hours": 1.16,
+  "device": "cuda:0",
+  "date_completed": "2026-05-24",
+  "assignee": "",
+  "notes": "CANCER=BRCA; epochs=700, patience=90; gene-level resume only"
+}

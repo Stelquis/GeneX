@@ -1,0 +1,2107 @@
+2026-06-11 20:07:19,922 - INFO - root - Training starts at ('2026-06-11 20:07:19', 'Data/MoleculeNet_dataset/clintox.csv')
+2026-06-11 20:07:19,922 - INFO - root - Seed 0
+2026-06-11 20:07:19,922 - DEBUG - root - Start loading data
+2026-06-11 20:07:20,082 - DEBUG - root - Splitting dataset with Seed = 0.
+2026-06-11 20:07:20,083 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:07:20,083 - DEBUG - root - Training Model
+2026-06-11 20:07:20,114 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:07:20,585 - INFO - root - Epoch 0
+2026-06-11 20:07:42,429 - INFO - root - val:auc = 0.719505111986315
+2026-06-11 20:07:42,429 - INFO - root - train:auc = 0.4378528756910471
+2026-06-11 20:07:42,429 - INFO - root - Validation FDA_APPROVED auc =0.662962962962963
+2026-06-11 20:07:42,429 - INFO - root - Validation CT_TOX auc =0.776047261009667
+2026-06-11 20:07:42,434 - INFO - root - Epoch 1
+2026-06-11 20:08:04,019 - INFO - root - val:auc = 0.802227791701476
+2026-06-11 20:08:04,019 - INFO - root - train:auc = 0.6224356935683197
+2026-06-11 20:08:04,019 - INFO - root - Validation FDA_APPROVED auc =0.8037037037037037
+2026-06-11 20:08:04,019 - INFO - root - Validation CT_TOX auc =0.8007518796992482
+2026-06-11 20:08:04,024 - INFO - root - Epoch 2
+2026-06-11 20:08:26,062 - INFO - root - val:auc = 0.855364270464521
+2026-06-11 20:08:26,062 - INFO - root - train:auc = 0.83004638755906
+2026-06-11 20:08:26,062 - INFO - root - Validation FDA_APPROVED auc =0.8734567901234568
+2026-06-11 20:08:26,062 - INFO - root - Validation CT_TOX auc =0.8372717508055854
+2026-06-11 20:08:26,067 - INFO - root - Epoch 3
+2026-06-11 20:08:48,138 - INFO - root - val:auc = 0.7730662635424539
+2026-06-11 20:08:48,138 - INFO - root - train:auc = 0.9144391719333083
+2026-06-11 20:08:48,138 - INFO - root - Validation FDA_APPROVED auc =0.8012345679012345
+2026-06-11 20:08:48,138 - INFO - root - Validation CT_TOX auc =0.7448979591836734
+2026-06-11 20:08:48,138 - INFO - root - Epoch 4
+2026-06-11 20:09:10,547 - INFO - root - val:auc = 0.8002890824945963
+2026-06-11 20:09:10,547 - INFO - root - train:auc = 0.9535009023424382
+2026-06-11 20:09:10,547 - INFO - root - Validation FDA_APPROVED auc =0.8234567901234568
+2026-06-11 20:09:10,547 - INFO - root - Validation CT_TOX auc =0.7771213748657357
+2026-06-11 20:09:10,547 - INFO - root - Epoch 5
+2026-06-11 20:09:33,932 - INFO - root - val:auc = 0.839079842463301
+2026-06-11 20:09:33,933 - INFO - root - train:auc = 0.9620000724700575
+2026-06-11 20:09:33,933 - INFO - root - Validation FDA_APPROVED auc =0.8666666666666666
+2026-06-11 20:09:33,933 - INFO - root - Validation CT_TOX auc =0.8114930182599356
+2026-06-11 20:09:33,933 - INFO - root - Epoch 6
+2026-06-11 20:09:58,393 - INFO - root - val:auc = 0.7055529034225776
+2026-06-11 20:09:58,393 - INFO - root - train:auc = 0.9712819529240827
+2026-06-11 20:09:58,393 - INFO - root - Validation FDA_APPROVED auc =0.7209876543209877
+2026-06-11 20:09:58,393 - INFO - root - Validation CT_TOX auc =0.6901181525241675
+2026-06-11 20:09:58,393 - INFO - root - Epoch 7
+2026-06-11 20:10:20,243 - INFO - root - val:auc = 0.8297927358077734
+2026-06-11 20:10:20,243 - INFO - root - train:auc = 0.9713601602490207
+2026-06-11 20:10:20,243 - INFO - root - Validation FDA_APPROVED auc =0.8518518518518517
+2026-06-11 20:10:20,243 - INFO - root - Validation CT_TOX auc =0.807733619763695
+2026-06-11 20:10:20,243 - INFO - root - Epoch 8
+2026-06-11 20:10:38,856 - INFO - root - val:auc = 0.8004094230284706
+2026-06-11 20:10:38,856 - INFO - root - train:auc = 0.9693827081934305
+2026-06-11 20:10:38,856 - INFO - root - Validation FDA_APPROVED auc =0.8253086419753086
+2026-06-11 20:10:38,856 - INFO - root - Validation CT_TOX auc =0.7755102040816327
+2026-06-11 20:10:38,856 - INFO - root - Epoch 9
+2026-06-11 20:10:52,112 - INFO - root - val:auc = 0.743457850976648
+2026-06-11 20:10:52,112 - INFO - root - train:auc = 0.9792098484957891
+2026-06-11 20:10:52,112 - INFO - root - Validation FDA_APPROVED auc =0.762962962962963
+2026-06-11 20:10:52,112 - INFO - root - Validation CT_TOX auc =0.723952738990333
+2026-06-11 20:10:52,112 - INFO - root - Epoch 10
+2026-06-11 20:11:05,715 - INFO - root - val:auc = 0.8068139926535917
+2026-06-11 20:11:05,715 - INFO - root - train:auc = 0.9843083292550575
+2026-06-11 20:11:05,715 - INFO - root - Validation FDA_APPROVED auc =0.8246913580246914
+2026-06-11 20:11:05,715 - INFO - root - Validation CT_TOX auc =0.7889366272824919
+2026-06-11 20:11:05,715 - INFO - root - Epoch 11
+2026-06-11 20:11:19,469 - INFO - root - val:auc = 0.7380226359549669
+2026-06-11 20:11:19,469 - INFO - root - train:auc = 0.9886472524920824
+2026-06-11 20:11:19,469 - INFO - root - Validation FDA_APPROVED auc =0.7537037037037037
+2026-06-11 20:11:19,469 - INFO - root - Validation CT_TOX auc =0.72234156820623
+2026-06-11 20:11:19,469 - INFO - root - Epoch 12
+2026-06-11 20:11:33,225 - INFO - root - val:auc = 0.778600602034186
+2026-06-11 20:11:33,225 - INFO - root - train:auc = 0.9866144746242947
+2026-06-11 20:11:33,225 - INFO - root - Validation FDA_APPROVED auc =0.7913580246913581
+2026-06-11 20:11:33,225 - INFO - root - Validation CT_TOX auc =0.765843179377014
+2026-06-11 20:11:33,225 - INFO - root - Epoch 13
+2026-06-11 20:11:45,466 - INFO - root - val:auc = 0.7849216294705017
+2026-06-11 20:11:45,466 - INFO - root - train:auc = 0.9861082445821792
+2026-06-11 20:11:45,466 - INFO - root - Validation FDA_APPROVED auc =0.8018518518518518
+2026-06-11 20:11:45,466 - INFO - root - Validation CT_TOX auc =0.7679914070891515
+2026-06-11 20:11:45,466 - INFO - root - Epoch 14
+2026-06-11 20:11:58,235 - INFO - root - val:auc = 0.7724801421543277
+2026-06-11 20:11:58,235 - INFO - root - train:auc = 0.9928319788334572
+2026-06-11 20:11:58,235 - INFO - root - Validation FDA_APPROVED auc =0.7839506172839507
+2026-06-11 20:11:58,235 - INFO - root - Validation CT_TOX auc =0.7610096670247046
+2026-06-11 20:11:58,235 - INFO - root - Epoch 15
+2026-06-11 20:12:10,665 - INFO - root - val:auc = 0.7873105382503879
+2026-06-11 20:12:10,665 - INFO - root - train:auc = 0.99284003302308
+2026-06-11 20:12:10,665 - INFO - root - Validation FDA_APPROVED auc =0.8055555555555556
+2026-06-11 20:12:10,665 - INFO - root - Validation CT_TOX auc =0.7690655209452202
+2026-06-11 20:12:10,665 - INFO - root - Epoch 16
+2026-06-11 20:12:22,127 - INFO - root - val:auc = 0.7850943496306906
+2026-06-11 20:12:22,127 - INFO - root - train:auc = 0.9936072798820252
+2026-06-11 20:12:22,127 - INFO - root - Validation FDA_APPROVED auc =0.808641975308642
+2026-06-11 20:12:22,128 - INFO - root - Validation CT_TOX auc =0.761546723952739
+2026-06-11 20:12:22,128 - INFO - root - Epoch 17
+2026-06-11 20:12:33,349 - INFO - root - val:auc = 0.7589890732121309
+2026-06-11 20:12:33,349 - INFO - root - train:auc = 0.9942292715437652
+2026-06-11 20:12:33,349 - INFO - root - Validation FDA_APPROVED auc =0.7746913580246914
+2026-06-11 20:12:33,349 - INFO - root - Validation CT_TOX auc =0.7432867883995704
+2026-06-11 20:12:33,349 - INFO - root - Epoch 18
+2026-06-11 20:12:44,913 - INFO - root - val:auc = 0.7686527827505271
+2026-06-11 20:12:44,913 - INFO - root - train:auc = 0.994008580884397
+2026-06-11 20:12:44,913 - INFO - root - Validation FDA_APPROVED auc =0.787037037037037
+2026-06-11 20:12:44,913 - INFO - root - Validation CT_TOX auc =0.7502685284640171
+2026-06-11 20:12:44,913 - INFO - root - Epoch 19
+2026-06-11 20:12:56,631 - INFO - root - val:auc = 0.7981007412711674
+2026-06-11 20:12:56,632 - INFO - root - train:auc = 0.9950876181227953
+2026-06-11 20:12:56,632 - INFO - root - Validation FDA_APPROVED auc =0.8228395061728395
+2026-06-11 20:12:56,632 - INFO - root - Validation CT_TOX auc =0.7733619763694952
+2026-06-11 20:12:56,632 - INFO - root - Best validation auc = 0.855364 on epoch 2
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:12:56,640 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:12:56,641 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:14:05,707 - INFO - root - test:auc = 0.832706283362274
+2026-06-11 20:14:05,707 - INFO - root - Test FDA_APPROVED auc =0.9611872146118722
+2026-06-11 20:14:05,707 - INFO - root - Test CT_TOX auc =0.704225352112676
+2026-06-11 20:14:05,707 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_0/completed.sentinel
+2026-06-11 20:14:05,731 - INFO - root - Seed 1
+2026-06-11 20:14:05,749 - DEBUG - root - Start loading data
+2026-06-11 20:14:05,918 - DEBUG - root - Splitting dataset with Seed = 1.
+2026-06-11 20:14:05,918 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:14:05,919 - DEBUG - root - Training Model
+2026-06-11 20:14:05,926 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:14:05,957 - INFO - root - Epoch 0
+2026-06-11 20:14:18,933 - INFO - root - val:auc = 0.6545437740313517
+2026-06-11 20:14:18,933 - INFO - root - train:auc = 0.43445799881251224
+2026-06-11 20:14:18,934 - INFO - root - Validation FDA_APPROVED auc =0.5301020408163266
+2026-06-11 20:14:18,934 - INFO - root - Validation CT_TOX auc =0.7789855072463767
+2026-06-11 20:14:18,939 - INFO - root - Epoch 1
+2026-06-11 20:14:32,117 - INFO - root - val:auc = 0.8274865260113706
+2026-06-11 20:14:32,117 - INFO - root - train:auc = 0.6848068943564154
+2026-06-11 20:14:32,117 - INFO - root - Validation FDA_APPROVED auc =0.8147959183673469
+2026-06-11 20:14:32,117 - INFO - root - Validation CT_TOX auc =0.8401771336553945
+2026-06-11 20:14:32,122 - INFO - root - Epoch 2
+2026-06-11 20:14:44,872 - INFO - root - val:auc = 0.813157267738013
+2026-06-11 20:14:44,872 - INFO - root - train:auc = 0.7827981579210838
+2026-06-11 20:14:44,872 - INFO - root - Validation FDA_APPROVED auc =0.8239795918367346
+2026-06-11 20:14:44,872 - INFO - root - Validation CT_TOX auc =0.8023349436392914
+2026-06-11 20:14:44,872 - INFO - root - Epoch 3
+2026-06-11 20:14:57,632 - INFO - root - val:auc = 0.8197040652009596
+2026-06-11 20:14:57,632 - INFO - root - train:auc = 0.8953566914743434
+2026-06-11 20:14:57,632 - INFO - root - Validation FDA_APPROVED auc =0.8173469387755102
+2026-06-11 20:14:57,632 - INFO - root - Validation CT_TOX auc =0.822061191626409
+2026-06-11 20:14:57,632 - INFO - root - Epoch 4
+2026-06-11 20:15:10,858 - INFO - root - val:auc = 0.8318770745012981
+2026-06-11 20:15:10,859 - INFO - root - train:auc = 0.9429929646289976
+2026-06-11 20:15:10,859 - INFO - root - Validation FDA_APPROVED auc =0.8239795918367347
+2026-06-11 20:15:10,859 - INFO - root - Validation CT_TOX auc =0.8397745571658615
+2026-06-11 20:15:10,865 - INFO - root - Epoch 5
+2026-06-11 20:15:23,706 - INFO - root - val:auc = 0.8378122021755563
+2026-06-11 20:15:23,706 - INFO - root - train:auc = 0.9569911253172556
+2026-06-11 20:15:23,706 - INFO - root - Validation FDA_APPROVED auc =0.838265306122449
+2026-06-11 20:15:23,706 - INFO - root - Validation CT_TOX auc =0.8373590982286635
+2026-06-11 20:15:23,712 - INFO - root - Epoch 6
+2026-06-11 20:15:36,217 - INFO - root - val:auc = 0.8672881954714253
+2026-06-11 20:15:36,217 - INFO - root - train:auc = 0.9544847951326618
+2026-06-11 20:15:36,218 - INFO - root - Validation FDA_APPROVED auc =0.8658163265306124
+2026-06-11 20:15:36,218 - INFO - root - Validation CT_TOX auc =0.8687600644122383
+2026-06-11 20:15:36,223 - INFO - root - Epoch 7
+2026-06-11 20:15:49,305 - INFO - root - val:auc = 0.8715152486115219
+2026-06-11 20:15:49,305 - INFO - root - train:auc = 0.976928991953633
+2026-06-11 20:15:49,305 - INFO - root - Validation FDA_APPROVED auc =0.8658163265306121
+2026-06-11 20:15:49,305 - INFO - root - Validation CT_TOX auc =0.8772141706924315
+2026-06-11 20:15:49,310 - INFO - root - Epoch 8
+2026-06-11 20:16:02,168 - INFO - root - val:auc = 0.8808303756285123
+2026-06-11 20:16:02,168 - INFO - root - train:auc = 0.9767474614074856
+2026-06-11 20:16:02,168 - INFO - root - Validation FDA_APPROVED auc =0.8739795918367347
+2026-06-11 20:16:02,168 - INFO - root - Validation CT_TOX auc =0.8876811594202898
+2026-06-11 20:16:02,174 - INFO - root - Epoch 9
+2026-06-11 20:16:14,632 - INFO - root - val:auc = 0.8681331953071083
+2026-06-11 20:16:14,632 - INFO - root - train:auc = 0.976030172071428
+2026-06-11 20:16:14,632 - INFO - root - Validation FDA_APPROVED auc =0.8642857142857142
+2026-06-11 20:16:14,632 - INFO - root - Validation CT_TOX auc =0.8719806763285024
+2026-06-11 20:16:14,632 - INFO - root - Epoch 10
+2026-06-11 20:16:27,591 - INFO - root - val:auc = 0.8675412435505603
+2026-06-11 20:16:27,591 - INFO - root - train:auc = 0.9889454547533256
+2026-06-11 20:16:27,591 - INFO - root - Validation FDA_APPROVED auc =0.8586734693877551
+2026-06-11 20:16:27,591 - INFO - root - Validation CT_TOX auc =0.8764090177133654
+2026-06-11 20:16:27,591 - INFO - root - Epoch 11
+2026-06-11 20:16:39,750 - INFO - root - val:auc = 0.8706681948141575
+2026-06-11 20:16:39,751 - INFO - root - train:auc = 0.9867931793252215
+2026-06-11 20:16:39,751 - INFO - root - Validation FDA_APPROVED auc =0.8596938775510203
+2026-06-11 20:16:39,751 - INFO - root - Validation CT_TOX auc =0.8816425120772947
+2026-06-11 20:16:39,751 - INFO - root - Epoch 12
+2026-06-11 20:16:51,795 - INFO - root - val:auc = 0.865313105918696
+2026-06-11 20:16:51,796 - INFO - root - train:auc = 0.9937080869056085
+2026-06-11 20:16:51,796 - INFO - root - Validation FDA_APPROVED auc =0.8566326530612245
+2026-06-11 20:16:51,796 - INFO - root - Validation CT_TOX auc =0.8739935587761675
+2026-06-11 20:16:51,796 - INFO - root - Epoch 13
+2026-06-11 20:17:04,291 - INFO - root - val:auc = 0.8679438200400933
+2026-06-11 20:17:04,291 - INFO - root - train:auc = 0.9950144048199657
+2026-06-11 20:17:04,291 - INFO - root - Validation FDA_APPROVED auc =0.858673469387755
+2026-06-11 20:17:04,291 - INFO - root - Validation CT_TOX auc =0.8772141706924316
+2026-06-11 20:17:04,291 - INFO - root - Epoch 14
+2026-06-11 20:17:16,581 - INFO - root - val:auc = 0.865715682408229
+2026-06-11 20:17:16,581 - INFO - root - train:auc = 0.9954794898892654
+2026-06-11 20:17:16,581 - INFO - root - Validation FDA_APPROVED auc =0.8566326530612245
+2026-06-11 20:17:16,581 - INFO - root - Validation CT_TOX auc =0.8747987117552335
+2026-06-11 20:17:16,581 - INFO - root - Epoch 15
+2026-06-11 20:17:28,836 - INFO - root - val:auc = 0.8721051464063887
+2026-06-11 20:17:28,836 - INFO - root - train:auc = 0.9951027299434663
+2026-06-11 20:17:28,836 - INFO - root - Validation FDA_APPROVED auc =0.8637755102040818
+2026-06-11 20:17:28,836 - INFO - root - Validation CT_TOX auc =0.8804347826086956
+2026-06-11 20:17:28,836 - INFO - root - Epoch 16
+2026-06-11 20:17:41,106 - INFO - root - val:auc = 0.8700922639587236
+2026-06-11 20:17:41,106 - INFO - root - train:auc = 0.9963862563574908
+2026-06-11 20:17:41,106 - INFO - root - Validation FDA_APPROVED auc =0.8637755102040816
+2026-06-11 20:17:41,106 - INFO - root - Validation CT_TOX auc =0.8764090177133655
+2026-06-11 20:17:41,106 - INFO - root - Epoch 17
+2026-06-11 20:17:54,241 - INFO - root - val:auc = 0.8729102993854547
+2026-06-11 20:17:54,241 - INFO - root - train:auc = 0.9956988716913739
+2026-06-11 20:17:54,241 - INFO - root - Validation FDA_APPROVED auc =0.8637755102040816
+2026-06-11 20:17:54,241 - INFO - root - Validation CT_TOX auc =0.8820450885668277
+2026-06-11 20:17:54,241 - INFO - root - Epoch 18
+2026-06-11 20:18:06,545 - INFO - root - val:auc = 0.868856600611259
+2026-06-11 20:18:06,545 - INFO - root - train:auc = 0.9970926085794781
+2026-06-11 20:18:06,545 - INFO - root - Validation FDA_APPROVED auc =0.8596938775510203
+2026-06-11 20:18:06,545 - INFO - root - Validation CT_TOX auc =0.8780193236714976
+2026-06-11 20:18:06,545 - INFO - root - Epoch 19
+2026-06-11 20:18:18,766 - INFO - root - val:auc = 0.8683743304084919
+2026-06-11 20:18:18,766 - INFO - root - train:auc = 0.9977093878841221
+2026-06-11 20:18:18,766 - INFO - root - Validation FDA_APPROVED auc =0.8627551020408163
+2026-06-11 20:18:18,766 - INFO - root - Validation CT_TOX auc =0.8739935587761675
+2026-06-11 20:18:18,766 - INFO - root - Best validation auc = 0.880830 on epoch 8
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:18:18,774 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:18:18,775 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:18:20,070 - INFO - root - test:auc = 0.7806304032717296
+2026-06-11 20:18:20,070 - INFO - root - Test FDA_APPROVED auc =0.7455673758865249
+2026-06-11 20:18:20,070 - INFO - root - Test CT_TOX auc =0.8156934306569343
+2026-06-11 20:18:20,071 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_1/completed.sentinel
+2026-06-11 20:18:20,133 - INFO - root - Seed 2
+2026-06-11 20:18:20,135 - DEBUG - root - Start loading data
+2026-06-11 20:18:20,523 - DEBUG - root - Splitting dataset with Seed = 2.
+2026-06-11 20:18:20,523 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:18:20,523 - DEBUG - root - Training Model
+2026-06-11 20:18:20,530 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:18:20,575 - INFO - root - Epoch 0
+2026-06-11 20:18:33,076 - INFO - root - val:auc = 0.4599013479610494
+2026-06-11 20:18:33,076 - INFO - root - train:auc = 0.40750740051955747
+2026-06-11 20:18:33,076 - INFO - root - Validation FDA_APPROVED auc =0.5925925925925926
+2026-06-11 20:18:33,076 - INFO - root - Validation CT_TOX auc =0.3272101033295063
+2026-06-11 20:18:33,082 - INFO - root - Epoch 1
+2026-06-11 20:18:45,585 - INFO - root - val:auc = 0.812173463168488
+2026-06-11 20:18:45,585 - INFO - root - train:auc = 0.6904849631756782
+2026-06-11 20:18:45,585 - INFO - root - Validation FDA_APPROVED auc =0.8246913580246914
+2026-06-11 20:18:45,585 - INFO - root - Validation CT_TOX auc =0.7996555683122847
+2026-06-11 20:18:45,590 - INFO - root - Epoch 2
+2026-06-11 20:18:57,893 - INFO - root - val:auc = 0.790898782441071
+2026-06-11 20:18:57,893 - INFO - root - train:auc = 0.8292552062800027
+2026-06-11 20:18:57,893 - INFO - root - Validation FDA_APPROVED auc =0.7827160493827161
+2026-06-11 20:18:57,893 - INFO - root - Validation CT_TOX auc =0.799081515499426
+2026-06-11 20:18:57,893 - INFO - root - Epoch 3
+2026-06-11 20:19:10,494 - INFO - root - val:auc = 0.7777338379328429
+2026-06-11 20:19:10,495 - INFO - root - train:auc = 0.9039716706587202
+2026-06-11 20:19:10,495 - INFO - root - Validation FDA_APPROVED auc =0.8493827160493826
+2026-06-11 20:19:10,495 - INFO - root - Validation CT_TOX auc =0.7060849598163031
+2026-06-11 20:19:10,495 - INFO - root - Epoch 4
+2026-06-11 20:19:22,898 - INFO - root - val:auc = 0.8408208246516704
+2026-06-11 20:19:22,898 - INFO - root - train:auc = 0.954915645004476
+2026-06-11 20:19:22,898 - INFO - root - Validation FDA_APPROVED auc =0.8395061728395062
+2026-06-11 20:19:22,898 - INFO - root - Validation CT_TOX auc =0.8421354764638347
+2026-06-11 20:19:22,903 - INFO - root - Epoch 5
+2026-06-11 20:19:36,439 - INFO - root - val:auc = 0.8165437059715667
+2026-06-11 20:19:36,439 - INFO - root - train:auc = 0.958498454443498
+2026-06-11 20:19:36,439 - INFO - root - Validation FDA_APPROVED auc =0.8265432098765433
+2026-06-11 20:19:36,439 - INFO - root - Validation CT_TOX auc =0.80654420206659
+2026-06-11 20:19:36,439 - INFO - root - Epoch 6
+2026-06-11 20:19:54,021 - INFO - root - val:auc = 0.8286636617482389
+2026-06-11 20:19:54,021 - INFO - root - train:auc = 0.9746953405190429
+2026-06-11 20:19:54,021 - INFO - root - Validation FDA_APPROVED auc =0.828395061728395
+2026-06-11 20:19:54,021 - INFO - root - Validation CT_TOX auc =0.8289322617680828
+2026-06-11 20:19:54,021 - INFO - root - Epoch 7
+2026-06-11 20:20:13,021 - INFO - root - val:auc = 0.8516941645051098
+2026-06-11 20:20:13,021 - INFO - root - train:auc = 0.984526342507586
+2026-06-11 20:20:13,021 - INFO - root - Validation FDA_APPROVED auc =0.8549382716049384
+2026-06-11 20:20:13,022 - INFO - root - Validation CT_TOX auc =0.8484500574052812
+2026-06-11 20:20:13,030 - INFO - root - Epoch 8
+2026-06-11 20:20:30,783 - INFO - root - val:auc = 0.8453026888350271
+2026-06-11 20:20:30,783 - INFO - root - train:auc = 0.9868274366815528
+2026-06-11 20:20:30,783 - INFO - root - Validation FDA_APPROVED auc =0.8691358024691358
+2026-06-11 20:20:30,783 - INFO - root - Validation CT_TOX auc =0.8214695752009185
+2026-06-11 20:20:30,783 - INFO - root - Epoch 9
+2026-06-11 20:20:46,833 - INFO - root - val:auc = 0.8595459313121006
+2026-06-11 20:20:46,833 - INFO - root - train:auc = 0.9849748326573986
+2026-06-11 20:20:46,833 - INFO - root - Validation FDA_APPROVED auc =0.8660493827160494
+2026-06-11 20:20:46,833 - INFO - root - Validation CT_TOX auc =0.8530424799081516
+2026-06-11 20:20:46,838 - INFO - root - Epoch 10
+2026-06-11 20:21:03,062 - INFO - root - val:auc = 0.849684979660104
+2026-06-11 20:21:03,062 - INFO - root - train:auc = 0.9865778822567449
+2026-06-11 20:21:03,062 - INFO - root - Validation FDA_APPROVED auc =0.8549382716049383
+2026-06-11 20:21:03,062 - INFO - root - Validation CT_TOX auc =0.8444316877152698
+2026-06-11 20:21:03,062 - INFO - root - Epoch 11
+2026-06-11 20:21:21,419 - INFO - root - val:auc = 0.8251856812802087
+2026-06-11 20:21:21,420 - INFO - root - train:auc = 0.9918931311011745
+2026-06-11 20:21:21,420 - INFO - root - Validation FDA_APPROVED auc =0.8438271604938272
+2026-06-11 20:21:21,420 - INFO - root - Validation CT_TOX auc =0.8065442020665902
+2026-06-11 20:21:21,420 - INFO - root - Epoch 12
+2026-06-11 20:21:44,350 - INFO - root - val:auc = 0.8359846068801293
+2026-06-11 20:21:44,350 - INFO - root - train:auc = 0.9923015593340052
+2026-06-11 20:21:44,350 - INFO - root - Validation FDA_APPROVED auc =0.8407407407407407
+2026-06-11 20:21:44,351 - INFO - root - Validation CT_TOX auc =0.8312284730195179
+2026-06-11 20:21:44,351 - INFO - root - Epoch 13
+2026-06-11 20:22:09,430 - INFO - root - val:auc = 0.8024577964876473
+2026-06-11 20:22:09,431 - INFO - root - train:auc = 0.9913879624730864
+2026-06-11 20:22:09,431 - INFO - root - Validation FDA_APPROVED auc =0.825925925925926
+2026-06-11 20:22:09,431 - INFO - root - Validation CT_TOX auc =0.7789896670493686
+2026-06-11 20:22:09,431 - INFO - root - Epoch 14
+2026-06-11 20:22:34,357 - INFO - root - val:auc = 0.8175068390242519
+2026-06-11 20:22:34,358 - INFO - root - train:auc = 0.9916110801171619
+2026-06-11 20:22:34,358 - INFO - root - Validation FDA_APPROVED auc =0.8376543209876542
+2026-06-11 20:22:34,358 - INFO - root - Validation CT_TOX auc =0.7973593570608497
+2026-06-11 20:22:34,358 - INFO - root - Epoch 15
+2026-06-11 20:23:00,533 - INFO - root - val:auc = 0.8522682173179685
+2026-06-11 20:23:00,533 - INFO - root - train:auc = 0.9933013059532769
+2026-06-11 20:23:00,533 - INFO - root - Validation FDA_APPROVED auc =0.8549382716049382
+2026-06-11 20:23:00,533 - INFO - root - Validation CT_TOX auc =0.8495981630309989
+2026-06-11 20:23:00,533 - INFO - root - Epoch 16
+2026-06-11 20:23:25,977 - INFO - root - val:auc = 0.8576076171847316
+2026-06-11 20:23:25,977 - INFO - root - train:auc = 0.9937429227390036
+2026-06-11 20:23:25,977 - INFO - root - Validation FDA_APPROVED auc =0.8598765432098765
+2026-06-11 20:23:25,978 - INFO - root - Validation CT_TOX auc =0.8553386911595867
+2026-06-11 20:23:25,978 - INFO - root - Epoch 17
+2026-06-11 20:23:51,307 - INFO - root - val:auc = 0.8509255715723377
+2026-06-11 20:23:51,308 - INFO - root - train:auc = 0.9949262752919882
+2026-06-11 20:23:51,308 - INFO - root - Validation FDA_APPROVED auc =0.8493827160493826
+2026-06-11 20:23:51,308 - INFO - root - Validation CT_TOX auc =0.8524684270952928
+2026-06-11 20:23:51,308 - INFO - root - Epoch 18
+2026-06-11 20:24:16,608 - INFO - root - val:auc = 0.8269294552876643
+2026-06-11 20:24:16,608 - INFO - root - train:auc = 0.995253373397781
+2026-06-11 20:24:16,608 - INFO - root - Validation FDA_APPROVED auc =0.8444444444444443
+2026-06-11 20:24:16,608 - INFO - root - Validation CT_TOX auc =0.8094144661308841
+2026-06-11 20:24:16,608 - INFO - root - Epoch 19
+2026-06-11 20:24:41,363 - INFO - root - val:auc = 0.8424937279414892
+2026-06-11 20:24:41,363 - INFO - root - train:auc = 0.9947549130851059
+2026-06-11 20:24:41,363 - INFO - root - Validation FDA_APPROVED auc =0.8462962962962963
+2026-06-11 20:24:41,363 - INFO - root - Validation CT_TOX auc =0.8386911595866821
+2026-06-11 20:24:41,363 - INFO - root - Best validation auc = 0.859546 on epoch 9
+2026-06-11 20:24:41,371 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:24:41,372 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:24:44,245 - INFO - root - test:auc = 0.6493159983291562
+2026-06-11 20:24:44,245 - INFO - root - Test FDA_APPROVED auc =0.6365079365079365
+2026-06-11 20:24:44,245 - INFO - root - Test CT_TOX auc =0.662124060150376
+2026-06-11 20:24:44,245 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_2/completed.sentinel
+2026-06-11 20:24:44,290 - INFO - root - Seed 3
+2026-06-11 20:24:44,292 - DEBUG - root - Start loading data
+2026-06-11 20:24:44,437 - DEBUG - root - Splitting dataset with Seed = 3.
+2026-06-11 20:24:44,438 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:24:44,438 - DEBUG - root - Training Model
+2026-06-11 20:24:44,444 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:24:44,562 - INFO - root - Epoch 0
+2026-06-11 20:25:09,934 - INFO - root - val:auc = 0.4359154617104001
+2026-06-11 20:25:09,934 - INFO - root - train:auc = 0.460627655927231
+2026-06-11 20:25:09,934 - INFO - root - Validation FDA_APPROVED auc =0.4154589371980677
+2026-06-11 20:25:09,934 - INFO - root - Validation CT_TOX auc =0.4563719862227325
+2026-06-11 20:25:09,940 - INFO - root - Epoch 1
+2026-06-11 20:25:35,344 - INFO - root - val:auc = 0.5768782434908328
+2026-06-11 20:25:35,344 - INFO - root - train:auc = 0.5350874187811652
+2026-06-11 20:25:35,344 - INFO - root - Validation FDA_APPROVED auc =0.5136876006441224
+2026-06-11 20:25:35,345 - INFO - root - Validation CT_TOX auc =0.6400688863375431
+2026-06-11 20:25:35,350 - INFO - root - Epoch 2
+2026-06-11 20:26:00,768 - INFO - root - val:auc = 0.6455806253015857
+2026-06-11 20:26:00,768 - INFO - root - train:auc = 0.8103002412427218
+2026-06-11 20:26:00,768 - INFO - root - Validation FDA_APPROVED auc =0.6884057971014492
+2026-06-11 20:26:00,768 - INFO - root - Validation CT_TOX auc =0.6027554535017221
+2026-06-11 20:26:00,773 - INFO - root - Epoch 3
+2026-06-11 20:26:26,187 - INFO - root - val:auc = 0.7149587439983287
+2026-06-11 20:26:26,187 - INFO - root - train:auc = 0.8428901257839012
+2026-06-11 20:26:26,188 - INFO - root - Validation FDA_APPROVED auc =0.7238325281803543
+2026-06-11 20:26:26,188 - INFO - root - Validation CT_TOX auc =0.7060849598163031
+2026-06-11 20:26:26,192 - INFO - root - Epoch 4
+2026-06-11 20:26:51,814 - INFO - root - val:auc = 0.7038317331957825
+2026-06-11 20:26:51,814 - INFO - root - train:auc = 0.8432862649799957
+2026-06-11 20:26:51,815 - INFO - root - Validation FDA_APPROVED auc =0.7342995169082126
+2026-06-11 20:26:51,815 - INFO - root - Validation CT_TOX auc =0.6733639494833524
+2026-06-11 20:26:51,815 - INFO - root - Epoch 5
+2026-06-11 20:27:17,322 - INFO - root - val:auc = 0.7160097875542392
+2026-06-11 20:27:17,322 - INFO - root - train:auc = 0.9259492060056689
+2026-06-11 20:27:17,322 - INFO - root - Validation FDA_APPROVED auc =0.7431561996779388
+2026-06-11 20:27:17,322 - INFO - root - Validation CT_TOX auc =0.6888633754305395
+2026-06-11 20:27:17,327 - INFO - root - Epoch 6
+2026-06-11 20:27:42,982 - INFO - root - val:auc = 0.7779178244784994
+2026-06-11 20:27:42,983 - INFO - root - train:auc = 0.9098928701865581
+2026-06-11 20:27:42,983 - INFO - root - Validation FDA_APPROVED auc =0.7705314009661836
+2026-06-11 20:27:42,983 - INFO - root - Validation CT_TOX auc =0.7853042479908152
+2026-06-11 20:27:42,987 - INFO - root - Epoch 7
+2026-06-11 20:28:07,596 - INFO - root - val:auc = 0.7742983336753615
+2026-06-11 20:28:07,596 - INFO - root - train:auc = 0.9527525433031485
+2026-06-11 20:28:07,596 - INFO - root - Validation FDA_APPROVED auc =0.7673107890499195
+2026-06-11 20:28:07,596 - INFO - root - Validation CT_TOX auc =0.7812858783008036
+2026-06-11 20:28:07,596 - INFO - root - Epoch 8
+2026-06-11 20:28:33,021 - INFO - root - val:auc = 0.7869385883662328
+2026-06-11 20:28:33,021 - INFO - root - train:auc = 0.974817618944706
+2026-06-11 20:28:33,021 - INFO - root - Validation FDA_APPROVED auc =0.77938808373591
+2026-06-11 20:28:33,021 - INFO - root - Validation CT_TOX auc =0.7944890929965557
+2026-06-11 20:28:33,025 - INFO - root - Epoch 9
+2026-06-11 20:28:52,941 - INFO - root - val:auc = 0.8003354650012664
+2026-06-11 20:28:52,941 - INFO - root - train:auc = 0.9726376335728495
+2026-06-11 20:28:52,941 - INFO - root - Validation FDA_APPROVED auc =0.8027375201288244
+2026-06-11 20:28:52,941 - INFO - root - Validation CT_TOX auc =0.7979334098737084
+2026-06-11 20:28:52,946 - INFO - root - Epoch 10
+2026-06-11 20:29:13,028 - INFO - root - val:auc = 0.7857382541029524
+2026-06-11 20:29:13,029 - INFO - root - train:auc = 0.9831675817450604
+2026-06-11 20:29:13,029 - INFO - root - Validation FDA_APPROVED auc =0.785024154589372
+2026-06-11 20:29:13,029 - INFO - root - Validation CT_TOX auc =0.7864523536165328
+2026-06-11 20:29:13,029 - INFO - root - Epoch 11
+2026-06-11 20:29:25,779 - INFO - root - val:auc = 0.8060163692869728
+2026-06-11 20:29:25,779 - INFO - root - train:auc = 0.9883152595641052
+2026-06-11 20:29:25,779 - INFO - root - Validation FDA_APPROVED auc =0.8003220611916264
+2026-06-11 20:29:25,779 - INFO - root - Validation CT_TOX auc =0.8117106773823192
+2026-06-11 20:29:25,783 - INFO - root - Epoch 12
+2026-06-11 20:29:38,015 - INFO - root - val:auc = 0.7940620198894047
+2026-06-11 20:29:38,015 - INFO - root - train:auc = 0.9887729734363359
+2026-06-11 20:29:38,015 - INFO - root - Validation FDA_APPROVED auc =0.785024154589372
+2026-06-11 20:29:38,015 - INFO - root - Validation CT_TOX auc =0.8030998851894374
+2026-06-11 20:29:38,015 - INFO - root - Epoch 13
+2026-06-11 20:29:50,940 - INFO - root - val:auc = 0.7930294643467908
+2026-06-11 20:29:50,940 - INFO - root - train:auc = 0.9888884227839917
+2026-06-11 20:29:50,940 - INFO - root - Validation FDA_APPROVED auc =0.785829307568438
+2026-06-11 20:29:50,940 - INFO - root - Validation CT_TOX auc =0.8002296211251435
+2026-06-11 20:29:50,940 - INFO - root - Epoch 14
+2026-06-11 20:30:03,145 - INFO - root - val:auc = 0.8033735077862267
+2026-06-11 20:30:03,145 - INFO - root - train:auc = 0.9903211100310263
+2026-06-11 20:30:03,145 - INFO - root - Validation FDA_APPROVED auc =0.7979066022544282
+2026-06-11 20:30:03,145 - INFO - root - Validation CT_TOX auc =0.8088404133180254
+2026-06-11 20:30:03,145 - INFO - root - Epoch 15
+2026-06-11 20:30:15,504 - INFO - root - val:auc = 0.7873337696504472
+2026-06-11 20:30:15,504 - INFO - root - train:auc = 0.9939241814550315
+2026-06-11 20:30:15,504 - INFO - root - Validation FDA_APPROVED auc =0.7721417069243157
+2026-06-11 20:30:15,504 - INFO - root - Validation CT_TOX auc =0.8025258323765786
+2026-06-11 20:30:15,504 - INFO - root - Epoch 16
+2026-06-11 20:30:27,602 - INFO - root - val:auc = 0.8014165515787839
+2026-06-11 20:30:27,602 - INFO - root - train:auc = 0.9930876735463624
+2026-06-11 20:30:27,602 - INFO - root - Validation FDA_APPROVED auc =0.7922705314009661
+2026-06-11 20:30:27,602 - INFO - root - Validation CT_TOX auc =0.8105625717566016
+2026-06-11 20:30:27,602 - INFO - root - Epoch 17
+2026-06-11 20:30:38,856 - INFO - root - val:auc = 0.7900436501993933
+2026-06-11 20:30:38,856 - INFO - root - train:auc = 0.9886149301374036
+2026-06-11 20:30:38,856 - INFO - root - Validation FDA_APPROVED auc =0.785024154589372
+2026-06-11 20:30:38,857 - INFO - root - Validation CT_TOX auc =0.7950631458094144
+2026-06-11 20:30:38,857 - INFO - root - Epoch 18
+2026-06-11 20:30:49,969 - INFO - root - val:auc = 0.7891229471372235
+2026-06-11 20:30:49,970 - INFO - root - train:auc = 0.994807066991009
+2026-06-11 20:30:49,970 - INFO - root - Validation FDA_APPROVED auc =0.7826086956521738
+2026-06-11 20:30:49,970 - INFO - root - Validation CT_TOX auc =0.7956371986222732
+2026-06-11 20:30:49,970 - INFO - root - Epoch 19
+2026-06-11 20:31:01,162 - INFO - root - val:auc = 0.7957319496904183
+2026-06-11 20:31:01,162 - INFO - root - train:auc = 0.9940838870431894
+2026-06-11 20:31:01,162 - INFO - root - Validation FDA_APPROVED auc =0.7906602254428341
+2026-06-11 20:31:01,162 - INFO - root - Validation CT_TOX auc =0.8008036739380023
+2026-06-11 20:31:01,162 - INFO - root - Best validation auc = 0.806016 on epoch 11
+2026-06-11 20:31:01,169 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:31:01,169 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:31:01,170 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:31:02,219 - INFO - root - test:auc = 0.6866508402935599
+2026-06-11 20:31:02,219 - INFO - root - Test FDA_APPROVED auc =0.6941649899396378
+2026-06-11 20:31:02,219 - INFO - root - Test CT_TOX auc =0.679136690647482
+2026-06-11 20:31:02,220 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_3/completed.sentinel
+2026-06-11 20:31:02,263 - INFO - root - Seed 4
+2026-06-11 20:31:02,265 - DEBUG - root - Start loading data
+2026-06-11 20:31:02,411 - DEBUG - root - Splitting dataset with Seed = 4.
+2026-06-11 20:31:02,412 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:31:02,412 - DEBUG - root - Training Model
+2026-06-11 20:31:02,417 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:31:02,442 - INFO - root - Epoch 0
+2026-06-11 20:31:14,465 - INFO - root - val:auc = 0.4210777687663333
+2026-06-11 20:31:14,465 - INFO - root - train:auc = 0.4059384845108348
+2026-06-11 20:31:14,465 - INFO - root - Validation FDA_APPROVED auc =0.32116788321167883
+2026-06-11 20:31:14,465 - INFO - root - Validation CT_TOX auc =0.5209876543209877
+2026-06-11 20:31:14,471 - INFO - root - Epoch 1
+2026-06-11 20:31:26,253 - INFO - root - val:auc = 0.6115008560872308
+2026-06-11 20:31:26,253 - INFO - root - train:auc = 0.6997185979603349
+2026-06-11 20:31:26,254 - INFO - root - Validation FDA_APPROVED auc =0.389051094890511
+2026-06-11 20:31:26,254 - INFO - root - Validation CT_TOX auc =0.8339506172839506
+2026-06-11 20:31:26,258 - INFO - root - Epoch 2
+2026-06-11 20:31:38,124 - INFO - root - val:auc = 0.5358610435252771
+2026-06-11 20:31:38,124 - INFO - root - train:auc = 0.8191153237973796
+2026-06-11 20:31:38,124 - INFO - root - Validation FDA_APPROVED auc =0.5087591240875913
+2026-06-11 20:31:38,124 - INFO - root - Validation CT_TOX auc =0.5629629629629629
+2026-06-11 20:31:38,124 - INFO - root - Epoch 3
+2026-06-11 20:31:49,384 - INFO - root - val:auc = 0.7212287104622871
+2026-06-11 20:31:49,385 - INFO - root - train:auc = 0.9038972919337847
+2026-06-11 20:31:49,385 - INFO - root - Validation FDA_APPROVED auc =0.6591240875912409
+2026-06-11 20:31:49,385 - INFO - root - Validation CT_TOX auc =0.7833333333333333
+2026-06-11 20:31:49,389 - INFO - root - Epoch 4
+2026-06-11 20:32:00,810 - INFO - root - val:auc = 0.7555533026944219
+2026-06-11 20:32:00,810 - INFO - root - train:auc = 0.9357292303859615
+2026-06-11 20:32:00,810 - INFO - root - Validation FDA_APPROVED auc =0.6919708029197081
+2026-06-11 20:32:00,811 - INFO - root - Validation CT_TOX auc =0.8191358024691358
+2026-06-11 20:32:00,815 - INFO - root - Epoch 5
+2026-06-11 20:32:12,338 - INFO - root - val:auc = 0.7331035414977021
+2026-06-11 20:32:12,338 - INFO - root - train:auc = 0.9229306857113826
+2026-06-11 20:32:12,338 - INFO - root - Validation FDA_APPROVED auc =0.6810218978102189
+2026-06-11 20:32:12,338 - INFO - root - Validation CT_TOX auc =0.7851851851851852
+2026-06-11 20:32:12,338 - INFO - root - Epoch 6
+2026-06-11 20:32:24,139 - INFO - root - val:auc = 0.7454244390375777
+2026-06-11 20:32:24,139 - INFO - root - train:auc = 0.9776107652853063
+2026-06-11 20:32:24,139 - INFO - root - Validation FDA_APPROVED auc =0.6927007299270074
+2026-06-11 20:32:24,139 - INFO - root - Validation CT_TOX auc =0.7981481481481482
+2026-06-11 20:32:24,139 - INFO - root - Epoch 7
+2026-06-11 20:32:35,848 - INFO - root - val:auc = 0.5967829143011625
+2026-06-11 20:32:35,848 - INFO - root - train:auc = 0.9833967449922776
+2026-06-11 20:32:35,848 - INFO - root - Validation FDA_APPROVED auc =0.5343065693430658
+2026-06-11 20:32:35,848 - INFO - root - Validation CT_TOX auc =0.6592592592592592
+2026-06-11 20:32:35,849 - INFO - root - Epoch 8
+2026-06-11 20:32:47,317 - INFO - root - val:auc = 0.7648215733982158
+2026-06-11 20:32:47,317 - INFO - root - train:auc = 0.988976287259991
+2026-06-11 20:32:47,317 - INFO - root - Validation FDA_APPROVED auc =0.724087591240876
+2026-06-11 20:32:47,317 - INFO - root - Validation CT_TOX auc =0.8055555555555556
+2026-06-11 20:32:47,322 - INFO - root - Epoch 9
+2026-06-11 20:32:59,224 - INFO - root - val:auc = 0.7216837884112823
+2026-06-11 20:32:59,225 - INFO - root - train:auc = 0.9901246649087774
+2026-06-11 20:32:59,225 - INFO - root - Validation FDA_APPROVED auc =0.681021897810219
+2026-06-11 20:32:59,225 - INFO - root - Validation CT_TOX auc =0.7623456790123456
+2026-06-11 20:32:59,225 - INFO - root - Epoch 10
+2026-06-11 20:33:11,405 - INFO - root - val:auc = 0.6782598900603767
+2026-06-11 20:33:11,405 - INFO - root - train:auc = 0.9918369111531132
+2026-06-11 20:33:11,406 - INFO - root - Validation FDA_APPROVED auc =0.6182481751824818
+2026-06-11 20:33:11,406 - INFO - root - Validation CT_TOX auc =0.7382716049382716
+2026-06-11 20:33:11,406 - INFO - root - Epoch 11
+2026-06-11 20:33:23,009 - INFO - root - val:auc = 0.7038050824547175
+2026-06-11 20:33:23,010 - INFO - root - train:auc = 0.9945969390655802
+2026-06-11 20:33:23,010 - INFO - root - Validation FDA_APPROVED auc =0.6613138686131387
+2026-06-11 20:33:23,010 - INFO - root - Validation CT_TOX auc =0.7462962962962962
+2026-06-11 20:33:23,010 - INFO - root - Epoch 12
+2026-06-11 20:33:34,114 - INFO - root - val:auc = 0.742871947373164
+2026-06-11 20:33:34,114 - INFO - root - train:auc = 0.9920243401110591
+2026-06-11 20:33:34,114 - INFO - root - Validation FDA_APPROVED auc =0.6956204379562044
+2026-06-11 20:33:34,114 - INFO - root - Validation CT_TOX auc =0.7901234567901234
+2026-06-11 20:33:34,114 - INFO - root - Epoch 13
+2026-06-11 20:33:45,490 - INFO - root - val:auc = 0.7160944399387221
+2026-06-11 20:33:45,490 - INFO - root - train:auc = 0.9934740436459824
+2026-06-11 20:33:45,490 - INFO - root - Validation FDA_APPROVED auc =0.6605839416058393
+2026-06-11 20:33:45,491 - INFO - root - Validation CT_TOX auc =0.7716049382716049
+2026-06-11 20:33:45,491 - INFO - root - Epoch 14
+2026-06-11 20:33:56,913 - INFO - root - val:auc = 0.7494390375777238
+2026-06-11 20:33:56,914 - INFO - root - train:auc = 0.9908903040436141
+2026-06-11 20:33:56,914 - INFO - root - Validation FDA_APPROVED auc =0.7007299270072993
+2026-06-11 20:33:56,914 - INFO - root - Validation CT_TOX auc =0.7981481481481482
+2026-06-11 20:33:56,914 - INFO - root - Epoch 15
+2026-06-11 20:34:08,523 - INFO - root - val:auc = 0.6976007028926736
+2026-06-11 20:34:08,523 - INFO - root - train:auc = 0.9924126312448013
+2026-06-11 20:34:08,523 - INFO - root - Validation FDA_APPROVED auc =0.648905109489051
+2026-06-11 20:34:08,523 - INFO - root - Validation CT_TOX auc =0.7462962962962962
+2026-06-11 20:34:08,523 - INFO - root - Epoch 16
+2026-06-11 20:34:19,710 - INFO - root - val:auc = 0.724824276831576
+2026-06-11 20:34:19,710 - INFO - root - train:auc = 0.9946844468897997
+2026-06-11 20:34:19,710 - INFO - root - Validation FDA_APPROVED auc =0.6737226277372262
+2026-06-11 20:34:19,710 - INFO - root - Validation CT_TOX auc =0.7759259259259259
+2026-06-11 20:34:19,710 - INFO - root - Epoch 17
+2026-06-11 20:34:31,438 - INFO - root - val:auc = 0.726313418040912
+2026-06-11 20:34:31,438 - INFO - root - train:auc = 0.9968202094878067
+2026-06-11 20:34:31,438 - INFO - root - Validation FDA_APPROVED auc =0.681021897810219
+2026-06-11 20:34:31,438 - INFO - root - Validation CT_TOX auc =0.7716049382716049
+2026-06-11 20:34:31,438 - INFO - root - Epoch 18
+2026-06-11 20:34:43,311 - INFO - root - val:auc = 0.7167680454176805
+2026-06-11 20:34:43,312 - INFO - root - train:auc = 0.9964133309532597
+2026-06-11 20:34:43,312 - INFO - root - Validation FDA_APPROVED auc =0.6613138686131387
+2026-06-11 20:34:43,312 - INFO - root - Validation CT_TOX auc =0.7722222222222223
+2026-06-11 20:34:43,312 - INFO - root - Epoch 19
+2026-06-11 20:34:54,738 - INFO - root - val:auc = 0.7249098855546545
+2026-06-11 20:34:54,738 - INFO - root - train:auc = 0.9965780643469138
+2026-06-11 20:34:54,739 - INFO - root - Validation FDA_APPROVED auc =0.6788321167883212
+2026-06-11 20:34:54,739 - INFO - root - Validation CT_TOX auc =0.7709876543209877
+2026-06-11 20:34:54,739 - INFO - root - Best validation auc = 0.764822 on epoch 8
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:34:54,746 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:34:54,747 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:34:55,763 - INFO - root - test:auc = 0.7374200962436257
+2026-06-11 20:34:55,764 - INFO - root - Test FDA_APPROVED auc =0.7293650793650793
+2026-06-11 20:34:55,764 - INFO - root - Test CT_TOX auc =0.7454751131221721
+2026-06-11 20:34:55,764 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_4/completed.sentinel
+2026-06-11 20:34:55,806 - INFO - root - Seed 5
+2026-06-11 20:34:55,807 - DEBUG - root - Start loading data
+2026-06-11 20:34:55,953 - DEBUG - root - Splitting dataset with Seed = 5.
+2026-06-11 20:34:55,954 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:34:55,954 - DEBUG - root - Training Model
+2026-06-11 20:34:55,960 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:34:55,992 - INFO - root - Epoch 0
+2026-06-11 20:35:07,885 - INFO - root - val:auc = 0.6121962884270112
+2026-06-11 20:35:07,885 - INFO - root - train:auc = 0.4119835103869106
+2026-06-11 20:35:07,885 - INFO - root - Validation FDA_APPROVED auc =0.6175182481751825
+2026-06-11 20:35:07,885 - INFO - root - Validation CT_TOX auc =0.60687432867884
+2026-06-11 20:35:07,891 - INFO - root - Epoch 1
+2026-06-11 20:35:19,427 - INFO - root - val:auc = 0.732301426140952
+2026-06-11 20:35:19,427 - INFO - root - train:auc = 0.6645261979868586
+2026-06-11 20:35:19,427 - INFO - root - Validation FDA_APPROVED auc =0.6912408759124088
+2026-06-11 20:35:19,427 - INFO - root - Validation CT_TOX auc =0.7733619763694952
+2026-06-11 20:35:19,432 - INFO - root - Epoch 2
+2026-06-11 20:35:30,982 - INFO - root - val:auc = 0.7094173128337006
+2026-06-11 20:35:30,982 - INFO - root - train:auc = 0.855219645757419
+2026-06-11 20:35:30,982 - INFO - root - Validation FDA_APPROVED auc =0.7416058394160585
+2026-06-11 20:35:30,982 - INFO - root - Validation CT_TOX auc =0.6772287862513426
+2026-06-11 20:35:30,982 - INFO - root - Epoch 3
+2026-06-11 20:35:42,489 - INFO - root - val:auc = 0.7927250346930935
+2026-06-11 20:35:42,489 - INFO - root - train:auc = 0.9017513209424152
+2026-06-11 20:35:42,489 - INFO - root - Validation FDA_APPROVED auc =0.7766423357664234
+2026-06-11 20:35:42,489 - INFO - root - Validation CT_TOX auc =0.8088077336197637
+2026-06-11 20:35:42,494 - INFO - root - Epoch 4
+2026-06-11 20:35:53,798 - INFO - root - val:auc = 0.8022066375532156
+2026-06-11 20:35:53,798 - INFO - root - train:auc = 0.9547894181148229
+2026-06-11 20:35:53,798 - INFO - root - Validation FDA_APPROVED auc =0.7854014598540145
+2026-06-11 20:35:53,798 - INFO - root - Validation CT_TOX auc =0.8190118152524167
+2026-06-11 20:35:53,803 - INFO - root - Epoch 5
+2026-06-11 20:36:05,434 - INFO - root - val:auc = 0.8126866958846543
+2026-06-11 20:36:05,434 - INFO - root - train:auc = 0.9640655181067503
+2026-06-11 20:36:05,434 - INFO - root - Validation FDA_APPROVED auc =0.7956204379562044
+2026-06-11 20:36:05,434 - INFO - root - Validation CT_TOX auc =0.8297529538131041
+2026-06-11 20:36:05,439 - INFO - root - Epoch 6
+2026-06-11 20:36:16,957 - INFO - root - val:auc = 0.7184343810516907
+2026-06-11 20:36:16,958 - INFO - root - train:auc = 0.9700901061386582
+2026-06-11 20:36:16,958 - INFO - root - Validation FDA_APPROVED auc =0.691970802919708
+2026-06-11 20:36:16,958 - INFO - root - Validation CT_TOX auc =0.7448979591836734
+2026-06-11 20:36:16,958 - INFO - root - Epoch 7
+2026-06-11 20:36:28,487 - INFO - root - val:auc = 0.7946462872509742
+2026-06-11 20:36:28,487 - INFO - root - train:auc = 0.9843557838933282
+2026-06-11 20:36:28,487 - INFO - root - Validation FDA_APPROVED auc =0.7810218978102191
+2026-06-11 20:36:28,487 - INFO - root - Validation CT_TOX auc =0.8082706766917293
+2026-06-11 20:36:28,487 - INFO - root - Epoch 8
+2026-06-11 20:36:40,046 - INFO - root - val:auc = 0.7487322320399539
+2026-06-11 20:36:40,046 - INFO - root - train:auc = 0.9907439585632057
+2026-06-11 20:36:40,046 - INFO - root - Validation FDA_APPROVED auc =0.7343065693430657
+2026-06-11 20:36:40,046 - INFO - root - Validation CT_TOX auc =0.7631578947368421
+2026-06-11 20:36:40,046 - INFO - root - Epoch 9
+2026-06-11 20:36:51,291 - INFO - root - val:auc = 0.7743745442856359
+2026-06-11 20:36:51,291 - INFO - root - train:auc = 0.983115330701275
+2026-06-11 20:36:51,291 - INFO - root - Validation FDA_APPROVED auc =0.7576642335766424
+2026-06-11 20:36:51,291 - INFO - root - Validation CT_TOX auc =0.7910848549946294
+2026-06-11 20:36:51,291 - INFO - root - Epoch 10
+2026-06-11 20:37:02,604 - INFO - root - val:auc = 0.7892341646608702
+2026-06-11 20:37:02,604 - INFO - root - train:auc = 0.9908522191896565
+2026-06-11 20:37:02,604 - INFO - root - Validation FDA_APPROVED auc =0.7766423357664234
+2026-06-11 20:37:02,604 - INFO - root - Validation CT_TOX auc =0.8018259935553169
+2026-06-11 20:37:02,604 - INFO - root - Epoch 11
+2026-06-11 20:37:13,805 - INFO - root - val:auc = 0.8037970316824385
+2026-06-11 20:37:13,805 - INFO - root - train:auc = 0.9894755451308686
+2026-06-11 20:37:13,805 - INFO - root - Validation FDA_APPROVED auc =0.7832116788321167
+2026-06-11 20:37:13,805 - INFO - root - Validation CT_TOX auc =0.8243823845327605
+2026-06-11 20:37:13,805 - INFO - root - Epoch 12
+2026-06-11 20:37:25,644 - INFO - root - val:auc = 0.7946462872509742
+2026-06-11 20:37:25,644 - INFO - root - train:auc = 0.9938659143798516
+2026-06-11 20:37:25,644 - INFO - root - Validation FDA_APPROVED auc =0.781021897810219
+2026-06-11 20:37:25,645 - INFO - root - Validation CT_TOX auc =0.8082706766917294
+2026-06-11 20:37:25,645 - INFO - root - Epoch 13
+2026-06-11 20:37:37,064 - INFO - root - val:auc = 0.7415501736614738
+2026-06-11 20:37:37,065 - INFO - root - train:auc = 0.9940428545803214
+2026-06-11 20:37:37,065 - INFO - root - Validation FDA_APPROVED auc =0.7226277372262774
+2026-06-11 20:37:37,065 - INFO - root - Validation CT_TOX auc =0.7604726100966702
+2026-06-11 20:37:37,065 - INFO - root - Epoch 14
+2026-06-11 20:37:48,622 - INFO - root - val:auc = 0.7797451135659796
+2026-06-11 20:37:48,622 - INFO - root - train:auc = 0.9944424936000862
+2026-06-11 20:37:48,622 - INFO - root - Validation FDA_APPROVED auc =0.7576642335766424
+2026-06-11 20:37:48,622 - INFO - root - Validation CT_TOX auc =0.8018259935553168
+2026-06-11 20:37:48,622 - INFO - root - Epoch 15
+2026-06-11 20:38:00,287 - INFO - root - val:auc = 0.7901910668224262
+2026-06-11 20:38:00,287 - INFO - root - train:auc = 0.9943306275685349
+2026-06-11 20:38:00,287 - INFO - root - Validation FDA_APPROVED auc =0.7737226277372262
+2026-06-11 20:38:00,287 - INFO - root - Validation CT_TOX auc =0.8066595059076263
+2026-06-11 20:38:00,287 - INFO - root - Epoch 16
+2026-06-11 20:38:11,643 - INFO - root - val:auc = 0.7529114757697163
+2026-06-11 20:38:11,643 - INFO - root - train:auc = 0.9941462385893407
+2026-06-11 20:38:11,643 - INFO - root - Validation FDA_APPROVED auc =0.7313868613138687
+2026-06-11 20:38:11,643 - INFO - root - Validation CT_TOX auc =0.7744360902255639
+2026-06-11 20:38:11,643 - INFO - root - Epoch 17
+2026-06-11 20:38:22,940 - INFO - root - val:auc = 0.7665382172846088
+2026-06-11 20:38:22,940 - INFO - root - train:auc = 0.9950829316594707
+2026-06-11 20:38:22,940 - INFO - root - Validation FDA_APPROVED auc =0.743065693430657
+2026-06-11 20:38:22,940 - INFO - root - Validation CT_TOX auc =0.7900107411385606
+2026-06-11 20:38:22,941 - INFO - root - Epoch 18
+2026-06-11 20:38:34,470 - INFO - root - val:auc = 0.7726669384619003
+2026-06-11 20:38:34,471 - INFO - root - train:auc = 0.9954093844639356
+2026-06-11 20:38:34,471 - INFO - root - Validation FDA_APPROVED auc =0.756934306569343
+2026-06-11 20:38:34,471 - INFO - root - Validation CT_TOX auc =0.7883995703544575
+2026-06-11 20:38:34,471 - INFO - root - Epoch 19
+2026-06-11 20:38:45,796 - INFO - root - val:auc = 0.7672132625620359
+2026-06-11 20:38:45,796 - INFO - root - train:auc = 0.9961830257224673
+2026-06-11 20:38:45,797 - INFO - root - Validation FDA_APPROVED auc =0.7481751824817517
+2026-06-11 20:38:45,797 - INFO - root - Validation CT_TOX auc =0.7862513426423201
+2026-06-11 20:38:45,797 - INFO - root - Best validation auc = 0.812687 on epoch 5
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:38:45,804 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:38:45,805 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:38:46,790 - INFO - root - test:auc = 0.6431737588652482
+2026-06-11 20:38:46,790 - INFO - root - Test FDA_APPROVED auc =0.6365248226950355
+2026-06-11 20:38:46,790 - INFO - root - Test CT_TOX auc =0.6498226950354609
+2026-06-11 20:38:46,791 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_5/completed.sentinel
+2026-06-11 20:38:46,834 - INFO - root - Seed 6
+2026-06-11 20:38:46,835 - DEBUG - root - Start loading data
+2026-06-11 20:38:46,982 - DEBUG - root - Splitting dataset with Seed = 6.
+2026-06-11 20:38:46,982 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:38:46,982 - DEBUG - root - Training Model
+2026-06-11 20:38:46,988 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:38:47,022 - INFO - root - Epoch 0
+2026-06-11 20:38:58,147 - INFO - root - val:auc = 0.6320878080144581
+2026-06-11 20:38:58,147 - INFO - root - train:auc = 0.44793064537880045
+2026-06-11 20:38:58,147 - INFO - root - Validation FDA_APPROVED auc =0.585431654676259
+2026-06-11 20:38:58,148 - INFO - root - Validation CT_TOX auc =0.678743961352657
+2026-06-11 20:38:58,153 - INFO - root - Epoch 1
+2026-06-11 20:39:09,446 - INFO - root - val:auc = 0.7319912186193074
+2026-06-11 20:39:09,447 - INFO - root - train:auc = 0.7215070975708511
+2026-06-11 20:39:09,447 - INFO - root - Validation FDA_APPROVED auc =0.7482014388489209
+2026-06-11 20:39:09,447 - INFO - root - Validation CT_TOX auc =0.715780998389694
+2026-06-11 20:39:09,452 - INFO - root - Epoch 2
+2026-06-11 20:39:20,841 - INFO - root - val:auc = 0.8367508891437574
+2026-06-11 20:39:20,841 - INFO - root - train:auc = 0.8808369180977158
+2026-06-11 20:39:20,841 - INFO - root - Validation FDA_APPROVED auc =0.8345323741007195
+2026-06-11 20:39:20,841 - INFO - root - Validation CT_TOX auc =0.8389694041867954
+2026-06-11 20:39:20,846 - INFO - root - Epoch 3
+2026-06-11 20:39:32,363 - INFO - root - val:auc = 0.7467142228246388
+2026-06-11 20:39:32,363 - INFO - root - train:auc = 0.8446551659694213
+2026-06-11 20:39:32,363 - INFO - root - Validation FDA_APPROVED auc =0.7679856115107914
+2026-06-11 20:39:32,363 - INFO - root - Validation CT_TOX auc =0.7254428341384862
+2026-06-11 20:39:32,363 - INFO - root - Epoch 4
+2026-06-11 20:39:43,724 - INFO - root - val:auc = 0.7976850403734983
+2026-06-11 20:39:43,724 - INFO - root - train:auc = 0.9153340180723352
+2026-06-11 20:39:43,724 - INFO - root - Validation FDA_APPROVED auc =0.8111510791366907
+2026-06-11 20:39:43,724 - INFO - root - Validation CT_TOX auc =0.7842190016103059
+2026-06-11 20:39:43,724 - INFO - root - Epoch 5
+2026-06-11 20:39:54,973 - INFO - root - val:auc = 0.8124131129878707
+2026-06-11 20:39:54,973 - INFO - root - train:auc = 0.9605141604053413
+2026-06-11 20:39:54,973 - INFO - root - Validation FDA_APPROVED auc =0.8156474820143885
+2026-06-11 20:39:54,973 - INFO - root - Validation CT_TOX auc =0.8091787439613527
+2026-06-11 20:39:54,973 - INFO - root - Epoch 6
+2026-06-11 20:40:07,348 - INFO - root - val:auc = 0.8208150870607862
+2026-06-11 20:40:07,348 - INFO - root - train:auc = 0.9708284936579611
+2026-06-11 20:40:07,348 - INFO - root - Validation FDA_APPROVED auc =0.8300359712230216
+2026-06-11 20:40:07,348 - INFO - root - Validation CT_TOX auc =0.8115942028985508
+2026-06-11 20:40:07,348 - INFO - root - Epoch 7
+2026-06-11 20:40:18,678 - INFO - root - val:auc = 0.8443947740358437
+2026-06-11 20:40:18,678 - INFO - root - train:auc = 0.987500624068743
+2026-06-11 20:40:18,678 - INFO - root - Validation FDA_APPROVED auc =0.849820143884892
+2026-06-11 20:40:18,678 - INFO - root - Validation CT_TOX auc =0.8389694041867956
+2026-06-11 20:40:18,683 - INFO - root - Epoch 8
+2026-06-11 20:40:30,040 - INFO - root - val:auc = 0.8017578690670651
+2026-06-11 20:40:30,040 - INFO - root - train:auc = 0.9894213977723971
+2026-06-11 20:40:30,040 - INFO - root - Validation FDA_APPROVED auc =0.8120503597122302
+2026-06-11 20:40:30,041 - INFO - root - Validation CT_TOX auc =0.7914653784219001
+2026-06-11 20:40:30,041 - INFO - root - Epoch 9
+2026-06-11 20:40:41,787 - INFO - root - val:auc = 0.7828157763644157
+2026-06-11 20:40:41,787 - INFO - root - train:auc = 0.9779398916178375
+2026-06-11 20:40:41,788 - INFO - root - Validation FDA_APPROVED auc =0.8039568345323741
+2026-06-11 20:40:41,788 - INFO - root - Validation CT_TOX auc =0.7616747181964573
+2026-06-11 20:40:41,788 - INFO - root - Epoch 10
+2026-06-11 20:40:53,479 - INFO - root - val:auc = 0.8470455519642257
+2026-06-11 20:40:53,479 - INFO - root - train:auc = 0.9870248910519579
+2026-06-11 20:40:53,479 - INFO - root - Validation FDA_APPROVED auc =0.85431654676259
+2026-06-11 20:40:53,479 - INFO - root - Validation CT_TOX auc =0.8397745571658616
+2026-06-11 20:40:53,484 - INFO - root - Epoch 11
+2026-06-11 20:41:04,173 - INFO - root - val:auc = 0.8578629849743393
+2026-06-11 20:41:04,173 - INFO - root - train:auc = 0.9883486987109964
+2026-06-11 20:41:04,173 - INFO - root - Validation FDA_APPROVED auc =0.868705035971223
+2026-06-11 20:41:04,174 - INFO - root - Validation CT_TOX auc =0.8470209339774557
+2026-06-11 20:41:04,179 - INFO - root - Epoch 12
+2026-06-11 20:41:14,809 - INFO - root - val:auc = 0.842334827789942
+2026-06-11 20:41:14,809 - INFO - root - train:auc = 0.991989649115101
+2026-06-11 20:41:14,809 - INFO - root - Validation FDA_APPROVED auc =0.8489208633093526
+2026-06-11 20:41:14,809 - INFO - root - Validation CT_TOX auc =0.8357487922705313
+2026-06-11 20:41:14,809 - INFO - root - Epoch 13
+2026-06-11 20:41:25,608 - INFO - root - val:auc = 0.8463345265816333
+2026-06-11 20:41:25,609 - INFO - root - train:auc = 0.9930315477051285
+2026-06-11 20:41:25,609 - INFO - root - Validation FDA_APPROVED auc =0.8561151079136692
+2026-06-11 20:41:25,609 - INFO - root - Validation CT_TOX auc =0.8365539452495974
+2026-06-11 20:41:25,609 - INFO - root - Epoch 14
+2026-06-11 20:41:36,490 - INFO - root - val:auc = 0.8198426765833711
+2026-06-11 20:41:36,490 - INFO - root - train:auc = 0.9900878078141644
+2026-06-11 20:41:36,490 - INFO - root - Validation FDA_APPROVED auc =0.8345323741007195
+2026-06-11 20:41:36,490 - INFO - root - Validation CT_TOX auc =0.8051529790660226
+2026-06-11 20:41:36,490 - INFO - root - Epoch 15
+2026-06-11 20:41:47,122 - INFO - root - val:auc = 0.8347329382870516
+2026-06-11 20:41:47,122 - INFO - root - train:auc = 0.9936800508725916
+2026-06-11 20:41:47,122 - INFO - root - Validation FDA_APPROVED auc =0.8498201438848921
+2026-06-11 20:41:47,122 - INFO - root - Validation CT_TOX auc =0.819645732689211
+2026-06-11 20:41:47,122 - INFO - root - Epoch 16
+2026-06-11 20:41:57,747 - INFO - root - val:auc = 0.8478246388396529
+2026-06-11 20:41:57,747 - INFO - root - train:auc = 0.9935787731109677
+2026-06-11 20:41:57,747 - INFO - root - Validation FDA_APPROVED auc =0.8615107913669064
+2026-06-11 20:41:57,747 - INFO - root - Validation CT_TOX auc =0.8341384863123993
+2026-06-11 20:41:57,747 - INFO - root - Epoch 17
+2026-06-11 20:42:08,604 - INFO - root - val:auc = 0.8231784137907066
+2026-06-11 20:42:08,604 - INFO - root - train:auc = 0.9929649281285491
+2026-06-11 20:42:08,604 - INFO - root - Validation FDA_APPROVED auc =0.8444244604316546
+2026-06-11 20:42:08,604 - INFO - root - Validation CT_TOX auc =0.8019323671497585
+2026-06-11 20:42:08,604 - INFO - root - Epoch 18
+2026-06-11 20:42:19,407 - INFO - root - val:auc = 0.8343303617975184
+2026-06-11 20:42:19,407 - INFO - root - train:auc = 0.9933223407380124
+2026-06-11 20:42:19,407 - INFO - root - Validation FDA_APPROVED auc =0.849820143884892
+2026-06-11 20:42:19,407 - INFO - root - Validation CT_TOX auc =0.8188405797101448
+2026-06-11 20:42:19,407 - INFO - root - Epoch 19
+2026-06-11 20:42:30,112 - INFO - root - val:auc = 0.8403900068351116
+2026-06-11 20:42:30,113 - INFO - root - train:auc = 0.9949724553297726
+2026-06-11 20:42:30,113 - INFO - root - Validation FDA_APPROVED auc =0.8579136690647482
+2026-06-11 20:42:30,113 - INFO - root - Validation CT_TOX auc =0.8228663446054749
+2026-06-11 20:42:30,113 - INFO - root - Best validation auc = 0.857863 on epoch 11
+2026-06-11 20:42:30,120 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:42:30,121 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:42:31,113 - INFO - root - test:auc = 0.719767214397496
+2026-06-11 20:42:31,113 - INFO - root - Test FDA_APPROVED auc =0.6930555555555555
+2026-06-11 20:42:31,113 - INFO - root - Test CT_TOX auc =0.7464788732394366
+2026-06-11 20:42:31,113 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_6/completed.sentinel
+2026-06-11 20:42:31,151 - INFO - root - Seed 7
+2026-06-11 20:42:31,153 - DEBUG - root - Start loading data
+2026-06-11 20:42:31,304 - DEBUG - root - Splitting dataset with Seed = 7.
+2026-06-11 20:42:31,305 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:42:31,305 - DEBUG - root - Training Model
+2026-06-11 20:42:31,311 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:42:31,337 - INFO - root - Epoch 0
+2026-06-11 20:42:42,355 - INFO - root - val:auc = 0.6532392453384231
+2026-06-11 20:42:42,355 - INFO - root - train:auc = 0.42886277978930265
+2026-06-11 20:42:42,355 - INFO - root - Validation FDA_APPROVED auc =0.703061224489796
+2026-06-11 20:42:42,355 - INFO - root - Validation CT_TOX auc =0.6034172661870503
+2026-06-11 20:42:42,369 - INFO - root - Epoch 1
+2026-06-11 20:42:52,944 - INFO - root - val:auc = 0.7477866686242842
+2026-06-11 20:42:52,944 - INFO - root - train:auc = 0.679143022112866
+2026-06-11 20:42:52,945 - INFO - root - Validation FDA_APPROVED auc =0.7581632653061225
+2026-06-11 20:42:52,945 - INFO - root - Validation CT_TOX auc =0.737410071942446
+2026-06-11 20:42:52,949 - INFO - root - Epoch 2
+2026-06-11 20:43:03,933 - INFO - root - val:auc = 0.7899335633533988
+2026-06-11 20:43:03,933 - INFO - root - train:auc = 0.8397957231502278
+2026-06-11 20:43:03,933 - INFO - root - Validation FDA_APPROVED auc =0.8091836734693878
+2026-06-11 20:43:03,933 - INFO - root - Validation CT_TOX auc =0.7706834532374099
+2026-06-11 20:43:03,938 - INFO - root - Epoch 3
+2026-06-11 20:43:14,731 - INFO - root - val:auc = 0.7976471883717515
+2026-06-11 20:43:14,731 - INFO - root - train:auc = 0.9125273379394196
+2026-06-11 20:43:14,731 - INFO - root - Validation FDA_APPROVED auc =0.8255102040816327
+2026-06-11 20:43:14,731 - INFO - root - Validation CT_TOX auc =0.7697841726618705
+2026-06-11 20:43:14,735 - INFO - root - Epoch 4
+2026-06-11 20:43:25,458 - INFO - root - val:auc = 0.8167835119659375
+2026-06-11 20:43:25,458 - INFO - root - train:auc = 0.9486354922516369
+2026-06-11 20:43:25,458 - INFO - root - Validation FDA_APPROVED auc =0.8448979591836735
+2026-06-11 20:43:25,458 - INFO - root - Validation CT_TOX auc =0.7886690647482014
+2026-06-11 20:43:25,463 - INFO - root - Epoch 5
+2026-06-11 20:43:36,080 - INFO - root - val:auc = 0.8025932315372193
+2026-06-11 20:43:36,081 - INFO - root - train:auc = 0.9646109259504685
+2026-06-11 20:43:36,081 - INFO - root - Validation FDA_APPROVED auc =0.8255102040816327
+2026-06-11 20:43:36,081 - INFO - root - Validation CT_TOX auc =0.7796762589928058
+2026-06-11 20:43:36,081 - INFO - root - Epoch 6
+2026-06-11 20:43:46,879 - INFO - root - val:auc = 0.7359143297606812
+2026-06-11 20:43:46,879 - INFO - root - train:auc = 0.9694688546440762
+2026-06-11 20:43:46,879 - INFO - root - Validation FDA_APPROVED auc =0.7551020408163265
+2026-06-11 20:43:46,879 - INFO - root - Validation CT_TOX auc =0.716726618705036
+2026-06-11 20:43:46,879 - INFO - root - Epoch 7
+2026-06-11 20:43:57,965 - INFO - root - val:auc = 0.7693877551020408
+2026-06-11 20:43:57,966 - INFO - root - train:auc = 0.9798526594188814
+2026-06-11 20:43:57,966 - INFO - root - Validation FDA_APPROVED auc =0.7887755102040817
+2026-06-11 20:43:57,966 - INFO - root - Validation CT_TOX auc =0.75
+2026-06-11 20:43:57,966 - INFO - root - Epoch 8
+2026-06-11 20:44:08,479 - INFO - root - val:auc = 0.7358537659668184
+2026-06-11 20:44:08,480 - INFO - root - train:auc = 0.9658849807808015
+2026-06-11 20:44:08,480 - INFO - root - Validation FDA_APPROVED auc =0.7540816326530613
+2026-06-11 20:44:08,480 - INFO - root - Validation CT_TOX auc =0.7176258992805755
+2026-06-11 20:44:08,480 - INFO - root - Epoch 9
+2026-06-11 20:44:19,379 - INFO - root - val:auc = 0.7726306709734254
+2026-06-11 20:44:19,379 - INFO - root - train:auc = 0.9841574039013403
+2026-06-11 20:44:19,379 - INFO - root - Validation FDA_APPROVED auc =0.7979591836734694
+2026-06-11 20:44:19,379 - INFO - root - Validation CT_TOX auc =0.7473021582733813
+2026-06-11 20:44:19,379 - INFO - root - Epoch 10
+2026-06-11 20:44:30,551 - INFO - root - val:auc = 0.7761764058141242
+2026-06-11 20:44:30,551 - INFO - root - train:auc = 0.9822688504549213
+2026-06-11 20:44:30,552 - INFO - root - Validation FDA_APPROVED auc =0.8122448979591836
+2026-06-11 20:44:30,552 - INFO - root - Validation CT_TOX auc =0.7401079136690647
+2026-06-11 20:44:30,552 - INFO - root - Epoch 11
+2026-06-11 20:44:41,272 - INFO - root - val:auc = 0.771221186316253
+2026-06-11 20:44:41,272 - INFO - root - train:auc = 0.9874774689335678
+2026-06-11 20:44:41,272 - INFO - root - Validation FDA_APPROVED auc =0.796938775510204
+2026-06-11 20:44:41,272 - INFO - root - Validation CT_TOX auc =0.7455035971223021
+2026-06-11 20:44:41,272 - INFO - root - Epoch 12
+2026-06-11 20:44:53,591 - INFO - root - val:auc = 0.7863970048451034
+2026-06-11 20:44:53,591 - INFO - root - train:auc = 0.993093793851366
+2026-06-11 20:44:53,591 - INFO - root - Validation FDA_APPROVED auc =0.810204081632653
+2026-06-11 20:44:53,591 - INFO - root - Validation CT_TOX auc =0.762589928057554
+2026-06-11 20:44:53,592 - INFO - root - Epoch 13
+2026-06-11 20:45:05,475 - INFO - root - val:auc = 0.7856794156511526
+2026-06-11 20:45:05,475 - INFO - root - train:auc = 0.9889422609615174
+2026-06-11 20:45:05,475 - INFO - root - Validation FDA_APPROVED auc =0.8132653061224491
+2026-06-11 20:45:05,475 - INFO - root - Validation CT_TOX auc =0.7580935251798561
+2026-06-11 20:45:05,475 - INFO - root - Epoch 14
+2026-06-11 20:45:16,386 - INFO - root - val:auc = 0.7469828219057408
+2026-06-11 20:45:16,386 - INFO - root - train:auc = 0.9932195795145216
+2026-06-11 20:45:16,386 - INFO - root - Validation FDA_APPROVED auc =0.7673469387755103
+2026-06-11 20:45:16,386 - INFO - root - Validation CT_TOX auc =0.7266187050359713
+2026-06-11 20:45:16,386 - INFO - root - Epoch 15
+2026-06-11 20:45:27,429 - INFO - root - val:auc = 0.773140875055058
+2026-06-11 20:45:27,429 - INFO - root - train:auc = 0.9919794191585649
+2026-06-11 20:45:27,429 - INFO - root - Validation FDA_APPROVED auc =0.7989795918367347
+2026-06-11 20:45:27,429 - INFO - root - Validation CT_TOX auc =0.7473021582733813
+2026-06-11 20:45:27,429 - INFO - root - Epoch 16
+2026-06-11 20:45:39,063 - INFO - root - val:auc = 0.7899684334165321
+2026-06-11 20:45:39,064 - INFO - root - train:auc = 0.9930761180308415
+2026-06-11 20:45:39,064 - INFO - root - Validation FDA_APPROVED auc =0.8173469387755103
+2026-06-11 20:45:39,064 - INFO - root - Validation CT_TOX auc =0.7625899280575539
+2026-06-11 20:45:39,064 - INFO - root - Epoch 17
+2026-06-11 20:45:50,146 - INFO - root - val:auc = 0.7825319336367641
+2026-06-11 20:45:50,146 - INFO - root - train:auc = 0.9929594406925754
+2026-06-11 20:45:50,146 - INFO - root - Validation FDA_APPROVED auc =0.8132653061224491
+2026-06-11 20:45:50,146 - INFO - root - Validation CT_TOX auc =0.7517985611510791
+2026-06-11 20:45:50,146 - INFO - root - Epoch 18
+2026-06-11 20:46:01,082 - INFO - root - val:auc = 0.789639920716488
+2026-06-11 20:46:01,083 - INFO - root - train:auc = 0.9960299311856476
+2026-06-11 20:46:01,083 - INFO - root - Validation FDA_APPROVED auc =0.8193877551020408
+2026-06-11 20:46:01,083 - INFO - root - Validation CT_TOX auc =0.7598920863309353
+2026-06-11 20:46:01,083 - INFO - root - Epoch 19
+2026-06-11 20:46:12,034 - INFO - root - val:auc = 0.7924588900308325
+2026-06-11 20:46:12,034 - INFO - root - train:auc = 0.9945515821718549
+2026-06-11 20:46:12,035 - INFO - root - Validation FDA_APPROVED auc =0.8214285714285714
+2026-06-11 20:46:12,035 - INFO - root - Validation CT_TOX auc =0.7634892086330936
+2026-06-11 20:46:12,035 - INFO - root - Best validation auc = 0.816784 on epoch 4
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:46:12,047 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:46:12,048 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:46:13,064 - INFO - root - test:auc = 0.7644653249710816
+2026-06-11 20:46:13,064 - INFO - root - Test FDA_APPROVED auc =0.7649797570850202
+2026-06-11 20:46:13,064 - INFO - root - Test CT_TOX auc =0.7639508928571428
+2026-06-11 20:46:13,065 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_7/completed.sentinel
+2026-06-11 20:46:13,101 - INFO - root - Seed 8
+2026-06-11 20:46:13,103 - DEBUG - root - Start loading data
+2026-06-11 20:46:13,255 - DEBUG - root - Splitting dataset with Seed = 8.
+2026-06-11 20:46:13,255 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:46:13,255 - DEBUG - root - Training Model
+2026-06-11 20:46:13,262 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:46:13,276 - INFO - root - Epoch 0
+2026-06-11 20:46:24,218 - INFO - root - val:auc = 0.45248128028189694
+2026-06-11 20:46:24,218 - INFO - root - train:auc = 0.39566773466198357
+2026-06-11 20:46:24,219 - INFO - root - Validation FDA_APPROVED auc =0.38877551020408163
+2026-06-11 20:46:24,219 - INFO - root - Validation CT_TOX auc =0.5161870503597122
+2026-06-11 20:46:24,225 - INFO - root - Epoch 1
+2026-06-11 20:46:35,182 - INFO - root - val:auc = 0.49710027896050507
+2026-06-11 20:46:35,182 - INFO - root - train:auc = 0.6909882547471362
+2026-06-11 20:46:35,182 - INFO - root - Validation FDA_APPROVED auc =0.41326530612244894
+2026-06-11 20:46:35,183 - INFO - root - Validation CT_TOX auc =0.5809352517985612
+2026-06-11 20:46:35,193 - INFO - root - Epoch 2
+2026-06-11 20:46:46,029 - INFO - root - val:auc = 0.5972544413448833
+2026-06-11 20:46:46,029 - INFO - root - train:auc = 0.8537870742703428
+2026-06-11 20:46:46,029 - INFO - root - Validation FDA_APPROVED auc =0.5704081632653062
+2026-06-11 20:46:46,029 - INFO - root - Validation CT_TOX auc =0.6241007194244604
+2026-06-11 20:46:46,034 - INFO - root - Epoch 3
+2026-06-11 20:46:56,976 - INFO - root - val:auc = 0.7065555718690353
+2026-06-11 20:46:56,976 - INFO - root - train:auc = 0.902985578848321
+2026-06-11 20:46:56,976 - INFO - root - Validation FDA_APPROVED auc =0.6846938775510203
+2026-06-11 20:46:56,976 - INFO - root - Validation CT_TOX auc =0.7284172661870504
+2026-06-11 20:46:56,980 - INFO - root - Epoch 4
+2026-06-11 20:47:08,222 - INFO - root - val:auc = 0.7241007194244604
+2026-06-11 20:47:08,223 - INFO - root - train:auc = 0.9353899773731896
+2026-06-11 20:47:08,223 - INFO - root - Validation FDA_APPROVED auc =0.7
+2026-06-11 20:47:08,223 - INFO - root - Validation CT_TOX auc =0.7482014388489209
+2026-06-11 20:47:08,227 - INFO - root - Epoch 5
+2026-06-11 20:47:18,995 - INFO - root - val:auc = 0.7376688445162237
+2026-06-11 20:47:18,995 - INFO - root - train:auc = 0.9583469299632554
+2026-06-11 20:47:18,995 - INFO - root - Validation FDA_APPROVED auc =0.7316326530612245
+2026-06-11 20:47:18,995 - INFO - root - Validation CT_TOX auc =0.743705035971223
+2026-06-11 20:47:19,000 - INFO - root - Epoch 6
+2026-06-11 20:47:30,765 - INFO - root - val:auc = 0.7461514461899867
+2026-06-11 20:47:30,765 - INFO - root - train:auc = 0.9691389034699115
+2026-06-11 20:47:30,765 - INFO - root - Validation FDA_APPROVED auc =0.7306122448979591
+2026-06-11 20:47:30,765 - INFO - root - Validation CT_TOX auc =0.7616906474820144
+2026-06-11 20:47:30,770 - INFO - root - Epoch 7
+2026-06-11 20:47:41,612 - INFO - root - val:auc = 0.7021454265159301
+2026-06-11 20:47:41,612 - INFO - root - train:auc = 0.9817320577035963
+2026-06-11 20:47:41,612 - INFO - root - Validation FDA_APPROVED auc =0.6785714285714286
+2026-06-11 20:47:41,612 - INFO - root - Validation CT_TOX auc =0.7257194244604317
+2026-06-11 20:47:41,612 - INFO - root - Epoch 8
+2026-06-11 20:47:52,623 - INFO - root - val:auc = 0.7319611657612686
+2026-06-11 20:47:52,623 - INFO - root - train:auc = 0.9649993238742772
+2026-06-11 20:47:52,623 - INFO - root - Validation FDA_APPROVED auc =0.7112244897959183
+2026-06-11 20:47:52,623 - INFO - root - Validation CT_TOX auc =0.7526978417266187
+2026-06-11 20:47:52,623 - INFO - root - Epoch 9
+2026-06-11 20:48:04,121 - INFO - root - val:auc = 0.7525418440757599
+2026-06-11 20:48:04,121 - INFO - root - train:auc = 0.9795230167249378
+2026-06-11 20:48:04,121 - INFO - root - Validation FDA_APPROVED auc =0.739795918367347
+2026-06-11 20:48:04,121 - INFO - root - Validation CT_TOX auc =0.7652877697841727
+2026-06-11 20:48:04,126 - INFO - root - Epoch 10
+2026-06-11 20:48:15,333 - INFO - root - val:auc = 0.7696722214065483
+2026-06-11 20:48:15,333 - INFO - root - train:auc = 0.9915689316772089
+2026-06-11 20:48:15,333 - INFO - root - Validation FDA_APPROVED auc =0.763265306122449
+2026-06-11 20:48:15,333 - INFO - root - Validation CT_TOX auc =0.7760791366906475
+2026-06-11 20:48:15,338 - INFO - root - Epoch 11
+2026-06-11 20:48:26,357 - INFO - root - val:auc = 0.7553608133901042
+2026-06-11 20:48:26,357 - INFO - root - train:auc = 0.9898545585438306
+2026-06-11 20:48:26,357 - INFO - root - Validation FDA_APPROVED auc =0.7418367346938776
+2026-06-11 20:48:26,357 - INFO - root - Validation CT_TOX auc =0.7688848920863309
+2026-06-11 20:48:26,357 - INFO - root - Epoch 12
+2026-06-11 20:48:37,200 - INFO - root - val:auc = 0.7587505505799441
+2026-06-11 20:48:37,200 - INFO - root - train:auc = 0.9931697539156894
+2026-06-11 20:48:37,200 - INFO - root - Validation FDA_APPROVED auc =0.7459183673469387
+2026-06-11 20:48:37,200 - INFO - root - Validation CT_TOX auc =0.7715827338129496
+2026-06-11 20:48:37,200 - INFO - root - Epoch 13
+2026-06-11 20:48:48,014 - INFO - root - val:auc = 0.7570988107473204
+2026-06-11 20:48:48,014 - INFO - root - train:auc = 0.9911566281507485
+2026-06-11 20:48:48,014 - INFO - root - Validation FDA_APPROVED auc =0.7408163265306122
+2026-06-11 20:48:48,014 - INFO - root - Validation CT_TOX auc =0.7733812949640287
+2026-06-11 20:48:48,014 - INFO - root - Epoch 14
+2026-06-11 20:49:01,347 - INFO - root - val:auc = 0.7508901042431362
+2026-06-11 20:49:01,347 - INFO - root - train:auc = 0.9933570551127712
+2026-06-11 20:49:01,347 - INFO - root - Validation FDA_APPROVED auc =0.7346938775510206
+2026-06-11 20:49:01,347 - INFO - root - Validation CT_TOX auc =0.7670863309352518
+2026-06-11 20:49:01,347 - INFO - root - Epoch 15
+2026-06-11 20:49:17,492 - INFO - root - val:auc = 0.7678039201292027
+2026-06-11 20:49:17,492 - INFO - root - train:auc = 0.9869197316545539
+2026-06-11 20:49:17,492 - INFO - root - Validation FDA_APPROVED auc =0.7469387755102042
+2026-06-11 20:49:17,492 - INFO - root - Validation CT_TOX auc =0.7886690647482013
+2026-06-11 20:49:17,492 - INFO - root - Epoch 16
+2026-06-11 20:49:30,825 - INFO - root - val:auc = 0.7542798414329761
+2026-06-11 20:49:30,825 - INFO - root - train:auc = 0.9931025535523543
+2026-06-11 20:49:30,825 - INFO - root - Validation FDA_APPROVED auc =0.7387755102040816
+2026-06-11 20:49:30,826 - INFO - root - Validation CT_TOX auc =0.7697841726618705
+2026-06-11 20:49:30,826 - INFO - root - Epoch 17
+2026-06-11 20:49:41,840 - INFO - root - val:auc = 0.7383258699163118
+2026-06-11 20:49:41,841 - INFO - root - train:auc = 0.9952243625579682
+2026-06-11 20:49:41,841 - INFO - root - Validation FDA_APPROVED auc =0.7275510204081632
+2026-06-11 20:49:41,841 - INFO - root - Validation CT_TOX auc =0.7491007194244604
+2026-06-11 20:49:41,841 - INFO - root - Epoch 18
+2026-06-11 20:49:52,446 - INFO - root - val:auc = 0.7472929819409779
+2026-06-11 20:49:52,446 - INFO - root - train:auc = 0.9943875891684496
+2026-06-11 20:49:52,446 - INFO - root - Validation FDA_APPROVED auc =0.7346938775510206
+2026-06-11 20:49:52,446 - INFO - root - Validation CT_TOX auc =0.7598920863309353
+2026-06-11 20:49:52,446 - INFO - root - Epoch 19
+2026-06-11 20:50:03,071 - INFO - root - val:auc = 0.7508038467185436
+2026-06-11 20:50:03,071 - INFO - root - train:auc = 0.9951958833727441
+2026-06-11 20:50:03,071 - INFO - root - Validation FDA_APPROVED auc =0.7408163265306122
+2026-06-11 20:50:03,071 - INFO - root - Validation CT_TOX auc =0.7607913669064749
+2026-06-11 20:50:03,071 - INFO - root - Best validation auc = 0.769672 on epoch 10
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 20:50:03,079 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 20:50:03,080 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 20:50:04,072 - INFO - root - test:auc = 0.6522267899965741
+2026-06-11 20:50:04,072 - INFO - root - Test FDA_APPROVED auc =0.6476190476190476
+2026-06-11 20:50:04,072 - INFO - root - Test CT_TOX auc =0.6568345323741007
+2026-06-11 20:50:04,072 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_8/completed.sentinel
+2026-06-11 20:50:04,113 - INFO - root - Seed 9
+2026-06-11 20:50:04,115 - DEBUG - root - Start loading data
+2026-06-11 20:50:04,265 - DEBUG - root - Splitting dataset with Seed = 9.
+2026-06-11 20:50:04,266 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 20:50:04,266 - DEBUG - root - Training Model
+2026-06-11 20:50:04,272 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 20:50:04,296 - INFO - root - Epoch 0
+2026-06-11 20:50:15,309 - INFO - root - val:auc = 0.6382839380669377
+2026-06-11 20:50:15,309 - INFO - root - train:auc = 0.4562166388223643
+2026-06-11 20:50:15,309 - INFO - root - Validation FDA_APPROVED auc =0.6461330935251799
+2026-06-11 20:50:15,309 - INFO - root - Validation CT_TOX auc =0.6304347826086956
+2026-06-11 20:50:15,314 - INFO - root - Epoch 1
+2026-06-11 20:50:25,941 - INFO - root - val:auc = 0.7769809514707076
+2026-06-11 20:50:25,941 - INFO - root - train:auc = 0.6667631237819867
+2026-06-11 20:50:25,941 - INFO - root - Validation FDA_APPROVED auc =0.7963129496402878
+2026-06-11 20:50:25,941 - INFO - root - Validation CT_TOX auc =0.7576489533011272
+2026-06-11 20:50:25,946 - INFO - root - Epoch 2
+2026-06-11 20:50:36,856 - INFO - root - val:auc = 0.851871401429581
+2026-06-11 20:50:36,857 - INFO - root - train:auc = 0.7867537509275679
+2026-06-11 20:50:36,857 - INFO - root - Validation FDA_APPROVED auc =0.8696043165467626
+2026-06-11 20:50:36,857 - INFO - root - Validation CT_TOX auc =0.8341384863123994
+2026-06-11 20:50:36,862 - INFO - root - Epoch 3
+2026-06-11 20:50:47,698 - INFO - root - val:auc = 0.7428557154276578
+2026-06-11 20:50:47,698 - INFO - root - train:auc = 0.8914035588441042
+2026-06-11 20:50:47,698 - INFO - root - Validation FDA_APPROVED auc =0.7634892086330936
+2026-06-11 20:50:47,698 - INFO - root - Validation CT_TOX auc =0.7222222222222222
+2026-06-11 20:50:47,698 - INFO - root - Epoch 4
+2026-06-11 20:50:58,618 - INFO - root - val:auc = 0.7535344912475817
+2026-06-11 20:50:58,618 - INFO - root - train:auc = 0.9401340204814426
+2026-06-11 20:50:58,618 - INFO - root - Validation FDA_APPROVED auc =0.7675359712230215
+2026-06-11 20:50:58,618 - INFO - root - Validation CT_TOX auc =0.7395330112721418
+2026-06-11 20:50:58,618 - INFO - root - Epoch 5
+2026-06-11 20:51:09,127 - INFO - root - val:auc = 0.6657720924709507
+2026-06-11 20:51:09,128 - INFO - root - train:auc = 0.9325340659872773
+2026-06-11 20:51:09,128 - INFO - root - Validation FDA_APPROVED auc =0.6982913669064748
+2026-06-11 20:51:09,128 - INFO - root - Validation CT_TOX auc =0.6332528180354267
+2026-06-11 20:51:09,128 - INFO - root - Epoch 6
+2026-06-11 20:51:19,758 - INFO - root - val:auc = 0.7787559807226683
+2026-06-11 20:51:19,758 - INFO - root - train:auc = 0.9411612730373291
+2026-06-11 20:51:19,758 - INFO - root - Validation FDA_APPROVED auc =0.7994604316546762
+2026-06-11 20:51:19,758 - INFO - root - Validation CT_TOX auc =0.7580515297906603
+2026-06-11 20:51:19,758 - INFO - root - Epoch 7
+2026-06-11 20:51:30,401 - INFO - root - val:auc = 0.8214765144406215
+2026-06-11 20:51:30,401 - INFO - root - train:auc = 0.9797920879329964
+2026-06-11 20:51:30,401 - INFO - root - Validation FDA_APPROVED auc =0.8349820143884893
+2026-06-11 20:51:30,401 - INFO - root - Validation CT_TOX auc =0.8079710144927537
+2026-06-11 20:51:30,401 - INFO - root - Epoch 8
+2026-06-11 20:51:41,990 - INFO - root - val:auc = 0.813811631853937
+2026-06-11 20:51:41,990 - INFO - root - train:auc = 0.9815525069150584
+2026-06-11 20:51:41,990 - INFO - root - Validation FDA_APPROVED auc =0.8116007194244603
+2026-06-11 20:51:41,990 - INFO - root - Validation CT_TOX auc =0.8160225442834138
+2026-06-11 20:51:41,991 - INFO - root - Epoch 9
+2026-06-11 20:51:52,825 - INFO - root - val:auc = 0.8178453613920458
+2026-06-11 20:51:52,825 - INFO - root - train:auc = 0.9864256145300023
+2026-06-11 20:51:52,825 - INFO - root - Validation FDA_APPROVED auc =0.8232913669064749
+2026-06-11 20:51:52,825 - INFO - root - Validation CT_TOX auc =0.8123993558776167
+2026-06-11 20:51:52,825 - INFO - root - Epoch 10
+2026-06-11 20:52:03,836 - INFO - root - val:auc = 0.867961427959082
+2026-06-11 20:52:03,836 - INFO - root - train:auc = 0.9870538562958578
+2026-06-11 20:52:03,837 - INFO - root - Validation FDA_APPROVED auc =0.8732014388489209
+2026-06-11 20:52:03,837 - INFO - root - Validation CT_TOX auc =0.8627214170692432
+2026-06-11 20:52:03,845 - INFO - root - Epoch 11
+2026-06-11 20:52:14,810 - INFO - root - val:auc = 0.8514713591445684
+2026-06-11 20:52:14,810 - INFO - root - train:auc = 0.990387094640208
+2026-06-11 20:52:14,810 - INFO - root - Validation FDA_APPROVED auc =0.8619604316546762
+2026-06-11 20:52:14,811 - INFO - root - Validation CT_TOX auc =0.8409822866344605
+2026-06-11 20:52:14,811 - INFO - root - Epoch 12
+2026-06-11 20:52:25,515 - INFO - root - val:auc = 0.7662547498233298
+2026-06-11 20:52:25,515 - INFO - root - train:auc = 0.9917202967673102
+2026-06-11 20:52:25,515 - INFO - root - Validation FDA_APPROVED auc =0.7567446043165468
+2026-06-11 20:52:25,515 - INFO - root - Validation CT_TOX auc =0.7757648953301127
+2026-06-11 20:52:25,515 - INFO - root - Epoch 13
+2026-06-11 20:52:36,119 - INFO - root - val:auc = 0.8984634755963345
+2026-06-11 20:52:36,119 - INFO - root - train:auc = 0.9820800976385067
+2026-06-11 20:52:36,119 - INFO - root - Validation FDA_APPROVED auc =0.9060251798561152
+2026-06-11 20:52:36,119 - INFO - root - Validation CT_TOX auc =0.890901771336554
+2026-06-11 20:52:36,124 - INFO - root - Epoch 14
+2026-06-11 20:52:46,856 - INFO - root - val:auc = 0.7890658487702591
+2026-06-11 20:52:46,856 - INFO - root - train:auc = 0.9795849318989824
+2026-06-11 20:52:46,856 - INFO - root - Validation FDA_APPROVED auc =0.7733812949640289
+2026-06-11 20:52:46,856 - INFO - root - Validation CT_TOX auc =0.8047504025764894
+2026-06-11 20:52:46,856 - INFO - root - Epoch 15
+2026-06-11 20:52:57,393 - INFO - root - val:auc = 0.8422797993489266
+2026-06-11 20:52:57,393 - INFO - root - train:auc = 0.9916638744898097
+2026-06-11 20:52:57,393 - INFO - root - Validation FDA_APPROVED auc =0.8363309352517986
+2026-06-11 20:52:57,393 - INFO - root - Validation CT_TOX auc =0.8482286634460547
+2026-06-11 20:52:57,393 - INFO - root - Epoch 16
+2026-06-11 20:53:08,407 - INFO - root - val:auc = 0.8616534308784857
+2026-06-11 20:53:08,407 - INFO - root - train:auc = 0.9918050599664943
+2026-06-11 20:53:08,407 - INFO - root - Validation FDA_APPROVED auc =0.8642086330935252
+2026-06-11 20:53:08,407 - INFO - root - Validation CT_TOX auc =0.8590982286634461
+2026-06-11 20:53:08,407 - INFO - root - Epoch 17
+2026-06-11 20:53:19,086 - INFO - root - val:auc = 0.8580537743718069
+2026-06-11 20:53:19,086 - INFO - root - train:auc = 0.9935919961215823
+2026-06-11 20:53:19,086 - INFO - root - Validation FDA_APPROVED auc =0.864658273381295
+2026-06-11 20:53:19,086 - INFO - root - Validation CT_TOX auc =0.8514492753623188
+2026-06-11 20:53:19,086 - INFO - root - Epoch 18
+2026-06-11 20:53:29,707 - INFO - root - val:auc = 0.8510007211622006
+2026-06-11 20:53:29,707 - INFO - root - train:auc = 0.9948643355925288
+2026-06-11 20:53:29,707 - INFO - root - Validation FDA_APPROVED auc =0.8529676258992805
+2026-06-11 20:53:29,707 - INFO - root - Validation CT_TOX auc =0.8490338164251208
+2026-06-11 20:53:29,707 - INFO - root - Epoch 19
+2026-06-11 20:53:40,394 - INFO - root - val:auc = 0.8140730169487599
+2026-06-11 20:53:40,394 - INFO - root - train:auc = 0.9935566925375836
+2026-06-11 20:53:40,394 - INFO - root - Validation FDA_APPROVED auc =0.8089028776978417
+2026-06-11 20:53:40,394 - INFO - root - Validation CT_TOX auc =0.819243156199678
+2026-06-11 20:53:40,394 - INFO - root - Best validation auc = 0.898463 on epoch 13
+2026-06-11 21:26:43,992 - INFO - root - Training starts at ('2026-06-11 21:26:43', 'Data/MoleculeNet_dataset/clintox.csv')
+2026-06-11 21:26:43,993 - INFO - root - Seed 0: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,993 - INFO - root - Seed 1: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 2: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 3: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 4: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 5: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 6: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 7: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 8: completed.sentinel exists, skipping...
+2026-06-11 21:26:43,994 - INFO - root - Seed 9
+2026-06-11 21:26:43,994 - DEBUG - root - Start loading data
+2026-06-11 21:26:44,147 - DEBUG - root - Splitting dataset with Seed = 9.
+2026-06-11 21:26:44,148 - DEBUG - root - Dataset size: 1478    Train size: 1182    Val size: 147    Test size: 149
+2026-06-11 21:26:44,148 - DEBUG - root - Training Model
+2026-06-11 21:26:44,179 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=2, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 21:26:44,436 - INFO - root - Epoch 0
+2026-06-11 21:26:55,890 - INFO - root - val:auc = 0.47951168051066384
+2026-06-11 21:26:55,890 - INFO - root - train:auc = 0.46354505704700893
+2026-06-11 21:26:55,890 - INFO - root - Validation FDA_APPROVED auc =0.37005395683453235
+2026-06-11 21:26:55,890 - INFO - root - Validation CT_TOX auc =0.5889694041867953
+2026-06-11 21:26:55,897 - INFO - root - Epoch 1
+2026-06-11 21:27:07,497 - INFO - root - val:auc = 0.8163552491340262
+2026-06-11 21:27:07,497 - INFO - root - train:auc = 0.6475811021899189
+2026-06-11 21:27:07,497 - INFO - root - Validation FDA_APPROVED auc =0.8178956834532375
+2026-06-11 21:27:07,497 - INFO - root - Validation CT_TOX auc =0.8148148148148149
+2026-06-11 21:27:07,502 - INFO - root - Epoch 2
+2026-06-11 21:27:18,162 - INFO - root - val:auc = 0.8531366935437157
+2026-06-11 21:27:18,162 - INFO - root - train:auc = 0.7507712647169211
+2026-06-11 21:27:18,162 - INFO - root - Validation FDA_APPROVED auc =0.8745503597122303
+2026-06-11 21:27:18,162 - INFO - root - Validation CT_TOX auc =0.8317230273752012
+2026-06-11 21:27:18,167 - INFO - root - Epoch 3
+2026-06-11 21:27:28,813 - INFO - root - val:auc = 0.731844596786339
+2026-06-11 21:27:28,813 - INFO - root - train:auc = 0.8821419078260629
+2026-06-11 21:27:28,813 - INFO - root - Validation FDA_APPROVED auc =0.7261690647482014
+2026-06-11 21:27:28,814 - INFO - root - Validation CT_TOX auc =0.7375201288244766
+2026-06-11 21:27:28,814 - INFO - root - Epoch 4
+2026-06-11 21:27:39,508 - INFO - root - val:auc = 0.7430595378769449
+2026-06-11 21:27:39,508 - INFO - root - train:auc = 0.9372295212679869
+2026-06-11 21:27:39,509 - INFO - root - Validation FDA_APPROVED auc =0.7558453237410073
+2026-06-11 21:27:39,509 - INFO - root - Validation CT_TOX auc =0.7302737520128825
+2026-06-11 21:27:39,509 - INFO - root - Epoch 5
+2026-06-11 21:27:50,424 - INFO - root - val:auc = 0.6693272193839132
+2026-06-11 21:27:50,424 - INFO - root - train:auc = 0.9325390377214846
+2026-06-11 21:27:50,424 - INFO - root - Validation FDA_APPROVED auc =0.6892985611510791
+2026-06-11 21:27:50,424 - INFO - root - Validation CT_TOX auc =0.6493558776167472
+2026-06-11 21:27:50,424 - INFO - root - Epoch 6
+2026-06-11 21:28:00,923 - INFO - root - val:auc = 0.765546620674475
+2026-06-11 21:28:00,924 - INFO - root - train:auc = 0.9424811161295603
+2026-06-11 21:28:00,924 - INFO - root - Validation FDA_APPROVED auc =0.785521582733813
+2026-06-11 21:28:00,924 - INFO - root - Validation CT_TOX auc =0.7455716586151369
+2026-06-11 21:28:00,924 - INFO - root - Epoch 7
+2026-06-11 21:28:11,582 - INFO - root - val:auc = 0.8133098593588897
+2026-06-11 21:28:11,582 - INFO - root - train:auc = 0.9786413324530105
+2026-06-11 21:28:11,582 - INFO - root - Validation FDA_APPROVED auc =0.825089928057554
+2026-06-11 21:28:11,582 - INFO - root - Validation CT_TOX auc =0.8015297906602254
+2026-06-11 21:28:11,582 - INFO - root - Epoch 8
+2026-06-11 21:28:22,464 - INFO - root - val:auc = 0.810107348903486
+2026-06-11 21:28:22,464 - INFO - root - train:auc = 0.9791910822056598
+2026-06-11 21:28:22,464 - INFO - root - Validation FDA_APPROVED auc =0.8062050359712231
+2026-06-11 21:28:22,464 - INFO - root - Validation CT_TOX auc =0.8140096618357489
+2026-06-11 21:28:22,464 - INFO - root - Epoch 9
+2026-06-11 21:28:33,109 - INFO - root - val:auc = 0.8154559685584866
+2026-06-11 21:28:33,109 - INFO - root - train:auc = 0.9860930348297425
+2026-06-11 21:28:33,109 - INFO - root - Validation FDA_APPROVED auc =0.8160971223021584
+2026-06-11 21:28:33,109 - INFO - root - Validation CT_TOX auc =0.8148148148148148
+2026-06-11 21:28:33,109 - INFO - root - Epoch 10
+2026-06-11 21:28:43,840 - INFO - root - val:auc = 0.8614626414810181
+2026-06-11 21:28:43,840 - INFO - root - train:auc = 0.9865415872571748
+2026-06-11 21:28:43,840 - INFO - root - Validation FDA_APPROVED auc =0.8682553956834533
+2026-06-11 21:28:43,840 - INFO - root - Validation CT_TOX auc =0.854669887278583
+2026-06-11 21:28:43,845 - INFO - root - Epoch 11
+2026-06-11 21:28:54,846 - INFO - root - val:auc = 0.8476599155458242
+2026-06-11 21:28:54,846 - INFO - root - train:auc = 0.9900814856302304
+2026-06-11 21:28:54,846 - INFO - root - Validation FDA_APPROVED auc =0.858363309352518
+2026-06-11 21:28:54,846 - INFO - root - Validation CT_TOX auc =0.8369565217391304
+2026-06-11 21:28:54,846 - INFO - root - Epoch 12
+2026-06-11 21:29:06,458 - INFO - root - val:auc = 0.7641006759809543
+2026-06-11 21:29:06,458 - INFO - root - train:auc = 0.9914783814865024
+2026-06-11 21:29:06,458 - INFO - root - Validation FDA_APPROVED auc =0.7540467625899281
+2026-06-11 21:29:06,458 - INFO - root - Validation CT_TOX auc =0.7741545893719807
+2026-06-11 21:29:06,458 - INFO - root - Epoch 13
+2026-06-11 21:29:17,539 - INFO - root - val:auc = 0.8976112588190317
+2026-06-11 21:29:17,539 - INFO - root - train:auc = 0.9816841153840079
+2026-06-11 21:29:17,539 - INFO - root - Validation FDA_APPROVED auc =0.9051258992805755
+2026-06-11 21:29:17,539 - INFO - root - Validation CT_TOX auc =0.8900966183574879
+2026-06-11 21:29:17,544 - INFO - root - Epoch 14
+2026-06-11 21:29:28,420 - INFO - root - val:auc = 0.7819291668114784
+2026-06-11 21:29:28,420 - INFO - root - train:auc = 0.9803441836465359
+2026-06-11 21:29:28,420 - INFO - root - Validation FDA_APPROVED auc =0.7639388489208634
+2026-06-11 21:29:28,420 - INFO - root - Validation CT_TOX auc =0.7999194847020934
+2026-06-11 21:29:28,420 - INFO - root - Epoch 15
+2026-06-11 21:29:39,358 - INFO - root - val:auc = 0.8390251566862452
+2026-06-11 21:29:39,358 - INFO - root - train:auc = 0.9919141503400306
+2026-06-11 21:29:39,358 - INFO - root - Validation FDA_APPROVED auc =0.8318345323741007
+2026-06-11 21:29:39,358 - INFO - root - Validation CT_TOX auc =0.8462157809983897
+2026-06-11 21:29:39,358 - INFO - root - Epoch 16
+2026-06-11 21:29:50,583 - INFO - root - val:auc = 0.8555441878381354
+2026-06-11 21:29:50,583 - INFO - root - train:auc = 0.9915557941576925
+2026-06-11 21:29:50,583 - INFO - root - Validation FDA_APPROVED auc =0.8628597122302158
+2026-06-11 21:29:50,583 - INFO - root - Validation CT_TOX auc =0.8482286634460547
+2026-06-11 21:29:50,583 - INFO - root - Epoch 17
+2026-06-11 21:30:01,367 - INFO - root - val:auc = 0.8543129264704179
+2026-06-11 21:30:01,367 - INFO - root - train:auc = 0.9934708419766791
+2026-06-11 21:30:01,368 - INFO - root - Validation FDA_APPROVED auc =0.862410071942446
+2026-06-11 21:30:01,368 - INFO - root - Validation CT_TOX auc =0.8462157809983897
+2026-06-11 21:30:01,368 - INFO - root - Epoch 18
+2026-06-11 21:30:12,075 - INFO - root - val:auc = 0.8463370607861537
+2026-06-11 21:30:12,075 - INFO - root - train:auc = 0.9945959501243897
+2026-06-11 21:30:12,075 - INFO - root - Validation FDA_APPROVED auc =0.8484712230215827
+2026-06-11 21:30:12,076 - INFO - root - Validation CT_TOX auc =0.8442028985507246
+2026-06-11 21:30:12,076 - INFO - root - Epoch 19
+2026-06-11 21:30:22,786 - INFO - root - val:auc = 0.8131737363732203
+2026-06-11 21:30:22,786 - INFO - root - train:auc = 0.993327760203584
+2026-06-11 21:30:22,786 - INFO - root - Validation FDA_APPROVED auc =0.8071043165467626
+2026-06-11 21:30:22,786 - INFO - root - Validation CT_TOX auc =0.819243156199678
+2026-06-11 21:30:22,786 - INFO - root - Best validation auc = 0.897611 on epoch 13
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 21:30:22,795 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 21:30:22,796 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 21:30:23,715 - INFO - root - test:auc = 0.8063205379752142
+2026-06-11 21:30:23,715 - INFO - root - Test FDA_APPROVED auc =0.7773892773892773
+2026-06-11 21:30:23,715 - INFO - root - Test CT_TOX auc =0.8352517985611511
+2026-06-11 21:30:23,715 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_MoleculeNet_dataset_clintox/Seed_9/completed.sentinel
+2026-06-11 21:30:23,748 - INFO - root - Skipped 9 already-completed folds.
+2026-06-11 21:30:23,748 - INFO - root - Running 1 new folds in total (out of 10 configured).
+2026-06-11 21:30:23,748 - INFO - root - Seed 0,test:auc = [0.80632054]
+2026-06-11 21:30:23,749 - INFO - root -  Task FDA_APPROVED auc =[0.77738928]
+2026-06-11 21:30:23,749 - INFO - root -  Task CT_TOX auc =[0.8352518]
+2026-06-11 21:30:23,749 - INFO - root - FDA_APPROVED: auc 0.777+/-0.000
+2026-06-11 21:30:23,749 - INFO - root - CT_TOX: auc 0.835+/-0.000
+2026-06-11 21:30:23,749 - INFO - root - Training ends at ('2026-06-11 21:30:23', 'Data/MoleculeNet_dataset/clintox.csv')
+2026-06-11 21:30:23,749 - INFO - root - Training for dataset Data/MoleculeNet_dataset/clintox.csv took 219.76 seconds.

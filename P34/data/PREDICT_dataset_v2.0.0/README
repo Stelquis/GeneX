@@ -1,0 +1,51 @@
+版本 2.0.0（2023-05-29）
+
+本数据集由罗斯托克大学（Universität Rostock）的 Clémence Réda 博士（clemence.reda@uni-rostock.de）整理，包含一个药物-疾病关联矩阵，以及若干药物-药物和疾病-疾病相似性矩阵。其数据类型与 Gottlieb 等人（2011）[PMID: 21654673] 整理的数据集相同。稀疏度为关联矩阵中非零值的百分比。
+
+# 药物 | # 疾病 | 稀疏度 | # 正向关联 | # 负向关联
+------- | ---------- | --------------- | ----------------------- | -----------------------
+1,351   | 1,066      | 0.34%           | 5,624                   | 152
+
+注意：并非所有药物（或疾病）都有对应的特征向量（即，出现在相似性矩阵中的所有药物和疾病都包含在关联矩阵中，但反过来则不一定成立）。
+
+----------
+
+本数据集包含五个 .CSV 文件：
+
+* 药物-疾病关联矩阵
+
+1. "ratings_mat.csv"
+
+该矩阵包含取值在 {-1, 0, 1} 中的数值，其中 -1 表示负向关联（例如，药物因某种原因未能治疗所考虑的疾病：如临床试验入组不足，或已证明有毒性），1 表示正向关联（即药物已被证明可治疗该疾病），0 表示关联状态未知。列对应疾病，由 MedGen Concept ID 标识；行对应药物，由 DrugBank ID 或 PubChem CID 标识。
+
+* 药物-药物相似性矩阵
+
+所有药物-药物相似性矩阵的行和列均为药物，由 DrugBank ID 或 PubChem CID 标识。
+
+1. "se_PREDICT_matrix.csv"
+
+基于药物副作用独热编码计算的 Jaccard 系数相似度。
+
+2. "signature_PREDICT_matrix.csv"
+
+基于药物转录特征（来自 CREEDS 或 LINCS L1000 数据库）的 Jaccard 系数相似度，这些特征向量反映了药物处理后基因活性的变化。
+
+其他类型的相似性矩阵及关于这些矩阵生成的更多信息，可运行以下 GitHub 仓库中的 Jupyter notebook：https://github.com/RECeSS-EU-Project/drug-repurposing-datasets（PREDICT_dataset.ipynb）。
+
+* 疾病-疾病相似性矩阵
+
+所有疾病-疾病相似性矩阵的行和列均为疾病，由 MedGen Concept ID 标识。
+
+1. "disease_semantic_PREDICT_matrix.csv"
+
+基于疾病关联的 HPO 本体节点间的 Resnik 语义相似度。
+
+2. "disease_phenotype_PREDICT_matrix.csv"
+
+基于疾病表型（来自 CREEDS 数据库）的 Jaccard 系数相似度，这些向量反映了疾病引起的基因活性变化。
+
+其他类型的相似性矩阵及关于这些矩阵生成的更多信息，可运行以下 GitHub 仓库中的 Jupyter notebook：https://github.com/RECeSS-EU-Project/drug-repurposing-datasets（PREDICT_dataset.ipynb）。
+
+----------
+
+如有任何疑问，请联系作者 <clemence.reda@uni-rostock.de> 或 RECeSS 项目贡献者 <recess-project@proton.me>。

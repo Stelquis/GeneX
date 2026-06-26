@@ -1,0 +1,35 @@
+{
+  "correlations": [
+    {
+      "model": "DeepMethyGene",
+      "correlation": 0.0067,
+      "n": 141
+    },
+    {
+      "model": "SVM",
+      "correlation": -0.0166,
+      "n": 141
+    },
+    {
+      "model": "RandomForest",
+      "correlation": 0.0327,
+      "n": 131
+    },
+    {
+      "model": "NoConvLayer",
+      "correlation": -0.0413,
+      "n": 141
+    },
+    {
+      "model": "geneEXPLORE",
+      "correlation": -0.0042,
+      "n": 141
+    }
+  ],
+  "dmg_vs_genesplore": {
+    "corr_tss_dist_vs_diff": 0.0129,
+    "n_DMG_better": 141,
+    "n_genEXP_better": 0,
+    "n_total": 141
+  }
+}

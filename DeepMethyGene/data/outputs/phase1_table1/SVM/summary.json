@@ -1,0 +1,19 @@
+{
+  "experiment": "SVM",
+  "cancer": "BRCA",
+  "figure": "Table 1",
+  "n_genes_total": 13979,
+  "n_genes_completed": 13979,
+  "n_genes_failed": 0,
+  "mean_r2": 0.3268,
+  "median_r2": 0.317,
+  "std_r2": 0.1323,
+  "max_r2": 0.7668,
+  "min_r2": -0.3568,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "wall_clock_hours": 2.63,
+  "device": "CPU 16-core parallel",
+  "date_completed": "2026-05-21",
+  "assignee": "",
+  "notes": "SVR kernel=rbf; 16-way parallel; progress=predictions.tsv+progress.json+partial/*.tsv; resumed_from=7000"
+}

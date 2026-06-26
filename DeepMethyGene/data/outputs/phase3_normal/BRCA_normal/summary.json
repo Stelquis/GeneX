@@ -1,0 +1,23 @@
+{
+  "experiment": "DeepMethyGene_normal",
+  "cancer": "BRCA",
+  "figure": "Fig 2A",
+  "gene_list_path": "../data/gene_list_PLUS.csv",
+  "n_genes_total": 560,
+  "n_genes_completed": 560,
+  "n_genes_failed": 0,
+  "n_normal_samples_exp": 85,
+  "n_normal_samples_meth": 85,
+  "window_bp": 1000000,
+  "mean_r2": 0.3028,
+  "median_r2": 0.2354,
+  "std_r2": 0.2203,
+  "max_r2": 0.9117,
+  "min_r2": 0.0094,
+  "wilcoxon_p_value_vs_DeepMethyGene": null,
+  "wall_clock_hours": 1.01,
+  "device": "cuda:0",
+  "date_completed": "2026-05-22",
+  "assignee": "",
+  "notes": "Normal samples only (code 11); 85 samples; 1Mb window; gene_list=gene_list_PLUS.csv; resumed"
+}

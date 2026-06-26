@@ -1,0 +1,19 @@
+{
+  "experiment": "geneEXPLORE",
+  "cancer": "BRCA",
+  "figure": "Table 1",
+  "n_genes_total": 13992,
+  "n_genes_completed": 13992,
+  "n_genes_failed": 0,
+  "mean_r2": 0.4485,
+  "median_r2": 0.4516,
+  "std_r2": 0.1407,
+  "max_r2": 0.9384,
+  "min_r2": 0.0052,
+  "wilcoxon_p_value_vs_DeepMethyGene": {},
+  "wall_clock_hours": 3.01,
+  "device": "CPU single-thread (R glmnet Fortran)",
+  "date_completed": "2026-05-20",
+  "assignee": "",
+  "notes": "resumed from previous session; progress tracked at gene-level because glmnet CPU training is not resumable within a gene"
+}

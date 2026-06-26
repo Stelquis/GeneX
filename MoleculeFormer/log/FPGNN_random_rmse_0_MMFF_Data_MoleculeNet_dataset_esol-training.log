@@ -1,0 +1,1365 @@
+2026-06-11 23:56:36,076 - INFO - root - Training starts at ('2026-06-11 23:56:36', 'Data/MoleculeNet_dataset/esol.csv')
+2026-06-11 23:56:36,076 - INFO - root - Seed 0
+2026-06-11 23:56:36,076 - DEBUG - root - Start loading data
+2026-06-11 23:56:36,142 - DEBUG - root - Splitting dataset with Seed = 0.
+2026-06-11 23:56:36,142 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-11 23:56:36,143 - DEBUG - root - Training Model
+2026-06-11 23:56:36,154 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-11 23:56:36,811 - INFO - root - Epoch 0
+2026-06-11 23:56:45,554 - INFO - root - val:rmse = 2.013323871907374
+2026-06-11 23:56:45,554 - INFO - root - train:rmse = 1.5995996580006058
+2026-06-11 23:56:45,561 - INFO - root - Epoch 1
+2026-06-11 23:56:54,421 - INFO - root - val:rmse = 1.1942611717271712
+2026-06-11 23:56:54,421 - INFO - root - train:rmse = 0.814901673967611
+2026-06-11 23:56:54,427 - INFO - root - Epoch 2
+2026-06-11 23:57:01,095 - INFO - root - val:rmse = 0.8967283099906105
+2026-06-11 23:57:01,096 - INFO - root - train:rmse = 0.5481673629289198
+2026-06-11 23:57:01,101 - INFO - root - Epoch 3
+2026-06-11 23:57:07,977 - INFO - root - val:rmse = 0.9061701948749161
+2026-06-11 23:57:07,977 - INFO - root - train:rmse = 0.43397411608789155
+2026-06-11 23:57:07,977 - INFO - root - Epoch 4
+2026-06-11 23:57:14,193 - INFO - root - val:rmse = 0.8139061185608898
+2026-06-11 23:57:14,194 - INFO - root - train:rmse = 0.3766624847273242
+2026-06-11 23:57:14,199 - INFO - root - Epoch 5
+2026-06-11 23:57:20,123 - INFO - root - val:rmse = 0.7116626972209227
+2026-06-11 23:57:20,123 - INFO - root - train:rmse = 0.30586104584213547
+2026-06-11 23:57:20,129 - INFO - root - Epoch 6
+2026-06-11 23:57:27,845 - INFO - root - val:rmse = 0.6685123333691617
+2026-06-11 23:57:27,845 - INFO - root - train:rmse = 0.26909611399109207
+2026-06-11 23:57:27,851 - INFO - root - Epoch 7
+2026-06-11 23:57:35,763 - INFO - root - val:rmse = 0.650964102252529
+2026-06-11 23:57:35,763 - INFO - root - train:rmse = 0.24826088373951968
+2026-06-11 23:57:35,768 - INFO - root - Epoch 8
+2026-06-11 23:57:43,538 - INFO - root - val:rmse = 0.662876566339805
+2026-06-11 23:57:43,538 - INFO - root - train:rmse = 0.2350911887100517
+2026-06-11 23:57:43,538 - INFO - root - Epoch 9
+2026-06-11 23:57:51,045 - INFO - root - val:rmse = 0.6754802016018029
+2026-06-11 23:57:51,045 - INFO - root - train:rmse = 0.22676812563959842
+2026-06-11 23:57:51,045 - INFO - root - Epoch 10
+2026-06-11 23:57:58,979 - INFO - root - val:rmse = 0.6803350048081203
+2026-06-11 23:57:58,979 - INFO - root - train:rmse = 0.21524815541963715
+2026-06-11 23:57:58,979 - INFO - root - Epoch 11
+2026-06-11 23:58:06,476 - INFO - root - val:rmse = 0.6715487639721253
+2026-06-11 23:58:06,476 - INFO - root - train:rmse = 0.20928293806064088
+2026-06-11 23:58:06,476 - INFO - root - Epoch 12
+2026-06-11 23:58:13,584 - INFO - root - val:rmse = 0.634164119988504
+2026-06-11 23:58:13,584 - INFO - root - train:rmse = 0.20185143670230107
+2026-06-11 23:58:13,590 - INFO - root - Epoch 13
+2026-06-11 23:58:19,433 - INFO - root - val:rmse = 0.6753637307161502
+2026-06-11 23:58:19,433 - INFO - root - train:rmse = 0.1969792878465844
+2026-06-11 23:58:19,433 - INFO - root - Epoch 14
+2026-06-11 23:58:26,183 - INFO - root - val:rmse = 0.6617313363938493
+2026-06-11 23:58:26,183 - INFO - root - train:rmse = 0.1919098290689952
+2026-06-11 23:58:26,183 - INFO - root - Epoch 15
+2026-06-11 23:58:32,073 - INFO - root - val:rmse = 0.6451357334570531
+2026-06-11 23:58:32,073 - INFO - root - train:rmse = 0.1867522526747564
+2026-06-11 23:58:32,073 - INFO - root - Epoch 16
+2026-06-11 23:58:38,710 - INFO - root - val:rmse = 0.6446738251852188
+2026-06-11 23:58:38,710 - INFO - root - train:rmse = 0.18302552992364318
+2026-06-11 23:58:38,710 - INFO - root - Epoch 17
+2026-06-11 23:58:46,439 - INFO - root - val:rmse = 0.6527348114225132
+2026-06-11 23:58:46,439 - INFO - root - train:rmse = 0.18219100712236608
+2026-06-11 23:58:46,439 - INFO - root - Epoch 18
+2026-06-11 23:58:53,827 - INFO - root - val:rmse = 0.6526575114971169
+2026-06-11 23:58:53,827 - INFO - root - train:rmse = 0.1785777256553855
+2026-06-11 23:58:53,827 - INFO - root - Epoch 19
+2026-06-11 23:59:02,182 - INFO - root - val:rmse = 0.6554655993087194
+2026-06-11 23:59:02,182 - INFO - root - train:rmse = 0.1800426179138534
+2026-06-11 23:59:02,182 - INFO - root - Best validation rmse = 0.634164 on epoch 12
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-11 23:59:02,194 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-11 23:59:02,956 - INFO - root - test:rmse = 0.9014232866597444
+2026-06-11 23:59:02,956 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_0/completed.sentinel
+2026-06-11 23:59:02,969 - INFO - root - Seed 1
+2026-06-11 23:59:02,969 - DEBUG - root - Start loading data
+2026-06-11 23:59:03,075 - DEBUG - root - Splitting dataset with Seed = 1.
+2026-06-11 23:59:03,076 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-11 23:59:03,077 - DEBUG - root - Training Model
+2026-06-11 23:59:03,085 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-11 23:59:03,129 - INFO - root - Epoch 0
+2026-06-11 23:59:11,389 - INFO - root - val:rmse = 1.9248661104268507
+2026-06-11 23:59:11,389 - INFO - root - train:rmse = 2.462486755728968
+2026-06-11 23:59:11,395 - INFO - root - Epoch 1
+2026-06-11 23:59:19,346 - INFO - root - val:rmse = 1.8516282264904607
+2026-06-11 23:59:19,346 - INFO - root - train:rmse = 1.092424778561936
+2026-06-11 23:59:19,353 - INFO - root - Epoch 2
+2026-06-11 23:59:27,540 - INFO - root - val:rmse = 1.3216143205610518
+2026-06-11 23:59:27,540 - INFO - root - train:rmse = 0.7126073856580352
+2026-06-11 23:59:27,545 - INFO - root - Epoch 3
+2026-06-11 23:59:33,366 - INFO - root - val:rmse = 1.1159126762321316
+2026-06-11 23:59:33,366 - INFO - root - train:rmse = 0.5366973314150459
+2026-06-11 23:59:33,371 - INFO - root - Epoch 4
+2026-06-11 23:59:40,250 - INFO - root - val:rmse = 0.9696890625872217
+2026-06-11 23:59:40,250 - INFO - root - train:rmse = 0.4322898747061333
+2026-06-11 23:59:40,256 - INFO - root - Epoch 5
+2026-06-11 23:59:46,148 - INFO - root - val:rmse = 0.8836524574072339
+2026-06-11 23:59:46,148 - INFO - root - train:rmse = 0.366897933909457
+2026-06-11 23:59:46,153 - INFO - root - Epoch 6
+2026-06-11 23:59:53,319 - INFO - root - val:rmse = 0.8167404518269107
+2026-06-11 23:59:53,320 - INFO - root - train:rmse = 0.3294781881168513
+2026-06-11 23:59:53,324 - INFO - root - Epoch 7
+2026-06-12 00:00:01,668 - INFO - root - val:rmse = 0.7804091978357071
+2026-06-12 00:00:01,669 - INFO - root - train:rmse = 0.29922279566347987
+2026-06-12 00:00:01,673 - INFO - root - Epoch 8
+2026-06-12 00:00:09,851 - INFO - root - val:rmse = 0.7392099486621677
+2026-06-12 00:00:09,851 - INFO - root - train:rmse = 0.27811198482412786
+2026-06-12 00:00:09,855 - INFO - root - Epoch 9
+2026-06-12 00:00:18,792 - INFO - root - val:rmse = 0.7406059138419594
+2026-06-12 00:00:18,793 - INFO - root - train:rmse = 0.25712178675583286
+2026-06-12 00:00:18,793 - INFO - root - Epoch 10
+2026-06-12 00:00:27,117 - INFO - root - val:rmse = 0.7617299185602706
+2026-06-12 00:00:27,117 - INFO - root - train:rmse = 0.24883672877254484
+2026-06-12 00:00:27,117 - INFO - root - Epoch 11
+2026-06-12 00:00:35,722 - INFO - root - val:rmse = 0.7280152021649009
+2026-06-12 00:00:35,723 - INFO - root - train:rmse = 0.24138472132493347
+2026-06-12 00:00:35,727 - INFO - root - Epoch 12
+2026-06-12 00:00:43,708 - INFO - root - val:rmse = 0.7218564222134113
+2026-06-12 00:00:43,708 - INFO - root - train:rmse = 0.2271352323739089
+2026-06-12 00:00:43,713 - INFO - root - Epoch 13
+2026-06-12 00:00:50,725 - INFO - root - val:rmse = 0.7118735734353306
+2026-06-12 00:00:50,725 - INFO - root - train:rmse = 0.2179246499971473
+2026-06-12 00:00:50,730 - INFO - root - Epoch 14
+2026-06-12 00:00:58,984 - INFO - root - val:rmse = 0.7090200271738532
+2026-06-12 00:00:58,984 - INFO - root - train:rmse = 0.20979327239029738
+2026-06-12 00:00:58,990 - INFO - root - Epoch 15
+2026-06-12 00:01:06,995 - INFO - root - val:rmse = 0.7169774519143554
+2026-06-12 00:01:06,995 - INFO - root - train:rmse = 0.2066782610003364
+2026-06-12 00:01:06,995 - INFO - root - Epoch 16
+2026-06-12 00:01:15,390 - INFO - root - val:rmse = 0.7113313102231685
+2026-06-12 00:01:15,391 - INFO - root - train:rmse = 0.19634752436570876
+2026-06-12 00:01:15,391 - INFO - root - Epoch 17
+2026-06-12 00:01:22,790 - INFO - root - val:rmse = 0.7032976954900678
+2026-06-12 00:01:22,790 - INFO - root - train:rmse = 0.19455508429187612
+2026-06-12 00:01:22,797 - INFO - root - Epoch 18
+2026-06-12 00:01:32,213 - INFO - root - val:rmse = 0.712050788686658
+2026-06-12 00:01:32,214 - INFO - root - train:rmse = 0.19413495510105672
+2026-06-12 00:01:32,214 - INFO - root - Epoch 19
+2026-06-12 00:01:40,679 - INFO - root - val:rmse = 0.705091362042707
+2026-06-12 00:01:40,679 - INFO - root - train:rmse = 0.18743269458760894
+2026-06-12 00:01:40,680 - INFO - root - Best validation rmse = 0.703298 on epoch 17
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:01:40,690 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:01:40,691 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:01:41,268 - INFO - root - test:rmse = 0.6782306414785845
+2026-06-12 00:01:41,268 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_1/completed.sentinel
+2026-06-12 00:01:41,282 - INFO - root - Seed 2
+2026-06-12 00:01:41,283 - DEBUG - root - Start loading data
+2026-06-12 00:01:41,346 - DEBUG - root - Splitting dataset with Seed = 2.
+2026-06-12 00:01:41,347 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:01:41,348 - DEBUG - root - Training Model
+2026-06-12 00:01:41,363 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:01:41,372 - INFO - root - Epoch 0
+2026-06-12 00:01:49,613 - INFO - root - val:rmse = 2.5359167907602105
+2026-06-12 00:01:49,613 - INFO - root - train:rmse = 1.6538582082125612
+2026-06-12 00:01:49,618 - INFO - root - Epoch 1
+2026-06-12 00:01:57,301 - INFO - root - val:rmse = 1.3816695766984368
+2026-06-12 00:01:57,301 - INFO - root - train:rmse = 0.8327539655726836
+2026-06-12 00:01:57,309 - INFO - root - Epoch 2
+2026-06-12 00:02:05,266 - INFO - root - val:rmse = 1.182809399508414
+2026-06-12 00:02:05,266 - INFO - root - train:rmse = 0.5723872328183368
+2026-06-12 00:02:05,271 - INFO - root - Epoch 3
+2026-06-12 00:02:12,460 - INFO - root - val:rmse = 1.025627170883862
+2026-06-12 00:02:12,460 - INFO - root - train:rmse = 0.4430176148521997
+2026-06-12 00:02:12,465 - INFO - root - Epoch 4
+2026-06-12 00:02:18,592 - INFO - root - val:rmse = 0.9748913409449209
+2026-06-12 00:02:18,592 - INFO - root - train:rmse = 0.38524723851842996
+2026-06-12 00:02:18,597 - INFO - root - Epoch 5
+2026-06-12 00:02:25,133 - INFO - root - val:rmse = 0.9203160644488176
+2026-06-12 00:02:25,134 - INFO - root - train:rmse = 0.31805772128316667
+2026-06-12 00:02:25,138 - INFO - root - Epoch 6
+2026-06-12 00:02:30,934 - INFO - root - val:rmse = 0.8860463527713125
+2026-06-12 00:02:30,934 - INFO - root - train:rmse = 0.29049327237400213
+2026-06-12 00:02:30,939 - INFO - root - Epoch 7
+2026-06-12 00:02:37,147 - INFO - root - val:rmse = 0.8443406835721108
+2026-06-12 00:02:37,148 - INFO - root - train:rmse = 0.26510432118871774
+2026-06-12 00:02:37,152 - INFO - root - Epoch 8
+2026-06-12 00:02:42,846 - INFO - root - val:rmse = 0.8635034464574635
+2026-06-12 00:02:42,847 - INFO - root - train:rmse = 0.2574565866731728
+2026-06-12 00:02:42,847 - INFO - root - Epoch 9
+2026-06-12 00:02:48,600 - INFO - root - val:rmse = 0.8263186274176031
+2026-06-12 00:02:48,600 - INFO - root - train:rmse = 0.24382089932696477
+2026-06-12 00:02:48,605 - INFO - root - Epoch 10
+2026-06-12 00:02:54,405 - INFO - root - val:rmse = 0.8181308837583372
+2026-06-12 00:02:54,405 - INFO - root - train:rmse = 0.23566521278267072
+2026-06-12 00:02:54,410 - INFO - root - Epoch 11
+2026-06-12 00:03:00,392 - INFO - root - val:rmse = 0.8031971105558064
+2026-06-12 00:03:00,392 - INFO - root - train:rmse = 0.22571473644703488
+2026-06-12 00:03:00,425 - INFO - root - Epoch 12
+2026-06-12 00:03:08,020 - INFO - root - val:rmse = 0.8000267763393835
+2026-06-12 00:03:08,020 - INFO - root - train:rmse = 0.21468752854004822
+2026-06-12 00:03:08,025 - INFO - root - Epoch 13
+2026-06-12 00:03:14,846 - INFO - root - val:rmse = 0.7921969965954835
+2026-06-12 00:03:14,847 - INFO - root - train:rmse = 0.21948581986074198
+2026-06-12 00:03:14,852 - INFO - root - Epoch 14
+2026-06-12 00:03:22,959 - INFO - root - val:rmse = 0.7836158890328683
+2026-06-12 00:03:22,960 - INFO - root - train:rmse = 0.20716204384839032
+2026-06-12 00:03:22,965 - INFO - root - Epoch 15
+2026-06-12 00:03:30,355 - INFO - root - val:rmse = 0.7917945103860269
+2026-06-12 00:03:30,355 - INFO - root - train:rmse = 0.2029249861651842
+2026-06-12 00:03:30,355 - INFO - root - Epoch 16
+2026-06-12 00:03:37,768 - INFO - root - val:rmse = 0.7779967123241864
+2026-06-12 00:03:37,768 - INFO - root - train:rmse = 0.19979802709220007
+2026-06-12 00:03:37,773 - INFO - root - Epoch 17
+2026-06-12 00:03:45,058 - INFO - root - val:rmse = 0.7717356294959566
+2026-06-12 00:03:45,058 - INFO - root - train:rmse = 0.19633072335763396
+2026-06-12 00:03:45,063 - INFO - root - Epoch 18
+2026-06-12 00:03:51,348 - INFO - root - val:rmse = 0.7708348580987044
+2026-06-12 00:03:51,348 - INFO - root - train:rmse = 0.19090673610963357
+2026-06-12 00:03:51,353 - INFO - root - Epoch 19
+2026-06-12 00:03:57,644 - INFO - root - val:rmse = 0.7710165148816326
+2026-06-12 00:03:57,644 - INFO - root - train:rmse = 0.18513409266230532
+2026-06-12 00:03:57,644 - INFO - root - Best validation rmse = 0.770835 on epoch 18
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:03:57,655 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:03:58,335 - INFO - root - test:rmse = 0.6289242782948637
+2026-06-12 00:03:58,336 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_2/completed.sentinel
+2026-06-12 00:03:58,348 - INFO - root - Seed 3
+2026-06-12 00:03:58,348 - DEBUG - root - Start loading data
+2026-06-12 00:03:58,404 - DEBUG - root - Splitting dataset with Seed = 3.
+2026-06-12 00:03:58,405 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:03:58,406 - DEBUG - root - Training Model
+2026-06-12 00:03:58,414 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:03:58,468 - INFO - root - Epoch 0
+2026-06-12 00:04:04,482 - INFO - root - val:rmse = 1.5251256128646187
+2026-06-12 00:04:04,482 - INFO - root - train:rmse = 0.7899722759111264
+2026-06-12 00:04:04,487 - INFO - root - Epoch 1
+2026-06-12 00:04:10,610 - INFO - root - val:rmse = 1.2025343512289122
+2026-06-12 00:04:10,610 - INFO - root - train:rmse = 0.5516953645164596
+2026-06-12 00:04:10,616 - INFO - root - Epoch 2
+2026-06-12 00:04:16,197 - INFO - root - val:rmse = 0.9122426931424301
+2026-06-12 00:04:16,197 - INFO - root - train:rmse = 0.39997867880905774
+2026-06-12 00:04:16,202 - INFO - root - Epoch 3
+2026-06-12 00:04:22,447 - INFO - root - val:rmse = 0.8220342754570027
+2026-06-12 00:04:22,447 - INFO - root - train:rmse = 0.37112107732154154
+2026-06-12 00:04:22,453 - INFO - root - Epoch 4
+2026-06-12 00:04:28,225 - INFO - root - val:rmse = 0.9268795856313762
+2026-06-12 00:04:28,226 - INFO - root - train:rmse = 0.3049197694237365
+2026-06-12 00:04:28,226 - INFO - root - Epoch 5
+2026-06-12 00:04:34,336 - INFO - root - val:rmse = 0.8085055573988391
+2026-06-12 00:04:34,336 - INFO - root - train:rmse = 0.2943166311937334
+2026-06-12 00:04:34,342 - INFO - root - Epoch 6
+2026-06-12 00:04:40,118 - INFO - root - val:rmse = 0.7836701152683504
+2026-06-12 00:04:40,118 - INFO - root - train:rmse = 0.2623686398362555
+2026-06-12 00:04:40,124 - INFO - root - Epoch 7
+2026-06-12 00:04:45,528 - INFO - root - val:rmse = 0.7884951427390346
+2026-06-12 00:04:45,529 - INFO - root - train:rmse = 0.22062204757469928
+2026-06-12 00:04:45,529 - INFO - root - Epoch 8
+2026-06-12 00:04:51,697 - INFO - root - val:rmse = 0.7667166748276594
+2026-06-12 00:04:51,697 - INFO - root - train:rmse = 0.21068137817351645
+2026-06-12 00:04:51,702 - INFO - root - Epoch 9
+2026-06-12 00:04:57,181 - INFO - root - val:rmse = 0.7593185574314414
+2026-06-12 00:04:57,181 - INFO - root - train:rmse = 0.20028662119946067
+2026-06-12 00:04:57,186 - INFO - root - Epoch 10
+2026-06-12 00:05:03,299 - INFO - root - val:rmse = 0.7506225728610302
+2026-06-12 00:05:03,299 - INFO - root - train:rmse = 0.18958142861084812
+2026-06-12 00:05:03,304 - INFO - root - Epoch 11
+2026-06-12 00:05:09,893 - INFO - root - val:rmse = 0.7363073873554029
+2026-06-12 00:05:09,894 - INFO - root - train:rmse = 0.1861858589784923
+2026-06-12 00:05:09,899 - INFO - root - Epoch 12
+2026-06-12 00:05:16,504 - INFO - root - val:rmse = 0.7747560705114143
+2026-06-12 00:05:16,504 - INFO - root - train:rmse = 0.18215270017357665
+2026-06-12 00:05:16,504 - INFO - root - Epoch 13
+2026-06-12 00:05:22,820 - INFO - root - val:rmse = 0.7491590221206936
+2026-06-12 00:05:22,820 - INFO - root - train:rmse = 0.18261594536819226
+2026-06-12 00:05:22,820 - INFO - root - Epoch 14
+2026-06-12 00:05:28,971 - INFO - root - val:rmse = 0.7496448219422197
+2026-06-12 00:05:28,971 - INFO - root - train:rmse = 0.1707061300857061
+2026-06-12 00:05:28,971 - INFO - root - Epoch 15
+2026-06-12 00:05:34,615 - INFO - root - val:rmse = 0.7542448449365476
+2026-06-12 00:05:34,616 - INFO - root - train:rmse = 0.17121263780673254
+2026-06-12 00:05:34,616 - INFO - root - Epoch 16
+2026-06-12 00:05:40,627 - INFO - root - val:rmse = 0.7517941329751744
+2026-06-12 00:05:40,627 - INFO - root - train:rmse = 0.16297826906138432
+2026-06-12 00:05:40,627 - INFO - root - Epoch 17
+2026-06-12 00:05:46,034 - INFO - root - val:rmse = 0.7429410794663495
+2026-06-12 00:05:46,034 - INFO - root - train:rmse = 0.1651871069759888
+2026-06-12 00:05:46,034 - INFO - root - Epoch 18
+2026-06-12 00:05:52,066 - INFO - root - val:rmse = 0.7633383772587029
+2026-06-12 00:05:52,066 - INFO - root - train:rmse = 0.1646276755592615
+2026-06-12 00:05:52,066 - INFO - root - Epoch 19
+2026-06-12 00:05:57,623 - INFO - root - val:rmse = 0.7478355578990329
+2026-06-12 00:05:57,623 - INFO - root - train:rmse = 0.1590966683438787
+2026-06-12 00:05:57,623 - INFO - root - Best validation rmse = 0.736307 on epoch 11
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:05:57,635 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:05:58,141 - INFO - root - test:rmse = 0.6998734301589747
+2026-06-12 00:05:58,141 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_3/completed.sentinel
+2026-06-12 00:05:58,154 - INFO - root - Seed 4
+2026-06-12 00:05:58,155 - DEBUG - root - Start loading data
+2026-06-12 00:05:58,230 - DEBUG - root - Splitting dataset with Seed = 4.
+2026-06-12 00:05:58,231 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:05:58,232 - DEBUG - root - Training Model
+2026-06-12 00:05:58,244 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:05:58,256 - INFO - root - Epoch 0
+2026-06-12 00:06:04,406 - INFO - root - val:rmse = 2.078361424457574
+2026-06-12 00:06:04,406 - INFO - root - train:rmse = 1.4536371122726826
+2026-06-12 00:06:04,412 - INFO - root - Epoch 1
+2026-06-12 00:06:09,943 - INFO - root - val:rmse = 1.2919832948052232
+2026-06-12 00:06:09,943 - INFO - root - train:rmse = 0.7989678178983095
+2026-06-12 00:06:09,948 - INFO - root - Epoch 2
+2026-06-12 00:06:15,927 - INFO - root - val:rmse = 0.9760728313855757
+2026-06-12 00:06:15,927 - INFO - root - train:rmse = 0.4999699889680691
+2026-06-12 00:06:15,932 - INFO - root - Epoch 3
+2026-06-12 00:06:21,513 - INFO - root - val:rmse = 0.8394745293394862
+2026-06-12 00:06:21,513 - INFO - root - train:rmse = 0.38866241156455444
+2026-06-12 00:06:21,517 - INFO - root - Epoch 4
+2026-06-12 00:06:27,326 - INFO - root - val:rmse = 0.8774016127443484
+2026-06-12 00:06:27,326 - INFO - root - train:rmse = 0.3304513148098573
+2026-06-12 00:06:27,326 - INFO - root - Epoch 5
+2026-06-12 00:06:33,186 - INFO - root - val:rmse = 0.8013494696130904
+2026-06-12 00:06:33,186 - INFO - root - train:rmse = 0.2927608506604312
+2026-06-12 00:06:33,192 - INFO - root - Epoch 6
+2026-06-12 00:06:38,748 - INFO - root - val:rmse = 0.7642527577264199
+2026-06-12 00:06:38,748 - INFO - root - train:rmse = 0.2834434504398457
+2026-06-12 00:06:38,753 - INFO - root - Epoch 7
+2026-06-12 00:06:44,669 - INFO - root - val:rmse = 0.7956040229798801
+2026-06-12 00:06:44,669 - INFO - root - train:rmse = 0.262994970697173
+2026-06-12 00:06:44,669 - INFO - root - Epoch 8
+2026-06-12 00:06:50,330 - INFO - root - val:rmse = 0.7567124055582835
+2026-06-12 00:06:50,330 - INFO - root - train:rmse = 0.23568560524582446
+2026-06-12 00:06:50,335 - INFO - root - Epoch 9
+2026-06-12 00:06:55,778 - INFO - root - val:rmse = 0.7739413607955322
+2026-06-12 00:06:55,778 - INFO - root - train:rmse = 0.22842655765765396
+2026-06-12 00:06:55,778 - INFO - root - Epoch 10
+2026-06-12 00:07:02,605 - INFO - root - val:rmse = 0.7605308929297759
+2026-06-12 00:07:02,605 - INFO - root - train:rmse = 0.21530910520589502
+2026-06-12 00:07:02,605 - INFO - root - Epoch 11
+2026-06-12 00:07:08,966 - INFO - root - val:rmse = 0.7595278750445237
+2026-06-12 00:07:08,966 - INFO - root - train:rmse = 0.20821189279524605
+2026-06-12 00:07:08,966 - INFO - root - Epoch 12
+2026-06-12 00:07:15,803 - INFO - root - val:rmse = 0.7457203523998538
+2026-06-12 00:07:15,803 - INFO - root - train:rmse = 0.19928310127256157
+2026-06-12 00:07:15,808 - INFO - root - Epoch 13
+2026-06-12 00:07:22,253 - INFO - root - val:rmse = 0.7516353148577274
+2026-06-12 00:07:22,253 - INFO - root - train:rmse = 0.19345225526695572
+2026-06-12 00:07:22,253 - INFO - root - Epoch 14
+2026-06-12 00:07:28,652 - INFO - root - val:rmse = 0.7639944369000684
+2026-06-12 00:07:28,652 - INFO - root - train:rmse = 0.18966380758564397
+2026-06-12 00:07:28,652 - INFO - root - Epoch 15
+2026-06-12 00:07:34,637 - INFO - root - val:rmse = 0.7509245932830664
+2026-06-12 00:07:34,637 - INFO - root - train:rmse = 0.18674957275165635
+2026-06-12 00:07:34,637 - INFO - root - Epoch 16
+2026-06-12 00:07:40,041 - INFO - root - val:rmse = 0.7382675717245111
+2026-06-12 00:07:40,041 - INFO - root - train:rmse = 0.1851713901863482
+2026-06-12 00:07:40,047 - INFO - root - Epoch 17
+2026-06-12 00:07:46,154 - INFO - root - val:rmse = 0.7501889516749298
+2026-06-12 00:07:46,154 - INFO - root - train:rmse = 0.17957829327476119
+2026-06-12 00:07:46,154 - INFO - root - Epoch 18
+2026-06-12 00:07:51,518 - INFO - root - val:rmse = 0.7497037642760699
+2026-06-12 00:07:51,518 - INFO - root - train:rmse = 0.1748357558129446
+2026-06-12 00:07:51,518 - INFO - root - Epoch 19
+2026-06-12 00:07:57,569 - INFO - root - val:rmse = 0.7399839918143487
+2026-06-12 00:07:57,569 - INFO - root - train:rmse = 0.17290096413390943
+2026-06-12 00:07:57,569 - INFO - root - Best validation rmse = 0.738268 on epoch 16
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:07:57,581 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:07:58,067 - INFO - root - test:rmse = 0.6149678546297526
+2026-06-12 00:07:58,067 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_4/completed.sentinel
+2026-06-12 00:07:58,079 - INFO - root - Seed 5
+2026-06-12 00:07:58,080 - DEBUG - root - Start loading data
+2026-06-12 00:07:58,136 - DEBUG - root - Splitting dataset with Seed = 5.
+2026-06-12 00:07:58,137 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:07:58,137 - DEBUG - root - Training Model
+2026-06-12 00:07:58,146 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:07:58,151 - INFO - root - Epoch 0
+2026-06-12 00:08:03,570 - INFO - root - val:rmse = 1.4076354254894132
+2026-06-12 00:08:03,571 - INFO - root - train:rmse = 0.8458751593457275
+2026-06-12 00:08:03,576 - INFO - root - Epoch 1
+2026-06-12 00:08:09,184 - INFO - root - val:rmse = 1.2176412153132934
+2026-06-12 00:08:09,184 - INFO - root - train:rmse = 0.5516101944136961
+2026-06-12 00:08:09,189 - INFO - root - Epoch 2
+2026-06-12 00:08:15,907 - INFO - root - val:rmse = 0.9897598151936073
+2026-06-12 00:08:15,907 - INFO - root - train:rmse = 0.43991201378650524
+2026-06-12 00:08:15,912 - INFO - root - Epoch 3
+2026-06-12 00:08:22,264 - INFO - root - val:rmse = 0.8214168716243606
+2026-06-12 00:08:22,264 - INFO - root - train:rmse = 0.32684191128429185
+2026-06-12 00:08:22,268 - INFO - root - Epoch 4
+2026-06-12 00:08:29,122 - INFO - root - val:rmse = 0.7459254101011539
+2026-06-12 00:08:29,122 - INFO - root - train:rmse = 0.31678700408339316
+2026-06-12 00:08:29,126 - INFO - root - Epoch 5
+2026-06-12 00:08:35,160 - INFO - root - val:rmse = 0.8585493914394333
+2026-06-12 00:08:35,160 - INFO - root - train:rmse = 0.3163331717741092
+2026-06-12 00:08:35,160 - INFO - root - Epoch 6
+2026-06-12 00:08:41,073 - INFO - root - val:rmse = 0.8531910405745711
+2026-06-12 00:08:41,073 - INFO - root - train:rmse = 0.28376449968025075
+2026-06-12 00:08:41,073 - INFO - root - Epoch 7
+2026-06-12 00:08:47,332 - INFO - root - val:rmse = 0.6888964234079082
+2026-06-12 00:08:47,332 - INFO - root - train:rmse = 0.2553551424520427
+2026-06-12 00:08:47,336 - INFO - root - Epoch 8
+2026-06-12 00:08:52,875 - INFO - root - val:rmse = 0.6576633274395499
+2026-06-12 00:08:52,875 - INFO - root - train:rmse = 0.2278596034797487
+2026-06-12 00:08:52,880 - INFO - root - Epoch 9
+2026-06-12 00:08:58,991 - INFO - root - val:rmse = 0.6775869429913073
+2026-06-12 00:08:58,992 - INFO - root - train:rmse = 0.2054531030370302
+2026-06-12 00:08:58,992 - INFO - root - Epoch 10
+2026-06-12 00:09:04,560 - INFO - root - val:rmse = 0.6564065034859272
+2026-06-12 00:09:04,560 - INFO - root - train:rmse = 0.19811905985707381
+2026-06-12 00:09:04,565 - INFO - root - Epoch 11
+2026-06-12 00:09:10,775 - INFO - root - val:rmse = 0.6556699588599907
+2026-06-12 00:09:10,775 - INFO - root - train:rmse = 0.1909823003652792
+2026-06-12 00:09:10,780 - INFO - root - Epoch 12
+2026-06-12 00:09:16,602 - INFO - root - val:rmse = 0.6564588463753229
+2026-06-12 00:09:16,602 - INFO - root - train:rmse = 0.1908320552499379
+2026-06-12 00:09:16,602 - INFO - root - Epoch 13
+2026-06-12 00:09:22,252 - INFO - root - val:rmse = 0.6583605718333045
+2026-06-12 00:09:22,252 - INFO - root - train:rmse = 0.18132259688216268
+2026-06-12 00:09:22,252 - INFO - root - Epoch 14
+2026-06-12 00:09:27,561 - INFO - root - val:rmse = 0.6395461404168524
+2026-06-12 00:09:27,561 - INFO - root - train:rmse = 0.18979164624840153
+2026-06-12 00:09:27,566 - INFO - root - Epoch 15
+2026-06-12 00:09:34,339 - INFO - root - val:rmse = 0.6373746714757266
+2026-06-12 00:09:34,339 - INFO - root - train:rmse = 0.17411905274459832
+2026-06-12 00:09:34,344 - INFO - root - Epoch 16
+2026-06-12 00:09:40,512 - INFO - root - val:rmse = 0.637219875538097
+2026-06-12 00:09:40,512 - INFO - root - train:rmse = 0.17483037170637047
+2026-06-12 00:09:40,517 - INFO - root - Epoch 17
+2026-06-12 00:09:47,494 - INFO - root - val:rmse = 0.6337809578278819
+2026-06-12 00:09:47,495 - INFO - root - train:rmse = 0.16603787172658513
+2026-06-12 00:09:47,500 - INFO - root - Epoch 18
+2026-06-12 00:09:53,941 - INFO - root - val:rmse = 0.6281046704873366
+2026-06-12 00:09:53,941 - INFO - root - train:rmse = 0.16507739227802892
+2026-06-12 00:09:53,946 - INFO - root - Epoch 19
+2026-06-12 00:10:01,398 - INFO - root - val:rmse = 0.6332624851503912
+2026-06-12 00:10:01,398 - INFO - root - train:rmse = 0.1627834156007955
+2026-06-12 00:10:01,398 - INFO - root - Best validation rmse = 0.628105 on epoch 18
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:10:01,409 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:10:02,244 - INFO - root - test:rmse = 0.6353337867287914
+2026-06-12 00:10:02,244 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_5/completed.sentinel
+2026-06-12 00:10:02,258 - INFO - root - Seed 6
+2026-06-12 00:10:02,258 - DEBUG - root - Start loading data
+2026-06-12 00:10:02,314 - DEBUG - root - Splitting dataset with Seed = 6.
+2026-06-12 00:10:02,314 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:10:02,315 - DEBUG - root - Training Model
+2026-06-12 00:10:02,324 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:10:02,375 - INFO - root - Epoch 0
+2026-06-12 00:10:09,561 - INFO - root - val:rmse = 2.916745075128645
+2026-06-12 00:10:09,562 - INFO - root - train:rmse = 1.9314065468204071
+2026-06-12 00:10:09,567 - INFO - root - Epoch 1
+2026-06-12 00:10:18,336 - INFO - root - val:rmse = 1.490934724329076
+2026-06-12 00:10:18,336 - INFO - root - train:rmse = 0.8288152755987623
+2026-06-12 00:10:18,341 - INFO - root - Epoch 2
+2026-06-12 00:10:25,451 - INFO - root - val:rmse = 1.1342717739345627
+2026-06-12 00:10:25,451 - INFO - root - train:rmse = 0.5779666033183728
+2026-06-12 00:10:25,456 - INFO - root - Epoch 3
+2026-06-12 00:10:31,771 - INFO - root - val:rmse = 0.9425695878314282
+2026-06-12 00:10:31,771 - INFO - root - train:rmse = 0.42001454219006373
+2026-06-12 00:10:31,776 - INFO - root - Epoch 4
+2026-06-12 00:10:38,042 - INFO - root - val:rmse = 0.9036149404556808
+2026-06-12 00:10:38,042 - INFO - root - train:rmse = 0.35128334274238077
+2026-06-12 00:10:38,046 - INFO - root - Epoch 5
+2026-06-12 00:10:44,412 - INFO - root - val:rmse = 0.8467217229060306
+2026-06-12 00:10:44,412 - INFO - root - train:rmse = 0.30737187758809453
+2026-06-12 00:10:44,417 - INFO - root - Epoch 6
+2026-06-12 00:10:50,092 - INFO - root - val:rmse = 0.8231410729372335
+2026-06-12 00:10:50,092 - INFO - root - train:rmse = 0.2787322626382369
+2026-06-12 00:10:50,097 - INFO - root - Epoch 7
+2026-06-12 00:10:57,202 - INFO - root - val:rmse = 0.8025968607795735
+2026-06-12 00:10:57,202 - INFO - root - train:rmse = 0.2614722811370175
+2026-06-12 00:10:57,207 - INFO - root - Epoch 8
+2026-06-12 00:11:03,749 - INFO - root - val:rmse = 0.7726838373873254
+2026-06-12 00:11:03,750 - INFO - root - train:rmse = 0.244512673084326
+2026-06-12 00:11:03,766 - INFO - root - Epoch 9
+2026-06-12 00:11:09,970 - INFO - root - val:rmse = 0.8789791643238564
+2026-06-12 00:11:09,970 - INFO - root - train:rmse = 0.22767143482938484
+2026-06-12 00:11:09,970 - INFO - root - Epoch 10
+2026-06-12 00:11:15,267 - INFO - root - val:rmse = 0.7902587760534542
+2026-06-12 00:11:15,267 - INFO - root - train:rmse = 0.2292267896265109
+2026-06-12 00:11:15,267 - INFO - root - Epoch 11
+2026-06-12 00:11:20,570 - INFO - root - val:rmse = 0.7559151271135826
+2026-06-12 00:11:20,570 - INFO - root - train:rmse = 0.2130225267491856
+2026-06-12 00:11:20,593 - INFO - root - Epoch 12
+2026-06-12 00:11:25,976 - INFO - root - val:rmse = 0.7636963966911063
+2026-06-12 00:11:25,976 - INFO - root - train:rmse = 0.20377721362630397
+2026-06-12 00:11:25,976 - INFO - root - Epoch 13
+2026-06-12 00:11:32,531 - INFO - root - val:rmse = 0.7398679491912128
+2026-06-12 00:11:32,531 - INFO - root - train:rmse = 0.20061264337064297
+2026-06-12 00:11:32,535 - INFO - root - Epoch 14
+2026-06-12 00:11:39,859 - INFO - root - val:rmse = 0.7330841720714214
+2026-06-12 00:11:39,859 - INFO - root - train:rmse = 0.194864378861735
+2026-06-12 00:11:39,864 - INFO - root - Epoch 15
+2026-06-12 00:11:46,075 - INFO - root - val:rmse = 0.7540347634300367
+2026-06-12 00:11:46,075 - INFO - root - train:rmse = 0.1911200251675106
+2026-06-12 00:11:46,075 - INFO - root - Epoch 16
+2026-06-12 00:11:52,880 - INFO - root - val:rmse = 0.7335240808855646
+2026-06-12 00:11:52,880 - INFO - root - train:rmse = 0.1895569753008326
+2026-06-12 00:11:52,880 - INFO - root - Epoch 17
+2026-06-12 00:11:59,217 - INFO - root - val:rmse = 0.7230216486687323
+2026-06-12 00:11:59,218 - INFO - root - train:rmse = 0.18320743204869158
+2026-06-12 00:11:59,222 - INFO - root - Epoch 18
+2026-06-12 00:12:05,264 - INFO - root - val:rmse = 0.7328540254827132
+2026-06-12 00:12:05,264 - INFO - root - train:rmse = 0.17901469078112484
+2026-06-12 00:12:05,264 - INFO - root - Epoch 19
+2026-06-12 00:12:11,534 - INFO - root - val:rmse = 0.7260080127425408
+2026-06-12 00:12:11,534 - INFO - root - train:rmse = 0.17572800335525232
+2026-06-12 00:12:11,534 - INFO - root - Best validation rmse = 0.723022 on epoch 17
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:12:11,545 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:12:12,170 - INFO - root - test:rmse = 0.7445424746447649
+2026-06-12 00:12:12,171 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_6/completed.sentinel
+2026-06-12 00:12:12,182 - INFO - root - Seed 7
+2026-06-12 00:12:12,183 - DEBUG - root - Start loading data
+2026-06-12 00:12:12,237 - DEBUG - root - Splitting dataset with Seed = 7.
+2026-06-12 00:12:12,238 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:12:12,239 - DEBUG - root - Training Model
+2026-06-12 00:12:12,247 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:12:12,253 - INFO - root - Epoch 0
+2026-06-12 00:12:18,452 - INFO - root - val:rmse = 1.5158645554029468
+2026-06-12 00:12:18,452 - INFO - root - train:rmse = 0.9011428751276206
+2026-06-12 00:12:18,460 - INFO - root - Epoch 1
+2026-06-12 00:12:24,509 - INFO - root - val:rmse = 0.9755038558601886
+2026-06-12 00:12:24,509 - INFO - root - train:rmse = 0.5037781866739695
+2026-06-12 00:12:24,517 - INFO - root - Epoch 2
+2026-06-12 00:12:30,686 - INFO - root - val:rmse = 0.8729373878189854
+2026-06-12 00:12:30,686 - INFO - root - train:rmse = 0.3876289898126009
+2026-06-12 00:12:30,691 - INFO - root - Epoch 3
+2026-06-12 00:12:36,230 - INFO - root - val:rmse = 0.7826160359070963
+2026-06-12 00:12:36,231 - INFO - root - train:rmse = 0.31397878247358574
+2026-06-12 00:12:36,235 - INFO - root - Epoch 4
+2026-06-12 00:12:41,752 - INFO - root - val:rmse = 0.7788820108425789
+2026-06-12 00:12:41,752 - INFO - root - train:rmse = 0.3228554752770501
+2026-06-12 00:12:41,757 - INFO - root - Epoch 5
+2026-06-12 00:12:47,840 - INFO - root - val:rmse = 0.7038983403895165
+2026-06-12 00:12:47,840 - INFO - root - train:rmse = 0.35443030961579286
+2026-06-12 00:12:47,845 - INFO - root - Epoch 6
+2026-06-12 00:12:54,312 - INFO - root - val:rmse = 0.6837218342680214
+2026-06-12 00:12:54,312 - INFO - root - train:rmse = 0.2708440138974839
+2026-06-12 00:12:54,317 - INFO - root - Epoch 7
+2026-06-12 00:13:00,788 - INFO - root - val:rmse = 0.6393713189210216
+2026-06-12 00:13:00,788 - INFO - root - train:rmse = 0.22580685939164735
+2026-06-12 00:13:00,793 - INFO - root - Epoch 8
+2026-06-12 00:13:06,190 - INFO - root - val:rmse = 0.6331846319803089
+2026-06-12 00:13:06,190 - INFO - root - train:rmse = 0.2184379350520758
+2026-06-12 00:13:06,196 - INFO - root - Epoch 9
+2026-06-12 00:13:11,766 - INFO - root - val:rmse = 0.6457935596619738
+2026-06-12 00:13:11,766 - INFO - root - train:rmse = 0.20949630975648748
+2026-06-12 00:13:11,766 - INFO - root - Epoch 10
+2026-06-12 00:13:17,394 - INFO - root - val:rmse = 0.6246499302732144
+2026-06-12 00:13:17,394 - INFO - root - train:rmse = 0.20124900048777605
+2026-06-12 00:13:17,399 - INFO - root - Epoch 11
+2026-06-12 00:13:22,900 - INFO - root - val:rmse = 0.6385311990633098
+2026-06-12 00:13:22,900 - INFO - root - train:rmse = 0.19438838179280607
+2026-06-12 00:13:22,900 - INFO - root - Epoch 12
+2026-06-12 00:13:28,517 - INFO - root - val:rmse = 0.6266400397929839
+2026-06-12 00:13:28,517 - INFO - root - train:rmse = 0.18815312672207618
+2026-06-12 00:13:28,517 - INFO - root - Epoch 13
+2026-06-12 00:13:34,046 - INFO - root - val:rmse = 0.6964826205501425
+2026-06-12 00:13:34,046 - INFO - root - train:rmse = 0.19198793367071912
+2026-06-12 00:13:34,046 - INFO - root - Epoch 14
+2026-06-12 00:13:39,508 - INFO - root - val:rmse = 0.6365891101073637
+2026-06-12 00:13:39,508 - INFO - root - train:rmse = 0.18871316190363865
+2026-06-12 00:13:39,509 - INFO - root - Epoch 15
+2026-06-12 00:13:45,005 - INFO - root - val:rmse = 0.6173957207117536
+2026-06-12 00:13:45,006 - INFO - root - train:rmse = 0.17998471056998916
+2026-06-12 00:13:45,011 - INFO - root - Epoch 16
+2026-06-12 00:13:50,656 - INFO - root - val:rmse = 0.6201802681558002
+2026-06-12 00:13:50,656 - INFO - root - train:rmse = 0.16956209704993278
+2026-06-12 00:13:50,656 - INFO - root - Epoch 17
+2026-06-12 00:13:56,083 - INFO - root - val:rmse = 0.610820406928562
+2026-06-12 00:13:56,084 - INFO - root - train:rmse = 0.1654656773101514
+2026-06-12 00:13:56,088 - INFO - root - Epoch 18
+2026-06-12 00:14:01,538 - INFO - root - val:rmse = 0.6112435165359164
+2026-06-12 00:14:01,538 - INFO - root - train:rmse = 0.16451673283964355
+2026-06-12 00:14:01,538 - INFO - root - Epoch 19
+2026-06-12 00:14:06,881 - INFO - root - val:rmse = 0.6063347251191424
+2026-06-12 00:14:06,882 - INFO - root - train:rmse = 0.16172513356558912
+2026-06-12 00:14:06,887 - INFO - root - Best validation rmse = 0.606335 on epoch 19
+2026-06-12 00:14:06,897 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:14:06,898 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:14:07,389 - INFO - root - test:rmse = 0.7961037016078412
+2026-06-12 00:14:07,390 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_7/completed.sentinel
+2026-06-12 00:14:07,403 - INFO - root - Seed 8
+2026-06-12 00:14:07,404 - DEBUG - root - Start loading data
+2026-06-12 00:14:07,459 - DEBUG - root - Splitting dataset with Seed = 8.
+2026-06-12 00:14:07,460 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:14:07,460 - DEBUG - root - Training Model
+2026-06-12 00:14:07,469 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:14:07,475 - INFO - root - Epoch 0
+2026-06-12 00:14:12,873 - INFO - root - val:rmse = 1.5462061033085217
+2026-06-12 00:14:12,873 - INFO - root - train:rmse = 1.0000747934132168
+2026-06-12 00:14:12,877 - INFO - root - Epoch 1
+2026-06-12 00:14:18,936 - INFO - root - val:rmse = 0.9687412400404228
+2026-06-12 00:14:18,936 - INFO - root - train:rmse = 0.6378794177103526
+2026-06-12 00:14:18,941 - INFO - root - Epoch 2
+2026-06-12 00:14:25,104 - INFO - root - val:rmse = 0.8046009785785537
+2026-06-12 00:14:25,104 - INFO - root - train:rmse = 0.471715225564178
+2026-06-12 00:14:25,109 - INFO - root - Epoch 3
+2026-06-12 00:14:32,117 - INFO - root - val:rmse = 1.031423976616657
+2026-06-12 00:14:32,117 - INFO - root - train:rmse = 0.42413996849598457
+2026-06-12 00:14:32,117 - INFO - root - Epoch 4
+2026-06-12 00:14:37,753 - INFO - root - val:rmse = 0.6780972050280687
+2026-06-12 00:14:37,753 - INFO - root - train:rmse = 0.36452812209358426
+2026-06-12 00:14:37,758 - INFO - root - Epoch 5
+2026-06-12 00:14:43,549 - INFO - root - val:rmse = 0.6673322785031259
+2026-06-12 00:14:43,549 - INFO - root - train:rmse = 0.3067413027140821
+2026-06-12 00:14:43,558 - INFO - root - Epoch 6
+2026-06-12 00:14:49,482 - INFO - root - val:rmse = 0.6323447958948825
+2026-06-12 00:14:49,482 - INFO - root - train:rmse = 0.28388917903246996
+2026-06-12 00:14:49,488 - INFO - root - Epoch 7
+2026-06-12 00:14:56,184 - INFO - root - val:rmse = 0.5957277123520269
+2026-06-12 00:14:56,184 - INFO - root - train:rmse = 0.24834256246897374
+2026-06-12 00:14:56,189 - INFO - root - Epoch 8
+2026-06-12 00:15:02,098 - INFO - root - val:rmse = 0.6157108174425241
+2026-06-12 00:15:02,098 - INFO - root - train:rmse = 0.22590530838280304
+2026-06-12 00:15:02,098 - INFO - root - Epoch 9
+2026-06-12 00:15:08,075 - INFO - root - val:rmse = 0.57981069079074
+2026-06-12 00:15:08,076 - INFO - root - train:rmse = 0.21359817317684823
+2026-06-12 00:15:08,080 - INFO - root - Epoch 10
+2026-06-12 00:15:14,071 - INFO - root - val:rmse = 0.5706977545021408
+2026-06-12 00:15:14,072 - INFO - root - train:rmse = 0.2072319702789981
+2026-06-12 00:15:14,076 - INFO - root - Epoch 11
+2026-06-12 00:15:21,045 - INFO - root - val:rmse = 0.5770771707372196
+2026-06-12 00:15:21,046 - INFO - root - train:rmse = 0.20443529659586326
+2026-06-12 00:15:21,046 - INFO - root - Epoch 12
+2026-06-12 00:15:26,481 - INFO - root - val:rmse = 0.5846037110863803
+2026-06-12 00:15:26,481 - INFO - root - train:rmse = 0.19542053223650724
+2026-06-12 00:15:26,481 - INFO - root - Epoch 13
+2026-06-12 00:15:32,118 - INFO - root - val:rmse = 0.5691673094042461
+2026-06-12 00:15:32,118 - INFO - root - train:rmse = 0.18963414008125842
+2026-06-12 00:15:32,122 - INFO - root - Epoch 14
+2026-06-12 00:15:38,205 - INFO - root - val:rmse = 0.5632395249246505
+2026-06-12 00:15:38,205 - INFO - root - train:rmse = 0.18889525700218535
+2026-06-12 00:15:38,211 - INFO - root - Epoch 15
+2026-06-12 00:15:45,089 - INFO - root - val:rmse = 0.5588607208677296
+2026-06-12 00:15:45,089 - INFO - root - train:rmse = 0.18166910173571557
+2026-06-12 00:15:45,094 - INFO - root - Epoch 16
+2026-06-12 00:15:50,871 - INFO - root - val:rmse = 0.5654776318161868
+2026-06-12 00:15:50,871 - INFO - root - train:rmse = 0.17344419445952147
+2026-06-12 00:15:50,871 - INFO - root - Epoch 17
+2026-06-12 00:15:56,602 - INFO - root - val:rmse = 0.5590294296368766
+2026-06-12 00:15:56,602 - INFO - root - train:rmse = 0.16792667676122525
+2026-06-12 00:15:56,602 - INFO - root - Epoch 18
+2026-06-12 00:16:02,903 - INFO - root - val:rmse = 0.5584685939654697
+2026-06-12 00:16:02,903 - INFO - root - train:rmse = 0.17281535478209675
+2026-06-12 00:16:02,908 - INFO - root - Epoch 19
+2026-06-12 00:16:09,943 - INFO - root - val:rmse = 0.5595250592850726
+2026-06-12 00:16:09,943 - INFO - root - train:rmse = 0.1683090382451327
+2026-06-12 00:16:09,943 - INFO - root - Best validation rmse = 0.558469 on epoch 18
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:16:09,955 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:16:09,956 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:16:10,692 - INFO - root - test:rmse = 0.6214640515197427
+2026-06-12 00:16:10,692 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_8/completed.sentinel
+2026-06-12 00:16:10,705 - INFO - root - Seed 9
+2026-06-12 00:16:10,705 - DEBUG - root - Start loading data
+2026-06-12 00:16:10,764 - DEBUG - root - Splitting dataset with Seed = 9.
+2026-06-12 00:16:10,764 - DEBUG - root - Dataset size: 1128    Train size: 902    Val size: 112    Test size: 114
+2026-06-12 00:16:10,765 - DEBUG - root - Training Model
+2026-06-12 00:16:10,774 - DEBUG - root - FpgnnModel(
+  (encoder3): GAT(
+    (encoder): GATEncoder(
+      (encoder): GATOne(
+        (dropout): Dropout(p=0.0, inplace=False)
+        (attention_0): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_1): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_2): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (attention_3): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+        (out_att): GATLayer(
+          (dropout): Dropout(p=0.0, inplace=False)
+          (leakyrelu): LeakyReLU(negative_slope=0.2)
+        )
+      )
+    )
+  )
+  (encoder2): FPN(
+    (fc1): Linear(in_features=1489, out_features=512, bias=True)
+    (act_func): ReLU()
+    (fc2): Linear(in_features=512, out_features=100, bias=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (fc_gat): Linear(in_features=100, out_features=100, bias=True)
+  (fc_fpn): Linear(in_features=100, out_features=100, bias=True)
+  (act_func): ReLU()
+  (ffn): Sequential(
+    (0): Dropout(p=0, inplace=False)
+    (1): Linear(in_features=200, out_features=100, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+    (4): Linear(in_features=100, out_features=1, bias=True)
+  )
+)
+2026-06-12 00:16:10,783 - INFO - root - Epoch 0
+2026-06-12 00:16:16,249 - INFO - root - val:rmse = 1.3811462179792713
+2026-06-12 00:16:16,249 - INFO - root - train:rmse = 0.8621437901463964
+2026-06-12 00:16:16,255 - INFO - root - Epoch 1
+2026-06-12 00:16:21,545 - INFO - root - val:rmse = 1.1165582415695259
+2026-06-12 00:16:21,545 - INFO - root - train:rmse = 0.5463816389333146
+2026-06-12 00:16:21,550 - INFO - root - Epoch 2
+2026-06-12 00:16:26,860 - INFO - root - val:rmse = 1.1024733640131559
+2026-06-12 00:16:26,860 - INFO - root - train:rmse = 0.39631559748095707
+2026-06-12 00:16:26,865 - INFO - root - Epoch 3
+2026-06-12 00:16:32,852 - INFO - root - val:rmse = 1.0739558786094356
+2026-06-12 00:16:32,852 - INFO - root - train:rmse = 0.38924272929664444
+2026-06-12 00:16:32,857 - INFO - root - Epoch 4
+2026-06-12 00:16:39,018 - INFO - root - val:rmse = 0.7826388475577017
+2026-06-12 00:16:39,018 - INFO - root - train:rmse = 0.3282981802528491
+2026-06-12 00:16:39,023 - INFO - root - Epoch 5
+2026-06-12 00:16:46,089 - INFO - root - val:rmse = 0.813575227243905
+2026-06-12 00:16:46,089 - INFO - root - train:rmse = 0.2816178476727515
+2026-06-12 00:16:46,089 - INFO - root - Epoch 6
+2026-06-12 00:16:51,640 - INFO - root - val:rmse = 0.8203024061877319
+2026-06-12 00:16:51,640 - INFO - root - train:rmse = 0.26642744523330286
+2026-06-12 00:16:51,640 - INFO - root - Epoch 7
+2026-06-12 00:16:57,556 - INFO - root - val:rmse = 0.764043940117221
+2026-06-12 00:16:57,556 - INFO - root - train:rmse = 0.26607385057761646
+2026-06-12 00:16:57,561 - INFO - root - Epoch 8
+2026-06-12 00:17:03,794 - INFO - root - val:rmse = 0.7702205582073575
+2026-06-12 00:17:03,794 - INFO - root - train:rmse = 0.2335413439033391
+2026-06-12 00:17:03,794 - INFO - root - Epoch 9
+2026-06-12 00:17:10,828 - INFO - root - val:rmse = 0.7485144258594165
+2026-06-12 00:17:10,828 - INFO - root - train:rmse = 0.21501551671723454
+2026-06-12 00:17:10,833 - INFO - root - Epoch 10
+2026-06-12 00:17:16,434 - INFO - root - val:rmse = 0.7223689449613047
+2026-06-12 00:17:16,434 - INFO - root - train:rmse = 0.20861703946575402
+2026-06-12 00:17:16,439 - INFO - root - Epoch 11
+2026-06-12 00:17:21,917 - INFO - root - val:rmse = 0.7297871300268709
+2026-06-12 00:17:21,917 - INFO - root - train:rmse = 0.1905594620639902
+2026-06-12 00:17:21,917 - INFO - root - Epoch 12
+2026-06-12 00:17:27,245 - INFO - root - val:rmse = 0.705328828706327
+2026-06-12 00:17:27,245 - INFO - root - train:rmse = 0.1872687999450002
+2026-06-12 00:17:27,250 - INFO - root - Epoch 13
+2026-06-12 00:17:32,592 - INFO - root - val:rmse = 0.7145149998065407
+2026-06-12 00:17:32,593 - INFO - root - train:rmse = 0.18133446754005036
+2026-06-12 00:17:32,593 - INFO - root - Epoch 14
+2026-06-12 00:17:38,002 - INFO - root - val:rmse = 0.708116488138727
+2026-06-12 00:17:38,003 - INFO - root - train:rmse = 0.1788811972159326
+2026-06-12 00:17:38,003 - INFO - root - Epoch 15
+2026-06-12 00:17:43,383 - INFO - root - val:rmse = 0.7134638889351437
+2026-06-12 00:17:43,383 - INFO - root - train:rmse = 0.1838795389434969
+2026-06-12 00:17:43,384 - INFO - root - Epoch 16
+2026-06-12 00:17:48,812 - INFO - root - val:rmse = 0.7124311232034357
+2026-06-12 00:17:48,812 - INFO - root - train:rmse = 0.17485609810006175
+2026-06-12 00:17:48,812 - INFO - root - Epoch 17
+2026-06-12 00:17:54,269 - INFO - root - val:rmse = 0.7023459486229293
+2026-06-12 00:17:54,269 - INFO - root - train:rmse = 0.16788975425761224
+2026-06-12 00:17:54,274 - INFO - root - Epoch 18
+2026-06-12 00:17:59,765 - INFO - root - val:rmse = 0.7057713131021989
+2026-06-12 00:17:59,765 - INFO - root - train:rmse = 0.16412952362421798
+2026-06-12 00:17:59,765 - INFO - root - Epoch 19
+2026-06-12 00:18:05,334 - INFO - root - val:rmse = 0.70655983258713
+2026-06-12 00:18:05,335 - INFO - root - train:rmse = 0.16417423939792233
+2026-06-12 00:18:05,335 - INFO - root - Best validation rmse = 0.702346 on epoch 17
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.W.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_0.a.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.W.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_1.a.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.W.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_2.a.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.W.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.attention_3.a.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.W.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder3.encoder.encoder.out_att.a.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder2.fc1.weight.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder2.fc1.bias.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder2.fc2.weight.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: encoder2.fc2.bias.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: fc_gat.weight.
+2026-06-12 00:18:05,345 - DEBUG - root - Load parameter: fc_gat.bias.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: fc_fpn.weight.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: fc_fpn.bias.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: ffn.1.weight.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: ffn.1.bias.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: ffn.4.weight.
+2026-06-12 00:18:05,346 - DEBUG - root - Load parameter: ffn.4.bias.
+2026-06-12 00:18:05,835 - INFO - root - test:rmse = 0.7543121523560146
+2026-06-12 00:18:05,835 - DEBUG - root - Fold completed, sentinel written to model_save_FPGNN_random_rmse_0_MMFF_Data_MoleculeNet_dataset_esol/Seed_9/completed.sentinel
+2026-06-12 00:18:05,849 - INFO - root - Running 10 new folds in total (out of 10 configured).
+2026-06-12 00:18:05,850 - INFO - root - Seed 0,test:rmse = [0.90142329]
+2026-06-12 00:18:05,851 - INFO - root - Seed 1,test:rmse = [0.67823064]
+2026-06-12 00:18:05,851 - INFO - root - Seed 2,test:rmse = [0.62892428]
+2026-06-12 00:18:05,851 - INFO - root - Seed 3,test:rmse = [0.69987343]
+2026-06-12 00:18:05,851 - INFO - root - Seed 4,test:rmse = [0.61496785]
+2026-06-12 00:18:05,851 - INFO - root - Seed 5,test:rmse = [0.63533379]
+2026-06-12 00:18:05,851 - INFO - root - Seed 6,test:rmse = [0.74454247]
+2026-06-12 00:18:05,851 - INFO - root - Seed 7,test:rmse = [0.7961037]
+2026-06-12 00:18:05,851 - INFO - root - Seed 8,test:rmse = [0.62146405]
+2026-06-12 00:18:05,851 - INFO - root - Seed 9,test:rmse = [0.75431215]
+2026-06-12 00:18:05,852 - INFO - root - logSolubility: rmse 0.708+/-0.088
+2026-06-12 00:18:05,852 - INFO - root - Training ends at ('2026-06-12 00:18:05', 'Data/MoleculeNet_dataset/esol.csv')
+2026-06-12 00:18:05,852 - INFO - root - Training for dataset Data/MoleculeNet_dataset/esol.csv took 1289.78 seconds.

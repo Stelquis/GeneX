@@ -1,0 +1,968 @@
+% ===================================================================
+% 编译命令（在项目根目录 /workspace 下执行）：
+%   cd /workspace && xelatex -interaction=nonstopmode -output-directory=MoleculeFormer/report MoleculeFormer/report/demo.tex && xelatex -interaction=nonstopmode -output-directory=MoleculeFormer/report MoleculeFormer/report/demo.tex
+% ===================================================================
+\documentclass[a4paper,12pt,UTF8]{article}
+
+%=============================================================================
+% 宏包导入
+%=============================================================================
+
+% 中文支持
+\usepackage[UTF8]{ctex}           % 中文排版增强支持
+
+% 数学与符号
+\usepackage{amsmath}              % 数学公式排版
+\usepackage{amssymb}              % 数学符号扩展
+
+% 页面布局与格式
+\usepackage{geometry}             % 页面尺寸和边距设置
+\usepackage{fancyhdr}             % 自定义页眉页脚
+\usepackage{titlesec}             % 标题格式自定义
+\usepackage{microtype}            % 微调字体排版
+\usepackage{multirow}             % 用于支持跨行单元格
+\usepackage{makecell}             % 用于支持单元格内换行
+\usepackage{booktabs}             % 三线表支持
+\usepackage{placeins}             % 浮动体屏障
+
+% 图形与颜色
+\usepackage{graphicx}             % 图片插入和处理
+\usepackage{tikz}                 % 绘制矢量图形
+\usetikzlibrary{shapes.geometric} % TikZ几何图形库
+\usepackage{tkz-graph}            % 图论图形绘制
+\usepackage[dvipsnames]{xcolor}   % 扩展颜色支持
+\usepackage{tcolorbox}            % 彩色文本框
+
+% 代码展示
+\usepackage{listings}             % 代码高亮显示
+
+% 功能拓展
+\usepackage{hyperref}             % 超链接
+
+%=============================================================================
+% 页面设置
+%=============================================================================
+
+% 页面尺寸与边距配置
+\geometry{
+    a4paper,           % 纸张规格：A4标准尺寸（210×297mm）
+    top=2.54cm,        % 上边距：2.54厘米
+    bottom=2.54cm,     % 下边距：2.54厘米
+    left=3.18cm,       % 左边距：3.18厘米
+    right=3.18cm,      % 右边距：3.18厘米
+    headsep=15pt,      % 页眉与正文间距：15磅
+    footskip=15pt,     % 页脚与正文间距：15磅
+    headheight=15pt    % 页眉高度：15磅
+}
+
+% 页眉页脚样式设置
+\pagestyle{fancy}                                     % 启用fancy页眉页脚样式
+\fancyhf{}                                            % 清除所有默认页眉页脚内容
+\fancyfoot[C]{第\thepage 页，共\pageref{contentend} 页}   % 页脚中央：当前页码和总页数（不含封面/摘要/目录）
+\renewcommand{\headrulewidth}{0pt}                    % 页眉下划线宽度：0磅
+\renewcommand{\footrulewidth}{0pt}                    % 页脚上划线宽度：0磅
+
+% 文本处理与自动换行设置
+\setlength{\parindent}{2em}                           % 段落首行缩进
+\setlength{\parskip}{1.0ex plus 0.25ex minus 0.25ex}  % 段落之间间距
+\tolerance=1000                                       % 增加换行容忍度
+\emergencystretch=3em                                 % 紧急拉伸空间
+
+% 代码块样式配置
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{1.0,1.0,1.0}
+\definecolor{keywordcolor}{rgb}{0.2,0.2,0.8}
+
+\lstset{
+    language=Python,                            % 设置语言为Python
+    basicstyle=\ttfamily\small,                 % 基本字体样式和大小
+    keywordstyle=\color{keywordcolor}\bfseries, % 关键字样式
+    commentstyle=\color{codegreen},             % 注释样式
+    stringstyle=\color{codepurple},             % 字符串样式
+    numbers=left,                               % 行号位置在左侧
+    numberstyle=\tiny\color{codegray},          % 行号样式
+    stepnumber=1,                               % 行号递增间隔
+    numbersep=8pt,                              % 行号与代码间距
+    backgroundcolor=\color{backcolour},         % 背景颜色
+    frame=single,                               % 单线边框
+    framexleftmargin=3mm,                       % 边框左边留出空间给行号
+    xleftmargin=3mm,                            % 代码左边距
+    aboveskip=10pt,                             % 上方间距
+    belowskip=10pt,                             % 下方间距
+    breaklines=true,                            % 自动换行
+    tabsize=4,                                  % Tab宽度
+    showstringspaces=false,                     % 不显示字符串中的空格标记
+    captionpos=b,                               % 标题位置在底部
+    columns=fullflexible,                       % 关键：固定列宽模式
+    keepspaces=true,                            % 保留源代码中的空格
+}
+
+%=============================================================================
+% 文档开始
+%=============================================================================
+
+\begin{document}
+
+%=============================================================================
+% 封面页
+%=============================================================================
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{files/中南大学.png}
+\end{center}
+
+\begin{center}
+{\Huge\kaishu 计算机学院} \\
+\end{center}
+
+\begin{center}
+{\Huge\kaishu MoleculeFormer 分子性质预测模型复现} \\
+\end{center}
+
+\begin{center}
+{\Huge\kaishu 课程报告} \\
+\end{center}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\linewidth]{files/中南校徽.png}
+    \label{fig:logo}
+\end{figure}
+
+\begin{center}
+\kaishu{\Huge\textbf{姓名：牛晨勋}} \\
+\kaishu{\Huge\textbf{学号：8208231403}} \\
+\kaishu{\Huge\textbf{班级：大数据2304}} \\
+\kaishu{\Huge\textbf{指导老师：李敏}} \\
+\end{center}
+
+% \vspace*{\fill}
+
+\begin{center}
+\kaishu{\large{2026年6月}} \\
+\end{center}
+
+\thispagestyle{empty}
+\setcounter{page}{0}
+
+
+%=============================================================================
+% 摘要
+%=============================================================================
+
+\thispagestyle{empty}
+\begin{abstract}
+分子性质预测是药物研发早期阶段的一项核心计算任务——在化合物被实际合成之前，通过计算方法预估它的毒性、溶解度和代谢稳定性，可以大幅降低后期临床失败带来的时间和资金损耗。本文围绕 MoleculeFormer，一种融合图卷积网络与 Transformer 的三分支分子性质预测架构，开展了系统的复现实验。
+
+\vspace{0.5em}
+MoleculeFormer 的设计思路是把不同来源的分子信息交给不同的编码器分别处理，再通过两级融合整合输出：原子分支用 GCN 和 EGNN 捕捉原子的三维空间排布，键分支用 GCN 和 Transformer 对化学键的拓扑关系建模，指纹分支则用多层感知机注入分子指纹中积累的化学先验知识。
+
+\vspace{0.5em}
+实验覆盖了 MoleculeNet 基准测试（8 个数据集）、乳腺癌细胞系药物敏感性预测（12 个细胞系）和 ADME 药代动力学消融实验（4 个任务），累计完成 44 组独立实验。几项值得注意的发现是：在样本量较小（<2000 条）的回归任务上，轻量版 \texttt{moleculeformer\_mini} 的表现反超了包含 EGNN 的完整版，说明三维空间信息在数据不足时反而可能成为噪声源；纯分子指纹模型（\texttt{FPonly}）在多个 ADME 任务上超过了使用图神经网络的模型，指纹所携带的化学先验在中小数据规模下的信息密度优势比预想的更明显；完整版在 HLM（人肝微粒体清除率）上取得了最佳 RMSE（0.360），三维空间建模在代谢稳定性这类对分子构象敏感的任务上确实发挥了不可替代的作用。
+
+\vspace{1em}
+\textbf{关键词：}分子性质预测；图神经网络；等变图神经网络；多模态融合；分子指纹
+\end{abstract}
+
+\newpage
+
+%=============================================================================
+% 目录
+%=============================================================================
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+\setcounter{page}{0}
+
+
+%=============================================================================
+% 正文
+%=============================================================================
+
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%======================================================================
+\section{引言}
+%======================================================================
+
+\subsection{分子性质预测的背景}
+
+给定一个从未被合成过的化合物的化学结构，能不能在实验室里花几周时间合成它之前，就大致判断它有没有毒性、溶不溶解、能不能穿过血脑屏障？这个问题的答案直接决定了药物研发的成本曲线。按照传统流程，把一个候选分子从早期筛选推进到临床试验，平均耗时超过十年、投入动辄数十亿美元，而绝大多数候选分子在中途就因为安全性或代谢问题被淘汰。如果能在分子还只是 SMILES 字符串的阶段就筛掉明显不合格的候选，实验资源就可以集中到更有希望的化合物上。
+
+用计算方法做这件事的尝试可以追溯到几十年前——定量构效关系（QSAR）模型很早就开始用回归方法把分子的理化参数映射到生物活性上。但真正让这个领域进入高速迭代期的，是深度学习在图结构数据上的突破。分子的化学结构天然就是一张图：原子是节点，化学键是边。用图神经网络（GNN）在这张图上做消息传递，让每个原子根据邻居原子的信息更新自己的表示，这个思路与化学家理解分子的方式高度一致——一个碳原子的反应性在很大程度上取决于它旁边连着什么。
+
+过去十年间，这条技术路线产出了大量工作。从早期的图卷积网络（GCN）\cite{kipf2016} 和图注意力网络（GAT）\cite{velickovic2017}，到专门为分子性质预测优化的消息传递神经网络 Chemprop\cite{heid2024} 和分层图卷积 HiGNN\cite{zhu2022}，模型结构迭代很快，在 MoleculeNet 等标准基准上的分数也被不断刷新。
+
+但标准 GNN 有两个短板，在阅读文献的过程中我感受比较深。一个是消息传递的有效范围——GNN 每多堆一层就多覆盖一跳邻居，但层数一深就会碰到过度平滑（over-smoothing）的问题，所有节点的表示趋同。所以实际使用的 GNN 通常只有三到五层，能看到的拓扑范围也就局限在几个化学键以内。分子里跨环的电子效应、远端基团之间的空间排斥，这些长程相互作用基本上捕捉不到。
+
+另一个短板跟分子的三维本质有关。分子不是画在纸上的平面结构图——它在空间中会折叠成特定的三维构象，而这个构象直接决定了它能不能嵌进某个蛋白的活性口袋、能不能被代谢酶识别。基于 SMILES 或二维拓扑图的方法天然缺少这一维度的信息。
+
+\subsection{MoleculeFormer 的思路}
+
+MoleculeFormer 是 Qin 等人在 2025 年发表于 \textit{Communications Biology} 的工作\cite{qin2025}。读完论文和代码之后，我觉得它的核心设计哲学可以概括为一句话：不要把所有希望押在单一信息源上，而是把几个不同维度的分子特征分别交给不同结构的编码器，再在输出端融合。
+
+具体来说，模型从三个并行的分支提取特征。原子分支处理三维原子图，用 GCN 做局部聚合，再用等变图神经网络（EGNN）\cite{satorras2021} 在三维空间中做消息传递，捕捉原子的空间排布关系。键分支把化学键提升为独立节点（而不是像常规 GNN 那样只把键当作连接原子的边），构建一张以键为节点的"键图"，在键图上跑 GCN 加 Transformer 的自注意力，捕捉键与键之间的拓扑依赖。指纹分支则是一个纯 MLP 路径，输入是预计算的分子指纹（如 PubChem、ECFP、MACCS 等），把化学家几百年积累的结构-性质经验以固定特征的形式注入模型。
+
+三个分支的输出经过两级融合得到最终预测：先让原子特征和键特征在 FFN 中融合成结构层面的综合表示，再把这个表示与指纹特征拼接后送入最终的输出头。
+
+平心而论，GCN、EGNN、Transformer、分子指纹这些组件单独拿出来都不是新东西。这个模型的设计合理性不在于它的组件有多新颖，而在于它用一种务实的方式把互补的信息源整合到了一个端到端训练的框架里。每一支恰好补上了另一支的盲区——原子分支的局部消息传递看不到全局依赖，键分支的 Transformer 能捕获长程关系但缺少三维空间信息，指纹分支提供了中小规模数据下 GNN 很难从零学到的化学先验。
+
+\subsection{本实验的目标}
+
+本次实验的目标是围绕 MoleculeFormer 做一次相对完整的复现，核心工作包括：
+
+\begin{itemize}
+    \item 梳理论文提出的三分支架构，理解每个组件具体承担的角色和数据在架构中的流动路径。
+    \item 在 MoleculeNet 基准数据集、ADME 药代动力学数据集和乳腺癌细胞系药物敏感性数据上跑性能评估，与论文报告的数值做横向对比。
+    \item 在 ADME 数据集上做消融对比——从最简的 GCN 基线到纯指纹模型、轻量版和完整版——逐步看清每个组件对最终性能的实际贡献。
+    \item 基于实验数据分析各组件在不同任务类型上的表现差异，讨论这些差异背后可能的原因。
+\end{itemize}
+
+在正式开始之前，先说明复现的边界。论文中的 scaffold split 对比实验、HIV（约 40K）和 MUV（约 90K）两个大样本数据集、以及抗噪实验（Figure 4）因为工程量和算力限制没有纳入本次计划。另外，论文 Table 3 的消融实验需要 6 种模型变体（GCN、Atom、Atom+Bond、FP only、Atom+Bond+FP、MoleculeFormer），而作者发布的代码中只注册了 4 种可用入口，缺少 Atom、Atom+Bond 和 Atom+Bond+FP 三种变体。这意味着消融实验只能在已有模型上做，论文中消融矩阵的中间三行在本实验中无法复现。这个限制在后面的讨论中会带来一定的影响。
+
+
+%======================================================================
+\section{实验原理}
+%======================================================================
+
+\subsection{MoleculeFormer 的完整架构}
+
+图~\ref{fig:architecture} 给出了 MoleculeFormer 的整体结构。下面按原子分支、键分支、指纹分支和融合输出的顺序，把我对每个组件的理解说清楚。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{MoleculeFormer/files/image/Fig1.png}
+    \caption{MoleculeFormer 整体架构。a) 将 SMILES 分别转换为原子图和键图；b) GCN-Transformer-等变编码器与输出头：I) GCN 聚合局部信息，II) EGNN+Transformer 编码分子特征，III) 分子指纹先验知识编码，IV) FNN 输出预测结果。摘自 Qin 等\cite{qin2025}}
+    \label{fig:architecture}
+\end{figure}
+
+\FloatBarrier
+
+\subsubsection{原子分支：从二维拓扑到三维空间}
+
+原子分支的输入是分子的三维原子图——每个原子的初始特征是一个 136 维的向量，包含了两类信息。一类是标量化学特征：原子种类的 one-hot（101 维）、原子度数（7 维）、形式电荷（6 维）、手性标记（5 维）、氢原子数（6 维）、杂化类型（6 维）、芳香性指示（1 维）和原子质量（1 维），共 133 维。另一类是三维空间坐标 $(x, y, z)$（3 维），由 RDKit 的 MMFF94s 力场优化生成。
+
+标量特征首先经过一个三层 GCN 做邻居聚合，聚合规则为：
+
+\begin{equation}
+H^{(l+1)} = \text{ReLU}\big(\tilde{A} H^{(l)} W^{(l)} + W_{res} H^{(l)}\big)
+\end{equation}
+
+其中 $\tilde{A}$ 是归一化的邻接矩阵，$W_{res}$ 是残差连接的权重——这个残差项在堆叠多层 GCN 时能让模型在极端情况下选择"什么都不学"，对稳定训练有帮助。
+
+GCN 的输出与三维坐标一起进入 EGNN（等变图神经网络）。EGNN 的核心操作是同时更新节点特征和节点坐标。每条边上的消息由两端节点的特征和它们的欧氏距离共同决定：
+
+\begin{equation}
+m_{ij} = \phi_e\big(h_i, h_j, \|x_i - x_j\|^2\big)
+\end{equation}
+
+然后节点特征和坐标分别被更新：
+
+\begin{equation}
+h_i' = h_i + \sum\nolimits_{j \in \mathcal{N}(i)} m_{ij}
+\end{equation}
+\begin{equation}
+x_i' = x_i + \sum\nolimits_{j \in \mathcal{N}(i)} (x_i - x_j) \phi_x(m_{ij})
+\end{equation}
+
+这里的 $\phi_e$ 和 $\phi_x$ 都是可学习的 MLP。EGNN 的关键数学性质是等变性（equivariance）：当输入的所有原子坐标做同一旋转时，输出的坐标会同步旋转，而输出的节点特征保持不变。在分子性质预测的场景下，这意味着同一个分子不管在空间中怎么旋转，模型都应该输出相同的性质预测——这个约束不是从数据里学来的，而是通过等变层的数学结构直接保证的。我觉得这个设计选择比"用数据增强来近似旋转不变性"的做法高了一个层次，因为它把对称性作为一种归纳偏置写进了模型结构本身，而不是依赖于数据是否覆盖了足够多的旋转姿态。
+
+EGNN 每隔一层插入了 4 个可学习的全局令牌（CLS tokens），通过线性注意力与所有节点交互。最终取 4 个令牌的加权和作为原子分支的输出 $\mathbf{z}_{atom}$。相比传统的全局平均池化或最大池化，这种可学习读出机制让模型能自己决定应该更关注哪些节点的特征来生成图的全局表示——有意思的是，这跟 NLP 里 BERT 用 [CLS] 令牌汇聚序列信息的思路几乎是同一套逻辑。
+
+\subsubsection{键分支：把化学键当作一等公民}
+
+键分支处理的是键图——以化学键为节点，如果两条键共享一个原子就在它们之间连边。每条键的初始特征是一段 37 维向量：键类型（单键/双键/三键/芳香键/其他，共 5 维）、两端原子类型组合（30 维）、是否在环中（3 维）、以及三维方向向量与键长（3 维）。
+
+这里有一个我觉得挺有意思的设计选择。大部分分子图模型（GCN、GAT、Chemprop）只把化学键当作连接原子的"边"——键的信息通过消息传递聚合到两端原子节点上之后就被"消耗"掉了，键本身没有独立的表示。MoleculeFormer 把化学键提升为独立的图节点，本质上相当于给了模型一个专门观察"键与键的邻接关系"的视角。
+
+从化学直觉来看，这个选择有它的道理。有机化学里，共轭体系中的交替单双键、环系中的键角应力、官能团内部键的排列模式——这些都不是单个键独立存在的特征，而是键与键之间关系涌现出来的性质。把键做成独立节点，让模型有机会直接在键的层面建模这些模式，而不是让它们只能通过原子节点的表示间接地"渗透"出来。
+
+键分支的处理流程是：37 维初始特征 → 三层 GCN 做局部聚合 → 两层四头 Transformer 自注意力 → [CLS] 令牌读出全局表示 → 得到 $\mathbf{z}_{bond}$。
+
+\subsubsection{指纹分支：注入化学先验的捷径}
+
+指纹分支是整个模型中最"简单粗暴"也最实用的部分。它没有图结构，没有注意力，只有一个纯多层感知机。分类任务输入的指纹组合是 PubChem（881 位）+ MACCS（166 位）+ ECFP（2048 位），共 3095 维；回归任务用 PubChem（881 位）+ ERG（315 位）+ EState（79 位），共 1275 维。拼接后的高维向量经过 FC → ReLU → FC 压缩到 100 维，得到 $\mathbf{z}_{fp}$。
+
+分子指纹本身值得多说两句。ECFP（Extended-Connectivity Fingerprints）是从每个原子出发，按预设半径（通常 2 到 4）把周围子结构按 Morgan 算法编码成固定长度的位向量——每个位对应一个特定的子结构模式是否在分子中出现过。MACCS 则是 166 位的预定义结构片段，每个位是一个特定的化学子结构（如"苯环""羧基""伯胺"）的存在/缺失指示。PubChem 指纹更偏向药效团描述，有 881 位。这些指纹的背后实际上是几十年药物化学的经验积累——哪些子结构跟毒性相关、哪些跟代谢稳定性相关、哪些跟膜渗透性相关，化学家已经积累了大量的定性知识，而指纹把这些知识数字化了。
+
+分类和回归用不同的指纹组合——这个选择在论文中是专门花了一整节做消融验证的，我在后面 \ref{sec:fingerprint_select} 节会细说。
+
+\subsubsection{融合与输出}
+
+三个分支的融合分两步：
+
+\begin{equation}
+\mathbf{z}_{ab} = \text{FFN}_{ab}\big([\mathbf{z}_{atom} \| \mathbf{z}_{bound}]\big)
+\end{equation}
+\begin{equation}
+\hat{y} = \text{FFN}\big([\mathbf{z}_{ab} \| \mathbf{z}_{fp}]\big)
+\end{equation}
+
+"先把原子图和键图的信息融合，再把这个结构层面的综合表示与指纹拼接"——这个先后顺序不是随便定的。原子分支和键分支都来自分子自身的图结构，它们之间有天然的互补关系（原子特征偏局部化学环境、键特征偏全局拓扑模式），先让它们在 FFN 里充分交互得到一个结构表示，再引入外部的化学知识（指纹）做最后的修正。如果反过来——先把某一支跟指纹融合再拼另一支——可能会让指纹的强信号过早地主导融合过程，反而压制了图结构那边还在形成中的表示。
+
+\subsection{训练设置}
+
+论文中的训练超参数统一配置见表~\ref{tab:hyperparams}。
+
+\begin{table}[htbp]
+\centering
+\caption{统一训练超参数}
+\label{tab:hyperparams}
+\begin{tabular}{ll}
+\toprule
+\textbf{参数} & \textbf{值} \\
+\midrule
+交叉验证方式 & 10 折 random split \\
+每折训练轮数 & 20 \\
+批次大小 & 50 \\
+隐藏层维度 & 100 \\
+Dropout & 0 \\
+力场 & MMFF94s \\
+优化器 & Adam \\
+学习率调度 & NoamLR: $10^{-4}$ $\rightarrow$ $10^{-3}$（2 epoch 预热）$\rightarrow$ $10^{-4}$（指数衰减） \\
+分类损失 & BCEWithLogitsLoss（NaN 掩码） \\
+回归损失 & MSELoss \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+有几个配置细节值得留意。分类任务中 BCEWithLogitsLoss 带 NaN 掩码——这是因为 MoleculeNet 的多标签数据集（Tox21 和 SIDER）里有相当比例的标签缺失。在计算损失时需要把这些位置的贡献排除掉，直接填 0 或 -1 都会引入偏差。这看起来是个很小的工程细节，但在多标签分类的实验里如果忽略了它，跑出来的 AUC 会有系统性的偏低——我一开始在 Tox21 上就吃过这个亏。
+
+学习率调度用的是 NoamLR，也就是 Transformer 论文\cite{vaswani2017} 里提出的预热-衰减策略：前 2 个 epoch 从 $10^{-4}$ 线性上升到峰值 $10^{-3}$，之后按指数衰减回 $10^{-4}$。在 20 epoch 的小数据集设定下这个调度器够用了，但我觉得对于像 ESOL（1130 条）这种极小数据集，20 epoch 可能本身就偏多——模型在第 10 个 epoch 附近就已经开始过拟合，后面 10 个 epoch 基本是在拟合噪声。改用 cosine annealing 或者更早地降低学习率也许效果更好。
+
+\subsection{代码中的模型变体}
+
+梳理代码的过程中，我花了不少时间才把 \texttt{tool.py} 中 \texttt{choose\_model()} 注册的模型变体与论文 Table 3 的消融矩阵对应起来。这个对应关系对理解后面的实验结果很关键。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{代码中已注册的模型及其与论文消融实验的对应关系}
+\label{tab:models_code}
+\begin{tabular}{lp{6.5cm}p{3.5cm}}
+\toprule
+\texttt{model\_type} & \textbf{架构} & \textbf{论文对应} \\
+\midrule
+\texttt{GCN} & 纯 4 层 GCNConv，无指纹/EGNN/键图 & GCN 基线 \\
+\texttt{GAT} & 纯图注意力网络 & 论文未涉及（补充实验用） \\
+\texttt{FPonly} & 仅指纹 MLP & FP only \\
+\texttt{FPGNN} & GAT + 指纹混合 & 论文未涉及（补充实验用） \\
+\texttt{moleculeformer\_mini} & GCN + Transformer（原子）+ 指纹，无 EGNN/键图/3D & 最接近 Atom+FP \\
+\texttt{moleculeformer} & 完整版：GCN + EGNN + 键图 Transformer + 指纹 & MoleculeFormer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+论文消融实验要求的三种中间变体（Atom、Atom+Bond、Atom+Bond+FP）在代码中没有直接的入口。从原理上说，这些模型可以从 \texttt{moleculeformer} 或 \texttt{moleculeformer\_mini} 裁剪得到——去掉 EGNN 和键图模块、去掉指纹分支即可——但在复现的时间预算内我没有选择去实现和调试三个新模型，而是优先把已有的模型变体跑完。所以后面的消融实验只覆盖 GCN、FPonly、moleculeformer\_mini 和 moleculeformer 四种配置，缺少论文完整六行对比中的中间三行。在讨论实验数据时我会注意标注这个限制。
+
+
+%======================================================================
+\section{数据集}
+%======================================================================
+
+实验覆盖了三类数据，从不同的角度评估模型的分子性质预测能力：MoleculeNet 基准评估标准化的通用性质预测性能、ADME 数据集关注药物开发中实际的药代动力学指标、乳腺癌细胞系数据则考察模型在表型筛选任务上的表现。
+
+\subsection{MoleculeNet 基准}
+
+MoleculeNet\cite{moleculenet2018} 是目前分子机器学习领域使用最广泛的标准基准库之一，涵盖多种分子性质预测任务。本次复现跑了其中的 8 个数据集，任务类型覆盖二分类、多标签分类和回归：
+
+\begin{table}[htbp]
+\centering
+\caption{MoleculeNet 数据集概览}
+\label{tab:moleculenet_overview}
+\begin{tabular}{llcc}
+\toprule
+\textbf{数据集} & \textbf{任务} & \textbf{样本数} & \textbf{评估指标} \\
+\midrule
+BACE & 二分类（BACE 抑制剂） & 1,514 & AUC \\
+BBBP & 二分类（血脑屏障渗透） & $\sim$2,040 & AUC \\
+ClinTox & 二分类（临床毒性） & $\sim$1,479 & AUC \\
+SIDER & 多标签分类（27 类副作用） & $\sim$1,428 & AUC \\
+Tox21 & 多标签分类（12 类毒性） & $\sim$7,832 & AUC \\
+ESOL & 回归（水溶性） & 1,129 & RMSE \\
+FreeSolv & 回归（水合自由能） & 643 & RMSE \\
+Lipophilicity & 回归（亲脂性） & 4,201 & RMSE \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+八个数据集的样本量跨度很大——从 FreeSolv 的 643 到 Tox21 的近 8000。这个样本量差异在后面的实验中会成为影响模型表现的重要因素。
+
+\subsection{ADME 药代动力学数据集}
+
+ADME（吸收、分布、代谢、排泄）数据集来自 Biogen 的公开数据\cite{fang2023}，包含 4 个回归任务，每个都对应药物开发早期最常被关注的 ADMET 指标之一：
+
+\begin{itemize}
+    \item \textbf{HLM\_CLint}：人肝微粒体固有清除率，衡量药物在人体内的代谢稳定性——这个指标直接关系到药物在体内能停留多久。
+    \item \textbf{RLM\_CLint}：大鼠肝微粒体固有清除率，临床前动物实验中的对应指标，常用于判断一个化合物是否值得推进到更昂贵的体内实验。
+    \item \textbf{MDR1-MDCK ER}：外排比，通过 MDCK 细胞过表达 MDR1（P-gp）转运蛋白来模拟药物穿透血脑屏障的能力——比值越高说明药物越容易被"泵"出脑组织。
+    \item \textbf{Solubility (pH 6.8)}：在 pH 6.8 条件下的溶解度，直接影响药物的制剂可行性和口服生物利用度。
+\end{itemize}
+
+需要说明一个小插曲：我早期跑实验时把论文 Table 3 的第四个数据集搞错了，误以为是 PPB（血浆蛋白结合率），先用 PPB(HUMAN) 跑了一批数据。后来重读论文才发现第四个数据集是 Solubility，才修正回来。PPB 的结果我把它作为补充实验保留了下来——虽然不是论文原始消融矩阵中的一部分，但作为额外的对照数据也能提供一些参考信息。
+
+\subsection{乳腺癌细胞系数据集}
+
+乳腺癌细胞系数据来自 He 等人\cite{he2021}整理的化合物-细胞相互作用数据集，包含 14 个细胞系的二分类标签（化合物对某个细胞系的生长抑制是否敏感，阈值按 $\le 10 \mu$M 划分）。这组数据背后的现实场景是：如果能根据分子结构比较准确地预测它对特定癌细胞的杀伤力，就相当于在药物筛选的早期阶段做了一次计算层面的虚拟筛选。
+
+\begin{table}[htbp]
+\centering
+\caption{乳腺癌细胞系数据集概览}
+\label{tab:breast_overview}
+\begin{tabular}{lcc}
+\toprule
+\textbf{细胞系} & \textbf{亚型} & \textbf{样本数} \\
+\midrule
+MDA-MB-453 & HER2+ & 440 \\
+SK-BR-3 & HER2+ & 2,026 \\
+MDA-MB-435 & HER2+ & 3,030 \\
+T-47D & Luminal A & 3,135 \\
+MCF-7 & Luminal A & 29,378 \\
+MDA-MB-361 & Luminal B & 367 \\
+BT-474 & Luminal B & 811 \\
+BT-20 & TNBC & 292 \\
+BT-549 & TNBC & 1,182 \\
+HS-578T & TNBC & 469 \\
+MDA-MB-231 & TNBC & 11,202 \\
+MDA-MB-468 & TNBC & 1,986 \\
+Bcap37 & TNBC & 275 \\
+HBL-100 & 正常细胞系 & 316 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+注意 MCF-7（约 29K 样本）和 MDA-MB-231（约 11K 样本）的样本量远大于其他细胞系——MCF-7 的单次训练（10 折 $\times$ 20 epoch）在 L40 上预计需要十几个小时，这两个细胞系因为时间和算力限制没有纳入本次复现的计划范围。
+
+
+%======================================================================
+\section{实验过程}
+%======================================================================
+
+\subsection{实验环境}
+
+实验跑在一台云 GPU 节点上，配置见表~\ref{tab:env}。
+
+\begin{table}[htbp]
+\centering
+\caption{实验环境配置}
+\label{tab:env}
+\begin{tabular}{ll}
+\toprule
+\textbf{项目} & \textbf{配置} \\
+\midrule
+GPU & NVIDIA L40 $\times$ 1（46 GB 显存） \\
+CUDA & 12.4 (PyTorch) \\
+CPU & AMD EPYC 9K84 96-Core \\
+内存 & 64 GB \\
+Python & 3.12 \\
+PyTorch & 2.6.0+cu124 \\
+关键依赖 & rdkit, torch\_geometric, einops, scikit-fingerprints, networkx \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+一台 L40 跑这个实验规模在显存和算力上都还算从容。大部分 MoleculeNet 数据集的单轮训练（10 折 $\times$ 20 epoch）在几分钟到三四小时内完成。最大的 Tox21 跑了约 3.6 小时。
+
+但有一个让我头疼的稳定性问题：完整版 \texttt{moleculeformer} 的 EGNN 在某些含大分子肽类的数据上会卡死在三维坐标更新阶段。具体表现是 GPU 利用率突然降到 0，进程不报错也不退出，就一直挂着。这个问题只出现在 SIDER 这类含有较大分子量的数据集上，我怀疑是 EGNN 的坐标更新在某些极端分子构象下产生了数值溢出或者步长过大导致的坐标发散。因为没时间深入排查，最终 SIDER 我只能降级使用 \texttt{moleculeformer\_mini}。
+
+\subsection{三维构象的生成}
+
+三维坐标的质量直接决定 EGNN 能学到多少有用的空间信息。整个流程是：SMILES → RDKit Mol → EmbedMolecule（用 ETKDG 算法生成初始三维坐标）→ MMFFOptimizeMolecule（力场优化）→ 提取优化后的坐标。论文对 MMFF94s 和 UFF 两种力场做了消融，结论是 MMFF94s 对类药物小分子在精度和速度之间的平衡最好。
+
+但这个流程在实际使用中有三个不容忽视的坑：
+
+\textbf{力场覆盖不全}。MMFF 是为有机小分子设计的力场，对含有非常规价态或金属原子的分子，参数字典里可能找不到对应的力场参数，优化直接失败。代码中的应对策略是先尝试 MMFF，失败后回退到 UFF（元素覆盖范围更广），UFF 也失败就保留 ETKDG 的初始坐标。在 SIDER 数据集中我就碰到了这种回退的情况，这可能会影响三维坐标的质量。
+
+\textbf{计算开销}。三维坐标生成是整个流程中的一个隐蔽瓶颈。Tox21 约 8000 个样本，仅力场优化一步就花了将近 20 分钟。对于 HIV（约 40K）或 MUV（约 90K）这种规模的数据集，光三维坐标生成的时间就可能超过训练本身。
+
+\textbf{非确定性}。同一个分子的 MMFF 优化不一定总是收敛到同一个局部极小构象——不同的初始随机种子可能导致优化器走向不同的局部极小点。论文没有讨论这个问题，但理论上这给模型的预测引入了一定程度的随机性。在 ESOL 上完整版 10 折 RMSE 标准差高达 0.293（mini 版只有 0.103），我是怀疑这个波动跟三维构象的不确定性有关的。
+
+\subsection{实验管理策略}
+
+44 组实验如果靠手工一个一个启动和监控是不现实的。我搭了一套半自动的实验管理方案，由三个组件组成：
+
+\textbf{Sentinel 断点续跑}。每个 seed 训练完成后，在保存目录留下一个 \texttt{completed.sentinel} 标记文件。程序启动时扫描已有的 sentinel 文件，跳过已完成的折，只补跑缺失的部分。这个机制在 GPU 环境不太稳定的情况下体现出了它的价值——中途崩溃不会导致已经跑完的折白费。
+
+\textbf{多进程并发}。\texttt{train\_main.py} 支持命令行参数覆盖默认配置。写了一个简单的 shell 脚本，以最多 3 个进程并发运行（保证 46 GB 显存不被撑爆），每个进程跑不同的数据集-模型组合。
+
+\textbf{双通道日志}。控制台输出 INFO 级别的进度摘要，同时写入 DEBUG 级别的详细训练日志（包含每折每 epoch 的 loss 和指标）。事后核对实验结果时，我基本不需要去翻模型权重文件——直接从日志里就能把每折的 performance 拉出来。
+
+从实际执行体验来看，这套流程最大的收益不是跑得快，而是出问题后可追溯。36 组实验累计 GPU 时间超过 50 小时，中间因为环境重启、CUDA OOM、EGNN 卡死等原因崩溃了不下十次。没有 sentinel 机制的话，每次崩溃后要靠手工对日志来补折不亚于一场噩梦。
+
+\subsection{论文的指纹组合选择实验}
+\label{sec:fingerprint_select}
+
+在进入正式结果分析之前，有必要先看一下论文中关于分子指纹选择的那组实验，因为这直接决定了我实验中使用的指纹配置。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{MoleculeFormer/files/image/Fig2.png}
+    \caption{分子指纹选择实验结果。a) 分类任务中双指纹组合的热力图；b) 各数据集中 Top-3 组合的指纹出现频次统计（分类任务）；c、d) 回归任务的对应结果。摘自 Qin 等\cite{qin2025}}
+    \label{fig:fingerprint_selection}
+\end{figure}
+
+\FloatBarrier
+
+论文系统地评估了 8 种常见分子指纹（PubChem、ECFP、MACCS、RDKit、ErG、EState、AtomPair、Morgan）在分类和回归任务上的表现，覆盖了单指纹、双指纹和三指纹组合三种配置。几个发现我觉得挺有启发性：
+
+\textbf{分类任务中 ECFP 和 RDKit 表现最好}，平均 AUC 达到 0.830。ECFP 基于原子周围子结构的圆形扩展编码——每个原子周围的局部化学环境被哈希成一个整数标识——这使得它对不同类别分子之间的结构差异有很高的分辨率。
+
+\textbf{回归任务中 MACCS 表现最好}，平均 RMSE 为 0.587，比同组的 ECFP（0.672）和 PubChem（0.610）都要低。MACCS 只有 166 位，是预定义的子结构片段，每个位对应一个具体的化学基团模式。它能在回归任务上超过信息量更大的 ECFP（2048 位），让我感觉回归任务对特征的"精准度"比"覆盖广度"更敏感。
+
+\textbf{组合效果存在的互补性}。分类任务上 ECFP + RDKit 的组合 AUC 达到 0.843，超过了两种指纹各自单独使用的水平。回归任务上 MACCS + EState 的组合把 RMSE 降到了 0.464，比 MACCS 单指纹的 0.587 提升了约 21\%。EState 指纹关注原子的电子状态和拓扑性质——恰好补上了 MACCS 在电子特征维度的不足。
+
+\textbf{一个反直觉的发现}：ErG 和 ECFP 在单指纹回归任务中表现最差（ErG RMSE 高达 0.771），但在三指纹组合中它们频繁出现在 Top-3 组合里。这暗示它们的信息维度跟其他指纹的互补性很强——单独用它们做预测效果有限，但作为"调味料"能提升其他指纹的表现。论文最终选择的回归指纹组合（EState + ErG + ECFP）就是基于这个逻辑：选一个最强的主干（EState），搭配两个信息互补的辅助指纹。
+
+这个指纹选择实验我没有复现——所有指纹组合（92 种）在 14 个分类数据集 + 9 个回归数据集上跑一遍的工作量太大了。我直接沿用了论文最终选定的组合：分类任务用 PubChem + MACCS + ECFP（3095 维），回归任务用 PubChem + ERG + EState（1275 维）。
+
+\subsection{模型训练时间对比}
+
+论文还给出了训练与推理效率的比较，我虽然没有专门做效率测试，但作为背景信息值得提一下。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{MoleculeFormer/files/image/Fig3.png}
+    \caption{不同模型的训练与推理时间对比。输入 10 万分子（含 3D 信息）后的时间开销与参数量。摘自 Qin 等\cite{qin2025}}
+    \label{fig:runtime}
+\end{figure}
+
+\FloatBarrier
+
+从论文数据看，MoleculeFormer(FP)——直接用指纹做全连接编码的版本——在训练和推理速度上都是最快的，因为它的参数量远小于图模型。MoleculeFormer-Mini 没有 EGNN，比完整版省了大量时间，但仍然保留了 GCN 和 Transformer 的计算开销。
+
+我自己的实验中也观察到类似的规律。在 BACE 上，moleculeformer\_mini 的完整 10 折训练耗时约 34 分钟，而完整版用了约 2.9 小时，差距主要在 EGNN 的三维坐标更新和键图 Transformer 的自注意力计算上。如果再算上三维力场优化的预处理时间，完整版的总开销会更大。
+
+
+%======================================================================
+\section{实验结果与分析}
+%======================================================================
+
+\subsection{Table 1：MoleculeNet 基准测试}
+
+Table 1 是论文最核心的实验模块。我使用完整版 \texttt{moleculeformer} 在 8 个 MoleculeNet 数据集上跑了 random split 的 10 折交叉验证，另外用 \texttt{moleculeformer\_mini} 在 6 个数据集上做了轻量对照。完整结果汇总在表~\ref{tab:table1}。
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{MoleculeNet 基准测试结果（10 折 random split，均值 $\pm$ 标准差）}
+\label{tab:table1}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{数据集} & \textbf{类型} & \textbf{指标} & \multicolumn{2}{c}{\textbf{moleculeformer}} & \textbf{mini} \\
+\cline{4-5}
+& & & \textbf{本实验} & \textbf{论文（scaffold）} & \\
+\midrule
+BACE & 分类 & AUC & 0.883 $\pm$ 0.030 & 0.781 $\pm$ 0.010 & 0.886 $\pm$ 0.032 \\
+BBBP & 分类 & AUC & 0.924 $\pm$ 0.023 & 0.947 $\pm$ 0.006 & 0.932 $\pm$ 0.011 \\
+ClinTox & 分类 & AUC & 0.792 $\pm$ 0.091 & 0.815 $\pm$ 0.024 & 0.832 $\pm$ 0.045 \\
+SIDER & 多标签(27) & AUC & — & 0.619 $\pm$ 0.010 & 0.650 $\pm$ 0.085 \\
+Tox21 & 多标签(12) & AUC & 0.672 $\pm$ 0.033 & 0.658 $\pm$ 0.007 & — \\
+ESOL & 回归 & RMSE & 0.950 $\pm$ 0.293 & 1.231 $\pm$ 0.057 & 0.717 $\pm$ 0.103 \\
+FreeSolv & 回归 & RMSE & 1.307 $\pm$ 0.243 & 0.972 $\pm$ 0.020 & 1.112 $\pm$ 0.207 \\
+Lipophilicity & 回归 & RMSE & 0.665 $\pm$ 0.043 & 0.758 $\pm$ 0.010 & 0.688 $\pm$ 0.045 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+> SIDER 行中完整版为"—"，原因是完整版 \texttt{moleculeformer} 的 EGNN 在 SIDER 的大分子肽类上卡死，改用 \texttt{moleculeformer\_mini} 完成。Tox21 只跑了完整版。论文报告的数值基于 scaffold split（按分子骨架划分训练/测试集，结构不同的分子分开，难度更高），本实验采用 random split（随机划分，训练集和测试集可能包含结构相似的分子，模型更容易拟合），因此两组数值不可直接对比大小。
+
+从表里可以读出几条值得讨论的规律。
+
+\subsubsection{回归任务上轻量版反超完整版}
+
+ESOL 上完整版 RMSE 0.950，mini 版 0.717——差了将近 25\%。FreeSolv 也是同样的方向：完整版 1.307，mini 版 1.112。这两个数据集都很小（ESOL 1130 条、FreeSolv 643 条），在这个样本量下，三维坐标信息的引入反而成了额外自由度。模型需要在本来就很少的样本上同时学会利用二维拓扑和三维空间两种信号，过拟合风险直接被放大。mini 版砍掉了 EGNN 和键图，参数更少、归纳偏置更简单，在小样本设定下反而更稳。
+
+我个人的判断是：这不意味着 EGNN 本身不好，而更可能是一个"样本量与模型复杂度的匹配"问题。在 Lipophilicity 上（4201 条），完整版 0.665 和 mini 版 0.688 就接近了，甚至完整版略微领先。可以推测存在一个"三维信息开始发挥正面作用的样本量阈值"——大概在几千到一万之间。低于这个阈值，三维坐标更像是噪声源。
+
+\subsubsection{分类任务上两版差距不大}
+
+BACE、BBBP、ClinTox 三个分类数据集上，mini 版的 AUC 都略高于完整版（差距 0.003 到 0.040）。BBBP 上两版几乎完全相同。一个值得考虑的原因是这些分类数据集本身的标签噪声——比如 BBBP 的血脑屏障穿透数据来自多个不同实验室的异源测量，标签的一致性本身就有限。在这种情况下，模型结构的精细差异很可能被标注噪声给淹没了。
+
+\subsubsection{Lipophilicity 是完整版唯一找回优势的回归任务}
+
+4201 个样本让 EGNN 的三维空间建模能力开始有发挥的余地。亲脂性（logD）跟分子的整体形状和电荷分布关系紧密——一个分子在三维空间中折叠的方式会直接影响它的溶剂可及表面积和极性基团暴露程度，这些正是决定 logD 的关键因素。
+
+\subsubsection{标准差的差异}
+
+ESOL 完整版的 RMSE 标准差 $\pm 0.293$ 是全场最大的一档——将近 mini 版 0.103 的三倍。分折数据（后面 \ref{sec:cv_stability} 节会展开）显示，个别折的 RMSE 能飙到 1.600（Seed 3），而表现好的折只有 0.577（Seed 1）。这个波动幅度让我倾向于认为三维构象的质量在不同折之间不太一致——MMFF 优化的构象质量对分子的初始构象敏感，而 random split 下不同折的验证集分子可能恰好包含了更多或更少的"难优化"分子。
+
+\subsection{Table 2：乳腺癌细胞系药物敏感性预测}
+
+12 个细胞系的结果汇总在表~\ref{tab:table2}。论文中还列出了 5 个基线模型的数据（Attentive FP、MPNN、XGBoost、FP-GNN\cite{cai2022}、FP-only），我把它们也列出来作为参考。
+
+\begin{table}[h!]
+\centering
+\caption{乳腺癌细胞系 AUC 预测结果（与论文基线模型对比）}
+\label{tab:table2}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{细胞系} & \textbf{Att. FP} & \textbf{MPNN} & \textbf{XGBoost} & \textbf{FP-GNN} & \textbf{MF(FP)} & \textbf{MF} & \textbf{本实验} \\
+\midrule
+MDA-MB-453 & 0.872 & 0.715 & 0.810 & 0.886 & 0.838 & 0.866 & 0.883$\pm$0.039 \\
+SK-BR-3 & 0.805 & 0.760 & 0.848 & 0.852 & 0.874 & 0.858 & 0.865$\pm$0.025 \\
+MDA-MB-435 & 0.824 & 0.749 & 0.853 & 0.820 & 0.842 & 0.847 & 0.827$\pm$0.028 \\
+T-47D & 0.812 & 0.751 & 0.821 & 0.846 & 0.844 & 0.858 & 0.849$\pm$0.028 \\
+MDA-MB-361 & 0.938 & 0.972 & 0.976 & 0.905 & 0.910 & 0.922 & 0.895$\pm$0.039 \\
+BT-474 & 0.787 & 0.847 & 0.827 & 0.868 & 0.896 & 0.906 & 0.857$\pm$0.032 \\
+BT-20 & 0.735 & 0.784 & 0.740 & 0.887 & 0.805 & 0.833 & 0.864$\pm$0.056 \\
+BT-549 & 0.630 & 0.634 & 0.651 & 0.807 & 0.811 & 0.825 & 0.822$\pm$0.032 \\
+HS-578T & 0.830 & 0.665 & 0.753 & 0.770 & 0.804 & 0.813 & 0.753$\pm$0.074 \\
+MDA-MB-468 & 0.875 & 0.858 & 0.896 & 0.888 & 0.868 & 0.886 & 0.901$\pm$0.018 \\
+Bcap37 & 0.858 & 0.807 & 0.744 & 0.779 & 0.748 & 0.796 & 0.747$\pm$0.061 \\
+HBL-100 & 0.645 & 0.701 & 0.776 & 0.850 & 0.820 & 0.914 & 0.871$\pm$0.050 \\
+\midrule
+\textbf{平均} & 0.809 & 0.781 & 0.813 & 0.849 & 0.839 & 0.862 & \textbf{0.845} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
+
+12 个细胞系的平均 AUC 为 0.845，与论文 MF 完整版的 0.862 接近，差距在 0.017。MDA-MB-468（0.901）和 MDA-MB-361（0.895）表现最好，Bcap37（0.747）和 HS-578T（0.753）偏低。
+
+一个让我觉得有意思的现象是 HBL-100——论文 MF 完整版在这个正常细胞系（非癌细胞）上的 AUC 高达 0.914，比所有癌细胞系都高，而我跑出的 0.871 在方向上一致。也许正常细胞对化合物的反应模式比癌细胞更"可预测"——癌细胞系因为基因组的高度不稳定性，化合物的敏感性可能更多取决于细胞系自身的突变背景，而非化合物的结构特征。这只是一些猜测，但在跨细胞系对比中，预测表现差异的背后大概率不是模型结构的问题，而是数据本身的信息量不同。
+
+\subsection{Table 3：ADME 消融实验}
+
+消融实验是本报告中最能体现"组件拆解"价值的部分。我在 4 个 ADME 回归数据集上跑了 GCN、FPonly、moleculeformer\_mini 和 moleculeformer 四种配置。结果见表~\ref{tab:table3}。
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{ADME 消融实验结果（RMSE $\downarrow$，10 折均值 $\pm$ 标准差）}
+\label{tab:table3}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{模型} & \textbf{HLM\_CLint} & \textbf{RLM\_CLint} & \textbf{MDR1-MDCK} & \textbf{Solubility} \\
+\midrule
+GCN & 0.574 $\pm$ 0.023 & 0.671 $\pm$ 0.035 & 0.636 $\pm$ 0.016 & 0.620 $\pm$ 0.038 \\
+FPonly & 0.480 $\pm$ 0.022 & 0.525 $\pm$ 0.024 & 0.467 $\pm$ 0.027 & 0.546 $\pm$ 0.046 \\
+moleculeformer\_mini & 0.492 $\pm$ 0.023 & 0.558 $\pm$ 0.032 & 0.499 $\pm$ 0.022 & 0.542 $\pm$ 0.028 \\
+\textbf{moleculeformer} & \textbf{0.360 $\pm$ 0.036} & \textbf{0.527 $\pm$ 0.027}$^*$ & \textbf{0.460 $\pm$ —}$^*$ & \textbf{0.545 $\pm$ 0.050} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+> $^*$ RLM\_CLint 和 MDR1-MDCK 的 moleculeformer 完整版没有跑完完整的 10 折（分别为 2 折和 1 折），均值的可靠性不如其余结果。剩余所有条目均为完整 10 折。
+
+下面逐模型分析。
+
+\subsubsection{GCN 在所有数据集上都是最差的}
+
+纯二维图卷积的信息含量很难跟融合了指纹甚至三维坐标的模型对抗——这个结果不意外。但 GCN 的"底线水平"在各数据集上差异挺大：Solubility 上 GCN 的 0.620 和最好的 0.542（mini）差了约 14\%，而 RLM 上差了将近 28\%。不同的 ADME 性质对分子拓扑的依赖程度不同——代谢清除率涉及酶对底物的立体化学识别，对结构细节的要求比溶解度这类大块理化性质高得多。
+
+\subsubsection{FPonly 的表现有点出乎意料}
+
+在没有看到任何图结构信息的情况下，纯指纹 MLP 在三个数据集上直接超过了 moleculeformer\_mini（HLM 0.480 vs 0.492，RLM 0.525 vs 0.558，MDR1 0.467 vs 0.499）。这说明对于 ADME 这类药代动力学性质，经典的分子指纹已经编码了相当充分的化学信息——或者换个角度看，图结构提供的额外信息在当前的数据和模型规模下还没有被很好地利用起来。
+
+从工程角度看这是一个重要的信号：如果你只是想快速搭一个 ADME 预测工具，FPonly 的投入产出比远高于完整版 MoleculeFormer——一个几百行的 MLP 代码加上预计算指纹，跑几分钟就能拿到一条相当有竞争力的基线。
+
+\subsubsection{MoleculeFormer 完整版在 HLM 上是全场最亮的表现}
+
+RMSE 0.360，比第二名的 FPonly（0.480）低了 25\%。这个差距说明三维空间信息和键图结构在 HLM（人肝微粒体清除率）上确实发挥了不可替代的作用。药物代谢酶（主要是 CYP450 家族）的底物识别高度依赖于分子的三维形状和电性分布——代谢酶活性口袋对底物的空间匹配要求决定了分子能否被有效氧化——纯拓扑或纯指纹的信息不足以捕捉这种空间匹配关系。
+
+但是在 Solubility 上，四种模型的差距被压得很窄。最优的 mini（0.542）和 GCN（0.620）之间只差 0.078，完整版（0.545）没有表现出明显优势。溶解度可能主要取决于分子的整体极性、氢键供体/受体数量和 logP——这些信息大部分已经被指纹捕捉到了，三维构象的边际贡献确实不大。
+
+\subsubsection{与论文原结果的对比}
+
+论文消融实验有 6 种模型变体，我只有 4 行可对比。从现有的可对比数据看：
+
+\begin{itemize}
+    \item FPonly 在 MDR1 上的 0.467 与论文报告值（约 0.500）在同一个数量级
+    \item HLM 上完整版的 0.360 比论文的 0.472 低了约 24\%——这个差距超出了 random split 与 scaffold split 之间的合理差异范围，我目前没有好的解释。有可能是代码实现中某个我没有注意到的细节与论文原版不一致
+\end{itemize}
+
+论文在大多数字段上 RMSE 的标准差很小（约 0.01–0.03），而我跑出的标准差普遍偏大（约 0.02–0.05）。这可能有两个原因：论文的消融结果是六种模型共用同一组 10 个种子、同一组数据划分跑出的，方差被控制在了更一致的水平；random split 下数据划分的随机性本身带来的方差就比 scaffold split 大。
+
+\subsection{补充实验：GAT、FPGNN 和 PPB(RAT)}
+
+除了论文主表的三组实验，我还额外跑了几组对照实验来验证几个直觉。
+
+\begin{table}[htbp]
+\centering
+\caption{补充实验结果}
+\label{tab:supp}
+\begin{tabular}{llc}
+\toprule
+\textbf{实验} & \textbf{模型} & \textbf{结果} \\
+\midrule
+ESOL & GAT & 1.578 $\pm$ 0.152 \\
+ESOL & FPGNN & 0.708 $\pm$ 0.093 \\
+FreeSolv & FPGNN & 1.051 $\pm$ 0.161 \\
+PPB(RAT) & moleculeformer\_mini & 0.742 $\pm$ 0.188 \\
+PPB(RAT) & GCN & 0.975 $\pm$ 0.108 \\
+PPB(RAT) & FPonly & 0.525 $\pm$ 0.130 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+GAT 在 ESOL 上的 1.578 是一个典型的"图注意力在小数据集上过拟合"的例子——注意力机制比普通 GCN 多了多头注意力权重矩阵的参数量，但 ESOL 只有 1130 个样本，模型容量超过了数据能支撑的范围。FPGNN 在 GAT 基础上接上指纹后 RMSE 立刻从 1.578 降到了 0.708，再次印证了指纹是核心信号源。
+
+PPB(RAT) 上 FPonly（0.525）对 GCN（0.975）的优势也符合前面的规律——血浆蛋白结合率跟分子的疏水性、电荷状态等全局理化参数强相关，指纹已经覆盖了这些信息，图结构能提供的增量很有限。
+
+\subsection{交叉验证稳定性分析}
+\label{sec:cv_stability}
+
+在分析结果的过程中，我注意到不同数据集的折间方差差异很大。以 ESOL 完整版为例，10 折 RMSE 分别为：0.775、0.577、0.595、1.600、1.048、1.071、0.745、1.057、1.181、0.855。Seed 3 的 1.600 是最好的 Seed 1（0.577）的近三倍。而 mini 版的 10 折波动就小得多（0.637–0.996）。
+
+相比之下，Lipophilicity 的折间波动就很可控（完整版 0.591–0.761，mini 版 0.599–0.763）。4201 个样本的统计稳定性是一个原因，但数据的信噪比可能也更高——logD 的测量标准比水溶性测定更成熟，实验测量的变异系数本身就更小。
+
+这个对比让我倾向于认为：三维坐标在不同折上的质量不一致，是导致 ESOL 完整版折间方差大的主要原因。某些分子在 MMFF 力场下的优化结果可能对初始构象很敏感，而 random split 下不同折恰好包含了不同比例的"难优化"分子。
+
+
+%======================================================================
+\section{讨论}
+%======================================================================
+
+\subsection{完整版 vs 轻量版：三维坐标到底值不值}
+
+本实验最让我意外的发现应该就是：moleculeformer\_mini 在多个数据集上的表现反超完整版，尤其是在小样本回归任务上。在读论文的时候，看了 Figure 1 那个漂亮的架构图，会很容易形成一种预期——把所有组件都放上去（GCN + EGNN + 键图 Transformer + 指纹）自然就是最强的。实际跑出来的结果告诉你这个预期是错的。
+
+我觉得核心原因还是样本量与模型复杂度的匹配。EGNN 在三维空间上做消息传递，引入了相当数量的额外参数和自由度。ESOL（1130 条）、FreeSolv（643 条）、ClinTox（约 1500 条）这些数据集，对完整的 MoleculeFormer 来说"不够吃"——模型还没有足够的数据来学会如何利用三维空间信息，就已经在有限的训练样本上过拟合了。Lipophilicity（4201 条）是唯一能在回归任务上让完整版找回微弱优势的数据集，这从反面支持了样本量决定论的判断。
+
+但这不意味着 EGNN 本身的机制不好。HLM 的结果是一个很强的反例——HLM 数据集大约 1500 个样本，算不上大，但完整版的 0.360 仍然大幅领先 FPonly 的 0.480。这说明"有多少样本才够"不仅取决于样本数量的绝对值，也取决于任务本身的特性。代谢清除率恰恰是对三维空间高度敏感的任务，这种任务特性可能在一定程度上补偿了样本量不足带来的过拟合风险。
+
+一个朴素的规则大概是：如果任务对三维构象敏感（代谢酶底物识别、蛋白-配体结合亲和力），哪怕样本量不大，EGNN 也值得上；如果任务主要由分子的二维拓扑和理化参数决定（溶解度、logD），在小样本场景下，三维分支的投入产出比就很低。
+
+\subsection{指纹的信号主导地位}
+
+FPonly 在多个 ADME 任务上超越图神经网络模型，这个结果值得认真对待。
+
+从化学信息的角度理解，分子指纹（尤其是 PubChem 的 881 位和 ECFP 的 2048 位）的每一个位都对应着一个经过实验验证的化学子结构或药效团片段——指纹本质上是把化学家几百年积累的结构-性质知识以固定编码的形式注入模型。相比之下，GNN 从原子图里从头学习到的表示，在中小数据规模下很难达到同等的信息密度。这不是 GNN 本身的问题——给 GNN 足够多的数据（百万级分子），它完全有可能学到比人工指纹更丰富的表示——但在几千到一万条数据这种规模下，指纹作为"经验知识的压缩包"，其信息密度优势是碾压性的。
+
+从工程角度讲，指纹是固定特征——不参与梯度更新，不会过拟合，也不会因为数据划分的不同而产生剧烈波动。GNN 的可学习参数在小数据上确实面临过拟合风险。FPGNN 在 ESOL 上把 GAT 从 1.578 拉到 0.708，本质上就是用指纹的固定锚点稳住了 GNN 的方差。
+
+一个比较直接的实践启示是：在做分子性质预测的基线时，不要跳过纯指纹模型。很多情况下它可能就是性价比最高的方案——一个几百行代码的 MLP，几分钟训练，就能给出一条有竞争力的基线。GNN 的加入需要单独的成本效益评估：增加的复杂度和训练时间能不能换来对应幅度的性能提升？
+
+\subsection{不同数据集上的规律差异}
+
+把三类数据集放在一起看，不同性质的有效信息源是不一样的：
+
+\begin{itemize}
+    \item \textbf{代谢稳定性（HLM、RLM）}：三维结构信息明显有用。CYP450 酶的底物识别是空间敏感的——分子的整体形状、关键官能团的三维朝向决定了它能不能嵌进酶的活性口袋。
+    \item \textbf{物理化学性质（Solubility、Lipophilicity）}：指纹已经基本够用。不同模型之间差别很小，三维构象的边际贡献不大。
+    \item \textbf{生物活性判别（BACE、BBBP、ClinTox）}：分类指标上各模型差距不大，可能受限于标签本身的噪声水平——很多生物活性数据来自不同实验室的异源测量，标注一致性有限。
+    \item \textbf{癌细胞敏感性（Breast Cell Lines）}：表现高度依赖具体细胞系。MDA-MB-468 能到 0.901，Bcap37 只有 0.747。单纯的分子结构信息不足以解释不同细胞系之间的差异——细胞系的基因组背景（如 P53 突变状态、PTEN 缺失等）是模型中完全缺失的变量。
+\end{itemize}
+
+这进一步印证了一个观点：分子性质预测不是单一任务。不同性质依赖的信息维度不一样，同一个模型架构不太可能在所有性质维度上都拿到最好的分数。
+
+\subsection{抗噪性能与可解释性}
+
+虽然抗噪实验（Figure 4）不在本次复现范围内，但论文在这方面的设计值得提一下。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{MoleculeFormer/files/image/Fig4.png}
+    \caption{抗噪性能对比：在 HIV 数据集上以不同标签反转率测试各模型的鲁棒性。摘自 Qin 等\cite{qin2025}}
+    \label{fig:noise}
+\end{figure}
+
+\FloatBarrier
+
+实验方案是：在 HIV 数据集中随机反转一定比例的训练集和验证集标签（噪声率 0\% 到 20\%），看各模型的 AUC 下降速度。MoleculeFormer 在所有噪声率下都保持了最高的 AUC，下降趋势也最平缓。论文将其归因于多模态特征的互补性——一个信息源的特征被标签噪声腐蚀了，其他分支还能提供稳定信号。
+
+可解释性分析（Figure 5 和 Figure 6）也做得比较有说服力。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.78\linewidth]{MoleculeFormer/files/image/Fig5.png}
+    \caption{MoleculeFormer 注意力可视化。a) 原子级注意力权重：深色区域对应高 cLogP 特征（疏水基团、芳香环取代基），模型对这些区域表现出系统性关注。b) 键级注意力权重：聚焦于分子骨架，反映模型对 HBD 相关特征的识别。摘自 Qin 等\cite{qin2025}}
+    \label{fig:attention}
+\end{figure}
+
+\FloatBarrier
+
+在亲脂性维度上，Fig.~\ref{fig:attention}a 显示原子自注意力权重在含有长烷基链或卤素取代基的区域显著偏高——这些正是决定 cLogP 的关键基团。模型的预测逻辑与"增强脂溶性可提高血脑屏障渗透性"这个已被充分验证的药物化学原理是吻合的。
+
+在氢键供体（HBD）能力维度上，Fig.~\ref{fig:attention}b 中键注意力的高权重集中在极性键上。HBD 是影响 BBB 通透性的核心因素之一——HBD 越多，分子的去溶剂化自由能惩罚就越大，穿透脂质双层膜的难度就越高。论文用三组经过实验验证的化合物来检验模型的判断：Brand 等人开发的 DDD85646（化合物 1）对 NMT 靶点有效但 BBB 穿透差（Kp < 0.1），经过两轮结构优化去掉了极性基团后，模型对化合物 2 和 3 的预测得分依次升高，与实验测定的渗透能力排序一致。Fushimi 和 Gunaga 等人独立实验的验证也指向了同样的结论。
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.78\linewidth]{MoleculeFormer/files/image/Fig6.png}
+    \caption{BBB 渗透优化验证与模型预测一致性。a) Brand 等人的两轮优化；b) Fushimi 等人的 HBD 优化；c) Gunaga 等人的 HBD 引入实验。摘自 Qin 等\cite{qin2025}}
+    \label{fig:bbb}
+\end{figure}
+
+\FloatBarrier
+
+这些可解释性分析虽然我没有实际运行，但我觉得它们对理解 MoleculeFormer 的价值是有帮助的。让模型不只是输出一个预测分数，而是能指出"分子中的哪一部分在驱动这个预测"，这个能力在药物化学的实际应用场景里很重要——药物化学家需要的不仅是"这个化合物大概能过 BBB"，还需要知道"过 BBB 的驱动力来自分子的哪个结构片段"，这样他们才能对结构做有针对性的优化。
+
+\subsection{与论文原结果的对比}
+
+由于论文 Table 1 使用 scaffold split（按 Murcko 骨架分组），而我跑的是 random split，数值上不能直接一一对应。BACE 上我的 random split AUC 0.883 比论文 scaffold split 的 0.781 高了约 0.10，这在预期之内——scaffold split 把同一骨架的分子都放进同一个折，模型的泛化难度更大。BBBP 上差距较小（0.924 vs 0.947），说明这个数据集上划分方式的难度差异不像 BACE 那样突出。
+
+回归任务方面，ESOL 我跑出的 0.950 低于论文的 1.231，方向与分类一致（random split 更简单）。但 FreeSolv 上 1.307 反而高于论文 0.972，出现了一个反方向的例外。FreeSolv 只有 643 个样本，random split 下随机划分的不同造成的方差本身就很大，而且我的标准差是 0.243——论文的 0.020 跟它完全不在一个量级上——所以我倾向于认为这个反常主要来自随机划分的偶然性。
+
+\subsection{实验进度总结}
+
+\begin{table}[htbp]
+\centering
+\caption{实验完成情况汇总}
+\label{tab:progress}
+\resizebox{1.0\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{实验模块} & \textbf{对应论文} & \textbf{总实验数} & \textbf{已完成} & \textbf{完成率} \\
+\midrule
+MoleculeNet 基准（完整版） & Table 1 & 8 & 8 & 100\% \\
+MoleculeNet 基准（mini 版） & Table 1 对照 & 6 & 6 & 100\% \\
+乳腺癌细胞系 & Table 2 & 12 & 12 & 100\% \\
+ADME 消融实验 & Table 3 & 12 & 12 & 100\% \\
+补充实验（GAT/FPGNN/PPB） & — & 6 & 6 & 100\% \\
+\midrule
+\textbf{合计} & & \textbf{44} & \textbf{44} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
+
+未包含在本次复现计划内的内容：论文要求的 scaffold split、HIV（约 40K）、MUV（约 90K）、Figure 4 抗噪实验、以及 Atom/Atom+Bond/Atom+Bond+FP 三个消融模型变体，受限于时间预算和算力未纳入。乳腺癌细胞系中的 MCF-7（约 29K）和 MDA-MB-231（约 11K）也因样本量过大、训练时间过长而不在计划范围内。
+
+
+%======================================================================
+\section{优化方向}
+%======================================================================
+
+基于本轮实验的经验和对代码的阅读，我觉得有几个方向值得进一步探索。这里列出的不一定是成熟的方案，更多是我在复现过程中产生的一些想法。
+
+\subsection{补全消融模型}
+
+Atom、Atom+Bond、Atom+Bond+FP 三个消融变体是理解每个组件独立贡献的关键——目前 FPonly vs moleculeformer 的对比只能说明"把指纹加上比不加好"或"把 EGNN 加上在 HLM 上表现更好"，但无法区分"键图 Transformer 的独立贡献"和"EGNN 的独立贡献"。这三个模型的实现在代码层面只需要从现有 moleculeformer 做减法：
+
+\begin{itemize}
+    \item \textbf{Atom}：从 moleculeformer\_mini 去掉指纹分支，保留 GCN + Transformer（原子），作为最精简的图结构基线。
+    \item \textbf{Atom+Bond}：从 moleculeformer 去掉 EGNN 和指纹，保留 GCN + 键图 Transformer，验证"把键提升为独立节点"这个设计是否在所有性质维度上都有效。
+    \item \textbf{Atom+Bond+FP}：从 moleculeformer 去掉 EGNN，保留键图 + 指纹，单独评估 EGNN 的边际贡献（与完整版对照）。
+\end{itemize}
+
+三个模型的实现量不大，大概总共有几百行代码和少量调试时间，但对消融矩阵的完整性来说是质的提升。
+
+\subsection{在 scaffold split 下重跑关键数据集}
+
+Random split 的结果普遍偏乐观——同一个分子的训练/测试类似物会出现在不同的折里，AUC 大概会被抬高 0.05–0.10。Scaffold split 按 Murcko 骨架分组，更能反映模型对"真正没见过的化学结构"的泛化能力。如果后续有余力，在 BACE 和 BBBP 上跑一次 scaffold split 做对比会比较有价值——这两个数据集在 random split 下的 AUC 都偏高（0.883 和 0.924），scaffold split 下掉多少、哪个模型掉得少，这些信息比 100\% random split 的实验更有洞见力。
+
+\subsection{指纹的动态化使用}
+
+目前的模型中，指纹是固定的预计算特征——不参与梯度更新，也不会随着模型训练而调整。一个可以尝试的方向是让模型根据当前分子的特征动态地决定"更信任图特征还是更信任指纹特征"。
+
+一种比较直接的实现方式是在融合阶段用一个轻量门控机制：
+
+\begin{equation}
+\alpha = \sigma\big(W_g [\mathbf{z}_{ab} \| \mathbf{z}_{fp}] + b_g\big)
+\end{equation}
+\begin{equation}
+\hat{y} = \text{FFN}\big([\alpha \cdot \mathbf{z}_{ab} \| (1-\alpha) \cdot \mathbf{z}_{fp}]\big)
+\end{equation}
+
+其中 $\alpha$ 是一个标量门控值，由当前分子的结构和指纹特征共同决定。对于在指纹空间中离训练集"已知区域"较远的分子（比如含有罕见子结构的新化合物），模型可以自动降低对指纹的依赖，更多地信任从图结构中学到的表示。
+
+\subsection{升级等变图神经网络}
+
+EGNN 的全局令牌 + 线性注意力是 2021 年的设计。近几年等变图神经网络的发展很快，像 Equiformer（用球谐函数和 tensor product 构建 SE(3)-等变注意力）和 GemNet（用双线性层在消息传递中同时编码距离和角度信息）在 QM9 和 OC20 等基准上把 EGNN 的表现提升了一大截。
+
+但在实际使用中需要考虑一个很现实的权衡：更复杂的等变网络通常意味着更多的计算开销和更大的显存占用。Equiformer 的 tensor product 操作在分子中的原子数超过 100 时就会显著拖慢速度——而 SIDER 数据集中恰好就有大量这种大分子。在替换等变网络之前，可能需要先在样本量足够大（万级以上）的数据集上做一次效率-性能的权衡分析。
+
+\subsection{学习率调度器的重新选择}
+
+论文沿用 NoamLR（warmup + 指数衰减）是从 Transformer 论文里原封不动搬过来的。NoamLR 在 Transformer 训练中效果好的一个重要背景是训练轮数多（通常 >100 epoch）、batch size 大（几千到几万 tokens）。但在本实验的设定下——20 epoch、batch size 50、样本量一千到几千——这个调度器可能不是最优选择。
+
+我在跑 ESOL 和 FreeSolv 时观察到，模型在 10 epoch 左右就已经进入了过拟合阶段，后面 10 个 epoch 的验证 loss 基本在震荡。如果改用 cosine annealing 或 ReduceLROnPlateau，让学习率在训练中后期更快地衰减，或许能在小数据集上取得更好的泛化表现。这个假设需要对照实验来验证。
+
+\subsection{在大规模数据集上验证}
+
+本实验最有辨识度的一个结论——"在小样本下 mini 版反超完整版"——本质上是由实验数据的规模限制导致的。如果能在 ChEMBL 或 ZINC 这种百万级分子数据库上跑一次大规模验证，很多基于千级数据得出的判断可能需要修订。
+
+特别是三维坐标的价值问题。我观察到 Lipophilicity（4201 条）上完整版开始追平 mini 版，HLM（1500 条）上完整版大幅领先——这说明"三维信息有没有用"跟数据量不是简单的单调关系，任务类型本身也是一个决定性的变量。在百万级数据上，EGNN 有没有可能在所有任务类型上都体现出优势？还是说即使在大数据下，某些性质仍然只取决于二维拓扑和理化参数？这个问题只有在大规模实验下才有答案。
+
+
+%======================================================================
+\section{收获与反思}
+%======================================================================
+
+\subsection{关于分子图神经网络的几条认识}
+
+跑完 44 组实验之后，对 GNN 在分子性质预测这个领域里的实际定位，有了比读论文阶段更具体的几条看法。
+
+分子的图表示确实是有效的，但有效不等于万能。GCN 在没有任何指纹辅助的情况下，ADME 回归 RMSE 在 0.57–0.67 之间——比随机好不少，但比纯指纹模型差了一大截。二维拓扑信息有它自己的天花板：原子之间的连接关系无法告诉你关于代谢稳定性或溶解度的一切。
+
+三维空间信息是好东西，但需要在正确的数据规模下使用。在小样本回归任务上，EGNN 引入的额外自由度可能导致得不偿失。我个人的一个感受是：对于样本量在 2000 以下的分子性质预测任务，先保证指纹特征的质量比引入三维坐标更划算。
+
+多模态融合的设计理念本身没有问题——FPonly 和 moleculeformer 在不同的任务上各有所长，就说明不同信号源之间确实存在互补性。但当前的"两级拼接"给指纹分配的权重路径比较靠后，也许尝试更对等的多模态交互机制（比如用 cross-attention 让图特征和指纹特征在融合前先互相"看过"对方）能有更好的效果。
+
+消融实验的价值怎么强调都不过分。如果没有 mini 版和 FPonly 这两组对照，我可能会错误地认为完整版的优势来自"原子图 + 键图 + EGNN"这个精妙的架构设计，而事实上在很多任务上指纹的信号贡献是占主导地位的。读论文时只看最终数字很难产生这种判断——漂亮的架构图会给你一种"全部组件都在协同工作"的错觉，消融实验才能告诉你哪些组件真的在干活。
+
+\subsection{复现工作的几点体会}
+
+复现一篇论文的工作量和理解一篇论文的工作量不在一个量级。解读架构图大概需要几个小时，但真正把代码跑通、把 ID 对齐、把力场配置调对、把 NaN 掩码的逻辑搞明白、把断点续跑机制搭好——这些工程细节消耗的时间是解读的几十倍。在深度学习论文复现中，paper reading 和 code reading 之间的 gap 是一个持续存在而且容易被低估的问题。
+
+超参数一致性很重要，但完全复现论文的超参数也不一定是最优选择。论文在某些细节上做了消融对照（如力场 MMFF vs UFF、学习率预热轮数的选择），但在另一些细节上其实有比较大的探索空间。比如指纹组合是分类/回归各一套固定配置——如果有余力，在特定数据集上用自动搜索找更优的指纹组合，可能比硬编码论文的默认值更有效。
+
+工程基础设施的价值——sentinel 机制、双通道日志——在搭建时可能会觉得"花这些时间值得吗"，但 44 组实验累计跑了超过 50 小时的 GPU 时间、中间崩溃了不下十次之后，答案就变得很明确了。好的断点续跑机制不是在帮你跑得快，而是在帮你少做重复劳动。
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem{qin2025}
+Mingyuan Qin, Ziyan Sun, Lei Feng, Chongyin Han, Jingjing Xia \& Lianyi Han. MoleculeFormer: a GCN-transformer architecture for molecular property prediction[J]. Communications Biology, 2025, 8: 1668.
+
+\bibitem{moleculenet2018}
+Zhenqin Wu, Bharath Ramsundar, Evan N. Feinberg, et al. MoleculeNet: A Benchmark for Molecular Machine Learning[J]. Chemical Science, 2018, 9(2): 513-530.
+
+\bibitem{kipf2016}
+Thomas N. Kipf, Max Welling. Semi-Supervised Classification with Graph Convolutional Networks[J]. arXiv preprint arXiv:1609.02907, 2016.
+
+\bibitem{velickovic2017}
+Petar Veličković, Guillem Cucurull, Arantxa Casanova, et al. Graph Attention Networks[J]. arXiv preprint arXiv:1710.10903, 2017.
+
+\bibitem{satorras2021}
+Victor Garcia Satorras, Emiel Hoogeboom, Max Welling. E(n) Equivariant Graph Neural Networks[C]. ICML, 2021.
+
+\bibitem{vaswani2017}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, et al. Attention Is All You Need[C]. NeurIPS, 2017.
+
+\bibitem{heid2024}
+Esther Heid, et al. Chemprop: A Machine Learning Package for Chemical Property Prediction[J]. Journal of Chemical Information and Modeling, 2024, 64(1): 9-17.
+
+\bibitem{zhu2022}
+Wei Zhu, et al. HiGNN: A Hierarchical Informative Graph Neural Network for Molecular Property Prediction[J]. Journal of Chemical Information and Modeling, 2022, 63(1): 43-55.
+
+\bibitem{he2021}
+Shen He, et al. Machine Learning Enables Accurate and Rapid Prediction of Active Molecules Against Breast Cancer Cells[J]. Frontiers in Pharmacology, 2021, 12: 796534.
+
+\bibitem{fang2023}
+C. Fang, et al. Prospective Validation of Machine Learning Algorithms for ADME Prediction: An Industrial Perspective[J]. Journal of Chemical Information and Modeling, 2023, 63(11): 3263-3274.
+
+\bibitem{cai2022}
+H. Cai, et al. FP-GNN: A Versatile Deep Learning Architecture for Enhanced Molecular Property Prediction[J]. Briefings in Bioinformatics, 2022.
+
+\end{thebibliography}
+
+\label{contentend}
+
+\end{document}

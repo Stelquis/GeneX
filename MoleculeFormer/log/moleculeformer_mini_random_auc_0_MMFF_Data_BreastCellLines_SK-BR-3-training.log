@@ -1,0 +1,1535 @@
+2026-06-11 22:18:09,955 - INFO - root - Training starts at ('2026-06-11 22:18:09', 'Data/BreastCellLines/SK-BR-3.csv')
+2026-06-11 22:18:09,955 - INFO - root - Seed 0
+2026-06-11 22:18:09,955 - DEBUG - root - Start loading data
+2026-06-11 22:18:10,261 - DEBUG - root - Splitting dataset with Seed = 0.
+2026-06-11 22:18:10,261 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 22:18:10,261 - DEBUG - root - Training Model
+2026-06-11 22:18:10,293 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 22:18:10,613 - INFO - root - Epoch 0
+2026-06-11 22:18:37,923 - INFO - root - val:auc = 0.7884690299961045
+2026-06-11 22:18:37,923 - INFO - root - train:auc = 0.6978627895218935
+2026-06-11 22:18:37,938 - INFO - root - Epoch 1
+2026-06-11 22:19:02,391 - INFO - root - val:auc = 0.7976886118685885
+2026-06-11 22:19:02,391 - INFO - root - train:auc = 0.8642890931206921
+2026-06-11 22:19:02,396 - INFO - root - Epoch 2
+2026-06-11 22:19:25,638 - INFO - root - val:auc = 0.796779639007921
+2026-06-11 22:19:25,638 - INFO - root - train:auc = 0.874729693201784
+2026-06-11 22:19:25,638 - INFO - root - Epoch 3
+2026-06-11 22:19:49,506 - INFO - root - val:auc = 0.8143098298922218
+2026-06-11 22:19:49,506 - INFO - root - train:auc = 0.9123619871717037
+2026-06-11 22:19:49,513 - INFO - root - Epoch 4
+2026-06-11 22:20:15,466 - INFO - root - val:auc = 0.7517205557719776
+2026-06-11 22:20:15,466 - INFO - root - train:auc = 0.9264569706459242
+2026-06-11 22:20:15,466 - INFO - root - Epoch 5
+2026-06-11 22:20:42,098 - INFO - root - val:auc = 0.8005453837164005
+2026-06-11 22:20:42,098 - INFO - root - train:auc = 0.9380822208094935
+2026-06-11 22:20:42,098 - INFO - root - Epoch 6
+2026-06-11 22:21:08,032 - INFO - root - val:auc = 0.8272951564731853
+2026-06-11 22:21:08,032 - INFO - root - train:auc = 0.9440834922653104
+2026-06-11 22:21:08,037 - INFO - root - Epoch 7
+2026-06-11 22:21:32,638 - INFO - root - val:auc = 0.8132710037657448
+2026-06-11 22:21:32,638 - INFO - root - train:auc = 0.9451112523839797
+2026-06-11 22:21:32,638 - INFO - root - Epoch 8
+2026-06-11 22:21:59,053 - INFO - root - val:auc = 0.8146993896896507
+2026-06-11 22:21:59,053 - INFO - root - train:auc = 0.9409761969512028
+2026-06-11 22:21:59,053 - INFO - root - Epoch 9
+2026-06-11 22:22:24,862 - INFO - root - val:auc = 0.8153486560186988
+2026-06-11 22:22:24,862 - INFO - root - train:auc = 0.9607020374374915
+2026-06-11 22:22:24,862 - INFO - root - Epoch 10
+2026-06-11 22:22:52,890 - INFO - root - val:auc = 0.8197636670562265
+2026-06-11 22:22:52,891 - INFO - root - train:auc = 0.9690111884650289
+2026-06-11 22:22:52,891 - INFO - root - Epoch 11
+2026-06-11 22:23:17,607 - INFO - root - val:auc = 0.8136605635631735
+2026-06-11 22:23:17,607 - INFO - root - train:auc = 0.9697024091093391
+2026-06-11 22:23:17,607 - INFO - root - Epoch 12
+2026-06-11 22:23:43,641 - INFO - root - val:auc = 0.8206726399168939
+2026-06-11 22:23:43,641 - INFO - root - train:auc = 0.9657447754932529
+2026-06-11 22:23:43,641 - INFO - root - Epoch 13
+2026-06-11 22:24:11,252 - INFO - root - val:auc = 0.81495909622127
+2026-06-11 22:24:11,252 - INFO - root - train:auc = 0.9772740253723671
+2026-06-11 22:24:11,252 - INFO - root - Epoch 14
+2026-06-11 22:24:36,022 - INFO - root - val:auc = 0.8132710037657449
+2026-06-11 22:24:36,022 - INFO - root - train:auc = 0.9861813943632125
+2026-06-11 22:24:36,022 - INFO - root - Epoch 15
+2026-06-11 22:25:00,434 - INFO - root - val:auc = 0.8166471886767952
+2026-06-11 22:25:00,434 - INFO - root - train:auc = 0.981482220704869
+2026-06-11 22:25:00,434 - INFO - root - Epoch 16
+2026-06-11 22:25:23,181 - INFO - root - val:auc = 0.8163874821451761
+2026-06-11 22:25:23,181 - INFO - root - train:auc = 0.981255912961211
+2026-06-11 22:25:23,181 - INFO - root - Epoch 17
+2026-06-11 22:25:47,034 - INFO - root - val:auc = 0.8139202700947928
+2026-06-11 22:25:47,034 - INFO - root - train:auc = 0.9875916525662719
+2026-06-11 22:25:47,034 - INFO - root - Epoch 18
+2026-06-11 22:26:14,135 - INFO - root - val:auc = 0.8156083625503181
+2026-06-11 22:26:14,135 - INFO - root - train:auc = 0.9876273055184874
+2026-06-11 22:26:14,136 - INFO - root - Epoch 19
+2026-06-11 22:26:42,824 - INFO - root - val:auc = 0.8146993896896507
+2026-06-11 22:26:42,824 - INFO - root - train:auc = 0.991570044783476
+2026-06-11 22:26:42,824 - INFO - root - Best validation auc = 0.827295 on epoch 6
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 22:26:42,834 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 22:27:55,680 - INFO - root - test:auc = 0.8616071428571428
+2026-06-11 22:27:55,680 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_0/completed.sentinel
+2026-06-11 22:27:55,733 - INFO - root - Seed 1
+2026-06-11 22:27:55,816 - DEBUG - root - Start loading data
+2026-06-11 22:27:56,110 - DEBUG - root - Splitting dataset with Seed = 1.
+2026-06-11 22:27:56,111 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 22:27:56,111 - DEBUG - root - Training Model
+2026-06-11 22:27:56,118 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 22:27:56,164 - INFO - root - Epoch 0
+2026-06-11 22:28:19,433 - INFO - root - val:auc = 0.8405797101449276
+2026-06-11 22:28:19,433 - INFO - root - train:auc = 0.6684041666666667
+2026-06-11 22:28:19,438 - INFO - root - Epoch 1
+2026-06-11 22:28:44,425 - INFO - root - val:auc = 0.8610646599777034
+2026-06-11 22:28:44,426 - INFO - root - train:auc = 0.8370299630442436
+2026-06-11 22:28:44,431 - INFO - root - Epoch 2
+2026-06-11 22:29:11,810 - INFO - root - val:auc = 0.8504738015607581
+2026-06-11 22:29:11,810 - INFO - root - train:auc = 0.8808663881338299
+2026-06-11 22:29:11,810 - INFO - root - Epoch 3
+2026-06-11 22:29:43,276 - INFO - root - val:auc = 0.8789018952062431
+2026-06-11 22:29:43,276 - INFO - root - train:auc = 0.9016671043647251
+2026-06-11 22:29:43,283 - INFO - root - Epoch 4
+2026-06-11 22:30:26,324 - INFO - root - val:auc = 0.8730490523968785
+2026-06-11 22:30:26,324 - INFO - root - train:auc = 0.9036693103629392
+2026-06-11 22:30:26,324 - INFO - root - Epoch 5
+2026-06-11 22:31:10,675 - INFO - root - val:auc = 0.8499163879598661
+2026-06-11 22:31:10,675 - INFO - root - train:auc = 0.9350343704131778
+2026-06-11 22:31:10,675 - INFO - root - Epoch 6
+2026-06-11 22:31:49,836 - INFO - root - val:auc = 0.8719342251950948
+2026-06-11 22:31:49,836 - INFO - root - train:auc = 0.9359584214235377
+2026-06-11 22:31:49,836 - INFO - root - Epoch 7
+2026-06-11 22:32:25,432 - INFO - root - val:auc = 0.8531215161649944
+2026-06-11 22:32:25,432 - INFO - root - train:auc = 0.9430664619618108
+2026-06-11 22:32:25,432 - INFO - root - Epoch 8
+2026-06-11 22:32:55,003 - INFO - root - val:auc = 0.8695652173913043
+2026-06-11 22:32:55,003 - INFO - root - train:auc = 0.9539335432669935
+2026-06-11 22:32:55,003 - INFO - root - Epoch 9
+2026-06-11 22:33:17,274 - INFO - root - val:auc = 0.8486622073578595
+2026-06-11 22:33:17,274 - INFO - root - train:auc = 0.9625845375370993
+2026-06-11 22:33:17,274 - INFO - root - Epoch 10
+2026-06-11 22:33:35,017 - INFO - root - val:auc = 0.862597547380156
+2026-06-11 22:33:35,017 - INFO - root - train:auc = 0.9704586206025708
+2026-06-11 22:33:35,017 - INFO - root - Epoch 11
+2026-06-11 22:33:52,763 - INFO - root - val:auc = 0.8582775919732442
+2026-06-11 22:33:52,763 - INFO - root - train:auc = 0.9717514360487964
+2026-06-11 22:33:52,763 - INFO - root - Epoch 12
+2026-06-11 22:34:09,698 - INFO - root - val:auc = 0.8621794871794871
+2026-06-11 22:34:09,699 - INFO - root - train:auc = 0.9697635431734379
+2026-06-11 22:34:09,699 - INFO - root - Epoch 13
+2026-06-11 22:34:26,705 - INFO - root - val:auc = 0.8540969899665553
+2026-06-11 22:34:26,705 - INFO - root - train:auc = 0.969646269498531
+2026-06-11 22:34:26,705 - INFO - root - Epoch 14
+2026-06-11 22:34:43,942 - INFO - root - val:auc = 0.8676142697881828
+2026-06-11 22:34:43,942 - INFO - root - train:auc = 0.9796352946349491
+2026-06-11 22:34:43,942 - INFO - root - Epoch 15
+2026-06-11 22:35:03,768 - INFO - root - val:auc = 0.8610646599777035
+2026-06-11 22:35:03,769 - INFO - root - train:auc = 0.9826923722272559
+2026-06-11 22:35:03,769 - INFO - root - Epoch 16
+2026-06-11 22:35:28,758 - INFO - root - val:auc = 0.866917502787068
+2026-06-11 22:35:28,758 - INFO - root - train:auc = 0.984128679141776
+2026-06-11 22:35:28,758 - INFO - root - Epoch 17
+2026-06-11 22:35:51,465 - INFO - root - val:auc = 0.8637123745819398
+2026-06-11 22:35:51,465 - INFO - root - train:auc = 0.9851337232066768
+2026-06-11 22:35:51,465 - INFO - root - Epoch 18
+2026-06-11 22:36:21,712 - INFO - root - val:auc = 0.8690078037904125
+2026-06-11 22:36:21,712 - INFO - root - train:auc = 0.9865030957451041
+2026-06-11 22:36:21,712 - INFO - root - Epoch 19
+2026-06-11 22:37:00,622 - INFO - root - val:auc = 0.867335562987737
+2026-06-11 22:37:00,622 - INFO - root - train:auc = 0.9895224156234099
+2026-06-11 22:37:00,622 - INFO - root - Best validation auc = 0.878902 on epoch 3
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 22:37:00,631 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 22:37:00,632 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 22:37:04,651 - INFO - root - test:auc = 0.8407924573338107
+2026-06-11 22:37:04,651 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_1/completed.sentinel
+2026-06-11 22:37:04,778 - INFO - root - Seed 2
+2026-06-11 22:37:04,781 - DEBUG - root - Start loading data
+2026-06-11 22:37:05,257 - DEBUG - root - Splitting dataset with Seed = 2.
+2026-06-11 22:37:05,258 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 22:37:05,258 - DEBUG - root - Training Model
+2026-06-11 22:37:05,264 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 22:37:05,391 - INFO - root - Epoch 0
+2026-06-11 22:37:45,878 - INFO - root - val:auc = 0.7766240344434595
+2026-06-11 22:37:45,878 - INFO - root - train:auc = 0.6373192517366868
+2026-06-11 22:37:45,884 - INFO - root - Epoch 1
+2026-06-11 22:38:23,637 - INFO - root - val:auc = 0.797771305559073
+2026-06-11 22:38:23,638 - INFO - root - train:auc = 0.8515553033293854
+2026-06-11 22:38:23,643 - INFO - root - Epoch 2
+2026-06-11 22:38:57,104 - INFO - root - val:auc = 0.8347473724199063
+2026-06-11 22:38:57,104 - INFO - root - train:auc = 0.8646454769743628
+2026-06-11 22:38:57,110 - INFO - root - Epoch 3
+2026-06-11 22:39:18,873 - INFO - root - val:auc = 0.8386729137647209
+2026-06-11 22:39:18,873 - INFO - root - train:auc = 0.9164127951256664
+2026-06-11 22:39:18,878 - INFO - root - Epoch 4
+2026-06-11 22:39:39,391 - INFO - root - val:auc = 0.852095732556667
+2026-06-11 22:39:39,392 - INFO - root - train:auc = 0.90709111916153
+2026-06-11 22:39:39,398 - INFO - root - Epoch 5
+2026-06-11 22:40:02,939 - INFO - root - val:auc = 0.8671647461061164
+2026-06-11 22:40:02,939 - INFO - root - train:auc = 0.9280392694291482
+2026-06-11 22:40:02,945 - INFO - root - Epoch 6
+2026-06-11 22:40:25,833 - INFO - root - val:auc = 0.8437381284031911
+2026-06-11 22:40:25,833 - INFO - root - train:auc = 0.9245461581256325
+2026-06-11 22:40:25,833 - INFO - root - Epoch 7
+2026-06-11 22:40:47,391 - INFO - root - val:auc = 0.8529821451183993
+2026-06-11 22:40:47,391 - INFO - root - train:auc = 0.9399018544346298
+2026-06-11 22:40:47,391 - INFO - root - Epoch 8
+2026-06-11 22:41:09,739 - INFO - root - val:auc = 0.8622261618336076
+2026-06-11 22:41:09,739 - INFO - root - train:auc = 0.9613480578827114
+2026-06-11 22:41:09,739 - INFO - root - Epoch 9
+2026-06-11 22:41:30,450 - INFO - root - val:auc = 0.8599468152462961
+2026-06-11 22:41:30,451 - INFO - root - train:auc = 0.954654806553494
+2026-06-11 22:41:30,451 - INFO - root - Epoch 10
+2026-06-11 22:41:53,744 - INFO - root - val:auc = 0.8708370267190073
+2026-06-11 22:41:53,744 - INFO - root - train:auc = 0.9574409461771286
+2026-06-11 22:41:53,750 - INFO - root - Epoch 11
+2026-06-11 22:42:18,114 - INFO - root - val:auc = 0.8577940990249462
+2026-06-11 22:42:18,114 - INFO - root - train:auc = 0.9685150998377429
+2026-06-11 22:42:18,114 - INFO - root - Epoch 12
+2026-06-11 22:42:40,397 - INFO - root - val:auc = 0.8576674686589845
+2026-06-11 22:42:40,397 - INFO - root - train:auc = 0.9697410843532043
+2026-06-11 22:42:40,397 - INFO - root - Epoch 13
+2026-06-11 22:43:01,918 - INFO - root - val:auc = 0.8671647461061163
+2026-06-11 22:43:01,918 - INFO - root - train:auc = 0.9691940962964809
+2026-06-11 22:43:01,918 - INFO - root - Epoch 14
+2026-06-11 22:43:24,297 - INFO - root - val:auc = 0.8604533367101431
+2026-06-11 22:43:24,297 - INFO - root - train:auc = 0.9781773696274954
+2026-06-11 22:43:24,297 - INFO - root - Epoch 15
+2026-06-11 22:43:48,328 - INFO - root - val:auc = 0.8736228947701659
+2026-06-11 22:43:48,328 - INFO - root - train:auc = 0.980879454475431
+2026-06-11 22:43:48,333 - INFO - root - Epoch 16
+2026-06-11 22:44:09,779 - INFO - root - val:auc = 0.8669114853741927
+2026-06-11 22:44:09,779 - INFO - root - train:auc = 0.984416550441655
+2026-06-11 22:44:09,779 - INFO - root - Epoch 17
+2026-06-11 22:44:30,730 - INFO - root - val:auc = 0.8698239837913132
+2026-06-11 22:44:30,730 - INFO - root - train:auc = 0.9858687373754098
+2026-06-11 22:44:30,731 - INFO - root - Epoch 18
+2026-06-11 22:44:50,777 - INFO - root - val:auc = 0.8727364822084336
+2026-06-11 22:44:50,777 - INFO - root - train:auc = 0.9870039854444637
+2026-06-11 22:44:50,777 - INFO - root - Epoch 19
+2026-06-11 22:45:15,685 - INFO - root - val:auc = 0.8617196403697607
+2026-06-11 22:45:15,685 - INFO - root - train:auc = 0.9881212872565731
+2026-06-11 22:45:15,685 - INFO - root - Best validation auc = 0.873623 on epoch 15
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 22:45:15,696 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 22:45:17,068 - INFO - root - test:auc = 0.8657012195121951
+2026-06-11 22:45:17,068 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_2/completed.sentinel
+2026-06-11 22:45:17,179 - INFO - root - Seed 3
+2026-06-11 22:45:17,182 - DEBUG - root - Start loading data
+2026-06-11 22:45:17,469 - DEBUG - root - Splitting dataset with Seed = 3.
+2026-06-11 22:45:17,469 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 22:45:17,470 - DEBUG - root - Training Model
+2026-06-11 22:45:17,476 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 22:45:17,506 - INFO - root - Epoch 0
+2026-06-11 22:45:39,730 - INFO - root - val:auc = 0.7851731601731601
+2026-06-11 22:45:39,730 - INFO - root - train:auc = 0.6835053424373575
+2026-06-11 22:45:39,736 - INFO - root - Epoch 1
+2026-06-11 22:46:13,293 - INFO - root - val:auc = 0.783685064935065
+2026-06-11 22:46:13,293 - INFO - root - train:auc = 0.8174588717124066
+2026-06-11 22:46:13,293 - INFO - root - Epoch 2
+2026-06-11 22:46:51,750 - INFO - root - val:auc = 0.764069264069264
+2026-06-11 22:46:51,751 - INFO - root - train:auc = 0.8957704117587839
+2026-06-11 22:46:51,751 - INFO - root - Epoch 3
+2026-06-11 22:47:29,492 - INFO - root - val:auc = 0.7888257575757576
+2026-06-11 22:47:29,492 - INFO - root - train:auc = 0.9088600239132434
+2026-06-11 22:47:29,497 - INFO - root - Epoch 4
+2026-06-11 22:48:08,546 - INFO - root - val:auc = 0.7897727272727272
+2026-06-11 22:48:08,546 - INFO - root - train:auc = 0.9369748074816677
+2026-06-11 22:48:08,551 - INFO - root - Epoch 5
+2026-06-11 22:48:42,758 - INFO - root - val:auc = 0.7884199134199135
+2026-06-11 22:48:42,758 - INFO - root - train:auc = 0.9283445458561824
+2026-06-11 22:48:42,758 - INFO - root - Epoch 6
+2026-06-11 22:49:04,223 - INFO - root - val:auc = 0.7479707792207793
+2026-06-11 22:49:04,223 - INFO - root - train:auc = 0.9476580717394415
+2026-06-11 22:49:04,223 - INFO - root - Epoch 7
+2026-06-11 22:49:29,619 - INFO - root - val:auc = 0.7769209956709957
+2026-06-11 22:49:29,619 - INFO - root - train:auc = 0.9479006250328273
+2026-06-11 22:49:29,619 - INFO - root - Epoch 8
+2026-06-11 22:49:54,016 - INFO - root - val:auc = 0.7767857142857143
+2026-06-11 22:49:54,016 - INFO - root - train:auc = 0.9552287410053049
+2026-06-11 22:49:54,017 - INFO - root - Epoch 9
+2026-06-11 22:50:15,856 - INFO - root - val:auc = 0.7832792207792207
+2026-06-11 22:50:15,856 - INFO - root - train:auc = 0.9733054534754871
+2026-06-11 22:50:15,856 - INFO - root - Epoch 10
+2026-06-11 22:50:37,885 - INFO - root - val:auc = 0.7666396103896104
+2026-06-11 22:50:37,885 - INFO - root - train:auc = 0.9702968220410082
+2026-06-11 22:50:37,885 - INFO - root - Epoch 11
+2026-06-11 22:51:04,571 - INFO - root - val:auc = 0.7712391774891775
+2026-06-11 22:51:04,571 - INFO - root - train:auc = 0.9692315772887231
+2026-06-11 22:51:04,572 - INFO - root - Epoch 12
+2026-06-11 22:51:25,938 - INFO - root - val:auc = 0.7762445887445887
+2026-06-11 22:51:25,938 - INFO - root - train:auc = 0.970970022981539
+2026-06-11 22:51:25,938 - INFO - root - Epoch 13
+2026-06-11 22:51:48,878 - INFO - root - val:auc = 0.7758387445887446
+2026-06-11 22:51:48,878 - INFO - root - train:auc = 0.9809548820841429
+2026-06-11 22:51:48,878 - INFO - root - Epoch 14
+2026-06-11 22:52:10,930 - INFO - root - val:auc = 0.7920725108225108
+2026-06-11 22:52:10,931 - INFO - root - train:auc = 0.9860901372529278
+2026-06-11 22:52:10,936 - INFO - root - Epoch 15
+2026-06-11 22:52:27,910 - INFO - root - val:auc = 0.7904491341991341
+2026-06-11 22:52:27,911 - INFO - root - train:auc = 0.9895266033070137
+2026-06-11 22:52:27,911 - INFO - root - Epoch 16
+2026-06-11 22:52:44,905 - INFO - root - val:auc = 0.7899080086580087
+2026-06-11 22:52:44,905 - INFO - root - train:auc = 0.9892305268133831
+2026-06-11 22:52:44,905 - INFO - root - Epoch 17
+2026-06-11 22:53:02,145 - INFO - root - val:auc = 0.8005952380952381
+2026-06-11 22:53:02,145 - INFO - root - train:auc = 0.9882115657334943
+2026-06-11 22:53:02,150 - INFO - root - Epoch 18
+2026-06-11 22:53:19,215 - INFO - root - val:auc = 0.7974837662337663
+2026-06-11 22:53:19,215 - INFO - root - train:auc = 0.9917887808816679
+2026-06-11 22:53:19,215 - INFO - root - Epoch 19
+2026-06-11 22:53:36,289 - INFO - root - val:auc = 0.7911255411255411
+2026-06-11 22:53:36,289 - INFO - root - train:auc = 0.9940916666666667
+2026-06-11 22:53:36,289 - INFO - root - Best validation auc = 0.800595 on epoch 17
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 22:53:36,297 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 22:53:36,298 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 22:53:37,756 - INFO - root - test:auc = 0.8707748627211714
+2026-06-11 22:53:37,756 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_3/completed.sentinel
+2026-06-11 22:53:37,894 - INFO - root - Seed 4
+2026-06-11 22:53:37,897 - DEBUG - root - Start loading data
+2026-06-11 22:53:38,189 - DEBUG - root - Splitting dataset with Seed = 4.
+2026-06-11 22:53:38,189 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 22:53:38,189 - DEBUG - root - Training Model
+2026-06-11 22:53:38,196 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 22:53:38,212 - INFO - root - Epoch 0
+2026-06-11 22:53:55,864 - INFO - root - val:auc = 0.8027210884353742
+2026-06-11 22:53:55,864 - INFO - root - train:auc = 0.6876532605101093
+2026-06-11 22:53:55,870 - INFO - root - Epoch 1
+2026-06-11 22:54:12,999 - INFO - root - val:auc = 0.8400693610777644
+2026-06-11 22:54:13,000 - INFO - root - train:auc = 0.8491432653095126
+2026-06-11 22:54:13,006 - INFO - root - Epoch 2
+2026-06-11 22:54:30,261 - INFO - root - val:auc = 0.8455382152861145
+2026-06-11 22:54:30,261 - INFO - root - train:auc = 0.8880238935605107
+2026-06-11 22:54:30,266 - INFO - root - Epoch 3
+2026-06-11 22:54:47,061 - INFO - root - val:auc = 0.8452714419100974
+2026-06-11 22:54:47,061 - INFO - root - train:auc = 0.9006071144074759
+2026-06-11 22:54:47,061 - INFO - root - Epoch 4
+2026-06-11 22:55:03,824 - INFO - root - val:auc = 0.8735494197679071
+2026-06-11 22:55:03,824 - INFO - root - train:auc = 0.9331801610604362
+2026-06-11 22:55:03,830 - INFO - root - Epoch 5
+2026-06-11 22:55:21,153 - INFO - root - val:auc = 0.8414032279578498
+2026-06-11 22:55:21,153 - INFO - root - train:auc = 0.9372381876102643
+2026-06-11 22:55:21,153 - INFO - root - Epoch 6
+2026-06-11 22:55:38,767 - INFO - root - val:auc = 0.849406429238362
+2026-06-11 22:55:38,768 - INFO - root - train:auc = 0.9570983034975207
+2026-06-11 22:55:38,768 - INFO - root - Epoch 7
+2026-06-11 22:55:56,117 - INFO - root - val:auc = 0.8458049886621316
+2026-06-11 22:55:56,117 - INFO - root - train:auc = 0.9451600356905902
+2026-06-11 22:55:56,117 - INFO - root - Epoch 8
+2026-06-11 22:56:13,840 - INFO - root - val:auc = 0.8534080298786182
+2026-06-11 22:56:13,840 - INFO - root - train:auc = 0.9630118144800541
+2026-06-11 22:56:13,840 - INFO - root - Epoch 9
+2026-06-11 22:56:37,910 - INFO - root - val:auc = 0.8388688808856876
+2026-06-11 22:56:37,911 - INFO - root - train:auc = 0.9662663311157069
+2026-06-11 22:56:37,911 - INFO - root - Epoch 10
+2026-06-11 22:56:59,117 - INFO - root - val:auc = 0.8518073896225157
+2026-06-11 22:56:59,118 - INFO - root - train:auc = 0.9691011765297085
+2026-06-11 22:56:59,118 - INFO - root - Epoch 11
+2026-06-11 22:57:21,110 - INFO - root - val:auc = 0.8650126717353608
+2026-06-11 22:57:21,110 - INFO - root - train:auc = 0.9646338698707776
+2026-06-11 22:57:21,110 - INFO - root - Epoch 12
+2026-06-11 22:57:41,845 - INFO - root - val:auc = 0.8564759237028146
+2026-06-11 22:57:41,846 - INFO - root - train:auc = 0.9729852530721893
+2026-06-11 22:57:41,846 - INFO - root - Epoch 13
+2026-06-11 22:58:05,499 - INFO - root - val:auc = 0.8599439775910365
+2026-06-11 22:58:05,500 - INFO - root - train:auc = 0.9784989841052183
+2026-06-11 22:58:05,500 - INFO - root - Epoch 14
+2026-06-11 22:58:27,493 - INFO - root - val:auc = 0.8634120314792584
+2026-06-11 22:58:27,493 - INFO - root - train:auc = 0.9824750051476814
+2026-06-11 22:58:27,493 - INFO - root - Epoch 15
+2026-06-11 22:58:51,796 - INFO - root - val:auc = 0.8691476590636253
+2026-06-11 22:58:51,796 - INFO - root - train:auc = 0.9851645833333333
+2026-06-11 22:58:51,796 - INFO - root - Epoch 16
+2026-06-11 22:59:15,261 - INFO - root - val:auc = 0.8619447779111644
+2026-06-11 22:59:15,261 - INFO - root - train:auc = 0.9816114683233137
+2026-06-11 22:59:15,261 - INFO - root - Epoch 17
+2026-06-11 22:59:38,211 - INFO - root - val:auc = 0.8694144324396426
+2026-06-11 22:59:38,211 - INFO - root - train:auc = 0.9824598872256805
+2026-06-11 22:59:38,211 - INFO - root - Epoch 18
+2026-06-11 23:00:00,697 - INFO - root - val:auc = 0.854875283446712
+2026-06-11 23:00:00,697 - INFO - root - train:auc = 0.986034150720059
+2026-06-11 23:00:00,697 - INFO - root - Epoch 19
+2026-06-11 23:00:24,945 - INFO - root - val:auc = 0.8684807256235827
+2026-06-11 23:00:24,945 - INFO - root - train:auc = 0.9886623302636275
+2026-06-11 23:00:24,945 - INFO - root - Best validation auc = 0.873549 on epoch 4
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:00:24,954 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:00:27,434 - INFO - root - test:auc = 0.8457142857142858
+2026-06-11 23:00:27,434 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_4/completed.sentinel
+2026-06-11 23:00:27,581 - INFO - root - Seed 5
+2026-06-11 23:00:27,585 - DEBUG - root - Start loading data
+2026-06-11 23:00:27,928 - DEBUG - root - Splitting dataset with Seed = 5.
+2026-06-11 23:00:27,929 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 23:00:27,929 - DEBUG - root - Training Model
+2026-06-11 23:00:27,939 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 23:00:28,011 - INFO - root - Epoch 0
+2026-06-11 23:00:53,699 - INFO - root - val:auc = 0.7974257715372239
+2026-06-11 23:00:53,699 - INFO - root - train:auc = 0.6499161122600686
+2026-06-11 23:00:53,705 - INFO - root - Epoch 1
+2026-06-11 23:01:16,536 - INFO - root - val:auc = 0.8262395787626152
+2026-06-11 23:01:16,536 - INFO - root - train:auc = 0.808328942610672
+2026-06-11 23:01:16,541 - INFO - root - Epoch 2
+2026-06-11 23:01:40,815 - INFO - root - val:auc = 0.8617814831066257
+2026-06-11 23:01:40,815 - INFO - root - train:auc = 0.8777230228834134
+2026-06-11 23:01:40,820 - INFO - root - Epoch 3
+2026-06-11 23:02:01,226 - INFO - root - val:auc = 0.9011262249524645
+2026-06-11 23:02:01,226 - INFO - root - train:auc = 0.8862187499999999
+2026-06-11 23:02:01,232 - INFO - root - Epoch 4
+2026-06-11 23:02:22,846 - INFO - root - val:auc = 0.8807956706157671
+2026-06-11 23:02:22,846 - INFO - root - train:auc = 0.9082254379284083
+2026-06-11 23:02:22,846 - INFO - root - Epoch 5
+2026-06-11 23:02:46,119 - INFO - root - val:auc = 0.8832821412900395
+2026-06-11 23:02:46,119 - INFO - root - train:auc = 0.9071852501394098
+2026-06-11 23:02:46,119 - INFO - root - Epoch 6
+2026-06-11 23:03:10,923 - INFO - root - val:auc = 0.8929354980254497
+2026-06-11 23:03:10,924 - INFO - root - train:auc = 0.9200102329663746
+2026-06-11 23:03:10,924 - INFO - root - Epoch 7
+2026-06-11 23:03:43,147 - INFO - root - val:auc = 0.8809419335966066
+2026-06-11 23:03:43,147 - INFO - root - train:auc = 0.9344104166666665
+2026-06-11 23:03:43,147 - INFO - root - Epoch 8
+2026-06-11 23:04:20,826 - INFO - root - val:auc = 0.8933742869679685
+2026-06-11 23:04:20,827 - INFO - root - train:auc = 0.9422107792226637
+2026-06-11 23:04:20,827 - INFO - root - Epoch 9
+2026-06-11 23:04:44,714 - INFO - root - val:auc = 0.8844522451367559
+2026-06-11 23:04:44,714 - INFO - root - train:auc = 0.9532865721476093
+2026-06-11 23:04:44,714 - INFO - root - Epoch 10
+2026-06-11 23:05:09,653 - INFO - root - val:auc = 0.8895714494661401
+2026-06-11 23:05:09,654 - INFO - root - train:auc = 0.9629595079510189
+2026-06-11 23:05:09,654 - INFO - root - Epoch 11
+2026-06-11 23:05:31,752 - INFO - root - val:auc = 0.8872312417727074
+2026-06-11 23:05:31,752 - INFO - root - train:auc = 0.9634645833333333
+2026-06-11 23:05:31,752 - INFO - root - Epoch 12
+2026-06-11 23:05:52,423 - INFO - root - val:auc = 0.8895714494661401
+2026-06-11 23:05:52,424 - INFO - root - train:auc = 0.9537166258665264
+2026-06-11 23:05:52,424 - INFO - root - Epoch 13
+2026-06-11 23:06:16,536 - INFO - root - val:auc = 0.8984934912973527
+2026-06-11 23:06:16,536 - INFO - root - train:auc = 0.9714304105515826
+2026-06-11 23:06:16,536 - INFO - root - Epoch 14
+2026-06-11 23:06:38,828 - INFO - root - val:auc = 0.8797718297498903
+2026-06-11 23:06:38,829 - INFO - root - train:auc = 0.97020625
+2026-06-11 23:06:38,829 - INFO - root - Epoch 15
+2026-06-11 23:06:55,619 - INFO - root - val:auc = 0.8885476086002633
+2026-06-11 23:06:55,620 - INFO - root - train:auc = 0.9728560359522703
+2026-06-11 23:06:55,620 - INFO - root - Epoch 16
+2026-06-11 23:07:12,688 - INFO - root - val:auc = 0.8913266052362148
+2026-06-11 23:07:12,688 - INFO - root - train:auc = 0.9695906942748693
+2026-06-11 23:07:12,688 - INFO - root - Epoch 17
+2026-06-11 23:07:30,202 - INFO - root - val:auc = 0.8841597191750769
+2026-06-11 23:07:30,202 - INFO - root - train:auc = 0.9730765091559324
+2026-06-11 23:07:30,202 - INFO - root - Epoch 18
+2026-06-11 23:07:47,060 - INFO - root - val:auc = 0.8879625566769052
+2026-06-11 23:07:47,060 - INFO - root - train:auc = 0.9807645665031064
+2026-06-11 23:07:47,060 - INFO - root - Epoch 19
+2026-06-11 23:08:05,530 - INFO - root - val:auc = 0.88635366388767
+2026-06-11 23:08:05,530 - INFO - root - train:auc = 0.9845533084139912
+2026-06-11 23:08:05,530 - INFO - root - Best validation auc = 0.901126 on epoch 3
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:08:05,539 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:08:07,071 - INFO - root - test:auc = 0.8994127202299138
+2026-06-11 23:08:07,071 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_5/completed.sentinel
+2026-06-11 23:08:07,218 - INFO - root - Seed 6
+2026-06-11 23:08:07,222 - DEBUG - root - Start loading data
+2026-06-11 23:08:07,510 - DEBUG - root - Splitting dataset with Seed = 6.
+2026-06-11 23:08:07,511 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 23:08:07,511 - DEBUG - root - Training Model
+2026-06-11 23:08:07,517 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 23:08:07,565 - INFO - root - Epoch 0
+2026-06-11 23:08:24,866 - INFO - root - val:auc = 0.821831075091807
+2026-06-11 23:08:24,866 - INFO - root - train:auc = 0.7094238142759599
+2026-06-11 23:08:24,871 - INFO - root - Epoch 1
+2026-06-11 23:08:45,985 - INFO - root - val:auc = 0.8371533493731796
+2026-06-11 23:08:45,986 - INFO - root - train:auc = 0.8305636787454969
+2026-06-11 23:08:45,991 - INFO - root - Epoch 2
+2026-06-11 23:09:07,161 - INFO - root - val:auc = 0.8679245283018868
+2026-06-11 23:09:07,161 - INFO - root - train:auc = 0.8835517842260776
+2026-06-11 23:09:07,167 - INFO - root - Epoch 3
+2026-06-11 23:09:34,036 - INFO - root - val:auc = 0.8577940990249462
+2026-06-11 23:09:34,036 - INFO - root - train:auc = 0.8909039340301487
+2026-06-11 23:09:34,036 - INFO - root - Epoch 4
+2026-06-11 23:09:58,408 - INFO - root - val:auc = 0.8781815879447891
+2026-06-11 23:09:58,408 - INFO - root - train:auc = 0.8836157361205945
+2026-06-11 23:09:58,414 - INFO - root - Epoch 5
+2026-06-11 23:10:23,756 - INFO - root - val:auc = 0.8613397492718754
+2026-06-11 23:10:23,757 - INFO - root - train:auc = 0.9249838199982712
+2026-06-11 23:10:23,757 - INFO - root - Epoch 6
+2026-06-11 23:10:48,663 - INFO - root - val:auc = 0.8727364822084336
+2026-06-11 23:10:48,664 - INFO - root - train:auc = 0.9176451209622922
+2026-06-11 23:10:48,664 - INFO - root - Epoch 7
+2026-06-11 23:11:10,053 - INFO - root - val:auc = 0.8899582119792326
+2026-06-11 23:11:10,053 - INFO - root - train:auc = 0.9421841722015978
+2026-06-11 23:11:10,059 - INFO - root - Epoch 8
+2026-06-11 23:11:38,605 - INFO - root - val:auc = 0.8888185386855769
+2026-06-11 23:11:38,606 - INFO - root - train:auc = 0.9534170609752005
+2026-06-11 23:11:38,606 - INFO - root - Epoch 9
+2026-06-11 23:12:05,280 - INFO - root - val:auc = 0.8802076738001772
+2026-06-11 23:12:05,280 - INFO - root - train:auc = 0.9542448524404924
+2026-06-11 23:12:05,280 - INFO - root - Epoch 10
+2026-06-11 23:12:34,101 - INFO - root - val:auc = 0.879827782702292
+2026-06-11 23:12:34,101 - INFO - root - train:auc = 0.9504536085957561
+2026-06-11 23:12:34,101 - INFO - root - Epoch 11
+2026-06-11 23:13:03,618 - INFO - root - val:auc = 0.8705837659870836
+2026-06-11 23:13:03,618 - INFO - root - train:auc = 0.9634119439046168
+2026-06-11 23:13:03,618 - INFO - root - Epoch 12
+2026-06-11 23:13:32,891 - INFO - root - val:auc = 0.894516905153856
+2026-06-11 23:13:32,892 - INFO - root - train:auc = 0.9587275307473984
+2026-06-11 23:13:32,898 - INFO - root - Epoch 13
+2026-06-11 23:13:57,814 - INFO - root - val:auc = 0.8821071292896037
+2026-06-11 23:13:57,814 - INFO - root - train:auc = 0.961203959420819
+2026-06-11 23:13:57,815 - INFO - root - Epoch 14
+2026-06-11 23:14:20,501 - INFO - root - val:auc = 0.8917310371026972
+2026-06-11 23:14:20,502 - INFO - root - train:auc = 0.9629177549957731
+2026-06-11 23:14:20,502 - INFO - root - Epoch 15
+2026-06-11 23:14:43,984 - INFO - root - val:auc = 0.8886919083196151
+2026-06-11 23:14:43,985 - INFO - root - train:auc = 0.9668675962280614
+2026-06-11 23:14:43,985 - INFO - root - Epoch 16
+2026-06-11 23:15:05,265 - INFO - root - val:auc = 0.8943902747878941
+2026-06-11 23:15:05,265 - INFO - root - train:auc = 0.9796311170420218
+2026-06-11 23:15:05,265 - INFO - root - Epoch 17
+2026-06-11 23:15:26,191 - INFO - root - val:auc = 0.8912245156388502
+2026-06-11 23:15:26,191 - INFO - root - train:auc = 0.9836907278767744
+2026-06-11 23:15:26,191 - INFO - root - Epoch 18
+2026-06-11 23:15:49,146 - INFO - root - val:auc = 0.8895783208813473
+2026-06-11 23:15:49,146 - INFO - root - train:auc = 0.9817544883958547
+2026-06-11 23:15:49,146 - INFO - root - Epoch 19
+2026-06-11 23:16:06,481 - INFO - root - val:auc = 0.8902114727111561
+2026-06-11 23:16:06,481 - INFO - root - train:auc = 0.9823667209412259
+2026-06-11 23:16:06,481 - INFO - root - Best validation auc = 0.894517 on epoch 12
+2026-06-11 23:16:06,489 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:16:06,489 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:16:06,489 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:16:06,489 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:16:06,489 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:16:06,490 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:16:07,814 - INFO - root - test:auc = 0.8941646882419093
+2026-06-11 23:16:07,814 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_6/completed.sentinel
+2026-06-11 23:16:07,941 - INFO - root - Seed 7
+2026-06-11 23:16:07,945 - DEBUG - root - Start loading data
+2026-06-11 23:16:08,233 - DEBUG - root - Splitting dataset with Seed = 7.
+2026-06-11 23:16:08,234 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 23:16:08,234 - DEBUG - root - Training Model
+2026-06-11 23:16:08,241 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 23:16:08,258 - INFO - root - Epoch 0
+2026-06-11 23:16:25,403 - INFO - root - val:auc = 0.7531578947368421
+2026-06-11 23:16:25,404 - INFO - root - train:auc = 0.6216277488097937
+2026-06-11 23:16:25,409 - INFO - root - Epoch 1
+2026-06-11 23:16:42,232 - INFO - root - val:auc = 0.7972368421052631
+2026-06-11 23:16:42,232 - INFO - root - train:auc = 0.8401611653494498
+2026-06-11 23:16:42,237 - INFO - root - Epoch 2
+2026-06-11 23:16:59,077 - INFO - root - val:auc = 0.8380263157894736
+2026-06-11 23:16:59,077 - INFO - root - train:auc = 0.8767364324801008
+2026-06-11 23:16:59,082 - INFO - root - Epoch 3
+2026-06-11 23:17:15,635 - INFO - root - val:auc = 0.8452631578947368
+2026-06-11 23:17:15,635 - INFO - root - train:auc = 0.8983811147270003
+2026-06-11 23:17:15,640 - INFO - root - Epoch 4
+2026-06-11 23:17:35,079 - INFO - root - val:auc = 0.8322368421052632
+2026-06-11 23:17:35,079 - INFO - root - train:auc = 0.8927816519448319
+2026-06-11 23:17:35,079 - INFO - root - Epoch 5
+2026-06-11 23:17:52,291 - INFO - root - val:auc = 0.8614473684210526
+2026-06-11 23:17:52,291 - INFO - root - train:auc = 0.9397086595728363
+2026-06-11 23:17:52,296 - INFO - root - Epoch 6
+2026-06-11 23:18:09,948 - INFO - root - val:auc = 0.8734210526315789
+2026-06-11 23:18:09,949 - INFO - root - train:auc = 0.9387156891401374
+2026-06-11 23:18:09,954 - INFO - root - Epoch 7
+2026-06-11 23:18:26,479 - INFO - root - val:auc = 0.8489473684210526
+2026-06-11 23:18:26,480 - INFO - root - train:auc = 0.9448731855984296
+2026-06-11 23:18:26,480 - INFO - root - Epoch 8
+2026-06-11 23:18:43,428 - INFO - root - val:auc = 0.8588157894736842
+2026-06-11 23:18:43,428 - INFO - root - train:auc = 0.9575681691708403
+2026-06-11 23:18:43,428 - INFO - root - Epoch 9
+2026-06-11 23:19:00,728 - INFO - root - val:auc = 0.8782894736842104
+2026-06-11 23:19:00,728 - INFO - root - train:auc = 0.9560541666666666
+2026-06-11 23:19:00,734 - INFO - root - Epoch 10
+2026-06-11 23:19:17,619 - INFO - root - val:auc = 0.856578947368421
+2026-06-11 23:19:17,620 - INFO - root - train:auc = 0.9596217576557944
+2026-06-11 23:19:17,620 - INFO - root - Epoch 11
+2026-06-11 23:19:35,019 - INFO - root - val:auc = 0.8748684210526315
+2026-06-11 23:19:35,020 - INFO - root - train:auc = 0.9638946269289942
+2026-06-11 23:19:35,020 - INFO - root - Epoch 12
+2026-06-11 23:19:52,098 - INFO - root - val:auc = 0.8656578947368421
+2026-06-11 23:19:52,099 - INFO - root - train:auc = 0.971551210304977
+2026-06-11 23:19:52,099 - INFO - root - Epoch 13
+2026-06-11 23:20:08,919 - INFO - root - val:auc = 0.8736842105263157
+2026-06-11 23:20:08,919 - INFO - root - train:auc = 0.97839971072886
+2026-06-11 23:20:08,919 - INFO - root - Epoch 14
+2026-06-11 23:20:25,796 - INFO - root - val:auc = 0.8756578947368421
+2026-06-11 23:20:25,796 - INFO - root - train:auc = 0.9794467532037484
+2026-06-11 23:20:25,796 - INFO - root - Epoch 15
+2026-06-11 23:20:42,490 - INFO - root - val:auc = 0.8605263157894737
+2026-06-11 23:20:42,490 - INFO - root - train:auc = 0.9795212589820855
+2026-06-11 23:20:42,490 - INFO - root - Epoch 16
+2026-06-11 23:20:59,099 - INFO - root - val:auc = 0.8686842105263158
+2026-06-11 23:20:59,099 - INFO - root - train:auc = 0.9854296962599357
+2026-06-11 23:20:59,099 - INFO - root - Epoch 17
+2026-06-11 23:21:16,780 - INFO - root - val:auc = 0.8660526315789473
+2026-06-11 23:21:16,781 - INFO - root - train:auc = 0.9856149594503849
+2026-06-11 23:21:16,781 - INFO - root - Epoch 18
+2026-06-11 23:21:33,758 - INFO - root - val:auc = 0.8668421052631579
+2026-06-11 23:21:33,758 - INFO - root - train:auc = 0.9828431979272388
+2026-06-11 23:21:33,758 - INFO - root - Epoch 19
+2026-06-11 23:21:50,729 - INFO - root - val:auc = 0.8731578947368421
+2026-06-11 23:21:50,729 - INFO - root - train:auc = 0.9849624060150375
+2026-06-11 23:21:50,729 - INFO - root - Best validation auc = 0.878289 on epoch 9
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:21:50,737 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:21:50,738 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:21:52,213 - INFO - root - test:auc = 0.892522711390636
+2026-06-11 23:21:52,213 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_7/completed.sentinel
+2026-06-11 23:21:52,358 - INFO - root - Seed 8
+2026-06-11 23:21:52,362 - DEBUG - root - Start loading data
+2026-06-11 23:21:52,652 - DEBUG - root - Splitting dataset with Seed = 8.
+2026-06-11 23:21:52,653 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 23:21:52,653 - DEBUG - root - Training Model
+2026-06-11 23:21:52,659 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 23:21:52,675 - INFO - root - Epoch 0
+2026-06-11 23:22:09,171 - INFO - root - val:auc = 0.8452056418158113
+2026-06-11 23:22:09,171 - INFO - root - train:auc = 0.7053080518934818
+2026-06-11 23:22:09,177 - INFO - root - Epoch 1
+2026-06-11 23:22:26,161 - INFO - root - val:auc = 0.8645253052032713
+2026-06-11 23:22:26,161 - INFO - root - train:auc = 0.8374389428924995
+2026-06-11 23:22:26,166 - INFO - root - Epoch 2
+2026-06-11 23:22:44,389 - INFO - root - val:auc = 0.8908379755837383
+2026-06-11 23:22:44,389 - INFO - root - train:auc = 0.8697078997161778
+2026-06-11 23:22:44,394 - INFO - root - Epoch 3
+2026-06-11 23:23:02,473 - INFO - root - val:auc = 0.8788668958160484
+2026-06-11 23:23:02,473 - INFO - root - train:auc = 0.9133351306256488
+2026-06-11 23:23:02,473 - INFO - root - Epoch 4
+2026-06-11 23:23:20,581 - INFO - root - val:auc = 0.8811188811188811
+2026-06-11 23:23:20,581 - INFO - root - train:auc = 0.9205369093618203
+2026-06-11 23:23:20,581 - INFO - root - Epoch 5
+2026-06-11 23:23:38,566 - INFO - root - val:auc = 0.8814744577456441
+2026-06-11 23:23:38,567 - INFO - root - train:auc = 0.9278597614542506
+2026-06-11 23:23:38,567 - INFO - root - Epoch 6
+2026-06-11 23:23:55,595 - INFO - root - val:auc = 0.8902453478724666
+2026-06-11 23:23:55,595 - INFO - root - train:auc = 0.9309876170341287
+2026-06-11 23:23:55,595 - INFO - root - Epoch 7
+2026-06-11 23:24:12,775 - INFO - root - val:auc = 0.8840820196752399
+2026-06-11 23:24:12,775 - INFO - root - train:auc = 0.9530778327082261
+2026-06-11 23:24:12,776 - INFO - root - Epoch 8
+2026-06-11 23:24:29,901 - INFO - root - val:auc = 0.8892971435344317
+2026-06-11 23:24:29,901 - INFO - root - train:auc = 0.961674010652263
+2026-06-11 23:24:29,901 - INFO - root - Epoch 9
+2026-06-11 23:24:47,111 - INFO - root - val:auc = 0.8889415669076687
+2026-06-11 23:24:47,111 - INFO - root - train:auc = 0.9635893628138492
+2026-06-11 23:24:47,111 - INFO - root - Epoch 10
+2026-06-11 23:25:04,751 - INFO - root - val:auc = 0.8761408083441982
+2026-06-11 23:25:04,751 - INFO - root - train:auc = 0.9706051377563005
+2026-06-11 23:25:04,752 - INFO - root - Epoch 11
+2026-06-11 23:25:22,391 - INFO - root - val:auc = 0.8889415669076686
+2026-06-11 23:25:22,392 - INFO - root - train:auc = 0.9726139352422842
+2026-06-11 23:25:22,392 - INFO - root - Epoch 12
+2026-06-11 23:25:40,011 - INFO - root - val:auc = 0.8748370273794002
+2026-06-11 23:25:40,011 - INFO - root - train:auc = 0.9803310206998616
+2026-06-11 23:25:40,011 - INFO - root - Epoch 13
+2026-06-11 23:25:57,858 - INFO - root - val:auc = 0.8776816403935048
+2026-06-11 23:25:57,859 - INFO - root - train:auc = 0.9779633979005143
+2026-06-11 23:25:57,859 - INFO - root - Epoch 14
+2026-06-11 23:26:14,607 - INFO - root - val:auc = 0.8917861799217731
+2026-06-11 23:26:14,608 - INFO - root - train:auc = 0.9709961610705995
+2026-06-11 23:26:14,613 - INFO - root - Epoch 15
+2026-06-11 23:26:31,362 - INFO - root - val:auc = 0.8909565011259927
+2026-06-11 23:26:31,362 - INFO - root - train:auc = 0.9838027098256521
+2026-06-11 23:26:31,362 - INFO - root - Epoch 16
+2026-06-11 23:26:48,219 - INFO - root - val:auc = 0.8858599028090554
+2026-06-11 23:26:48,219 - INFO - root - train:auc = 0.988118502965104
+2026-06-11 23:26:48,219 - INFO - root - Epoch 17
+2026-06-11 23:27:06,145 - INFO - root - val:auc = 0.8833708664217139
+2026-06-11 23:27:06,146 - INFO - root - train:auc = 0.9896271077135039
+2026-06-11 23:27:06,146 - INFO - root - Epoch 18
+2026-06-11 23:27:22,972 - INFO - root - val:auc = 0.8866895816048358
+2026-06-11 23:27:22,973 - INFO - root - train:auc = 0.9891419485903639
+2026-06-11 23:27:22,973 - INFO - root - Epoch 19
+2026-06-11 23:27:39,671 - INFO - root - val:auc = 0.8849116984710206
+2026-06-11 23:27:39,671 - INFO - root - train:auc = 0.9914892542364321
+2026-06-11 23:27:39,671 - INFO - root - Best validation auc = 0.891786 on epoch 14
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:27:39,680 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:27:39,681 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:27:40,988 - INFO - root - test:auc = 0.8526900664046619
+2026-06-11 23:27:40,988 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_8/completed.sentinel
+2026-06-11 23:27:41,086 - INFO - root - Seed 9
+2026-06-11 23:27:41,090 - DEBUG - root - Start loading data
+2026-06-11 23:27:41,378 - DEBUG - root - Splitting dataset with Seed = 9.
+2026-06-11 23:27:41,378 - DEBUG - root - Dataset size: 2026    Train size: 1620    Val size: 202    Test size: 204
+2026-06-11 23:27:41,378 - DEBUG - root - Training Model
+2026-06-11 23:27:41,384 - DEBUG - root - moleculeformer_mini(
+  (atom_Transformer): TransformerEncoderWithCLS(
+    (transformer_encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-1): 2 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=100, out_features=100, bias=True)
+          )
+          (linear1): Linear(in_features=100, out_features=200, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=200, out_features=100, bias=True)
+          (norm1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+  )
+  (GCN_atom): GCNOne(
+    (dropout): Dropout(p=0, inplace=False)
+    (initial_conv): GCNConv(133, 100)
+    (fnn): Linear(in_features=133, out_features=100, bias=True)
+    (conv1): GCNConv(100, 100)
+    (conv2): GCNConv(100, 100)
+  )
+  (fpn): FPN()
+  (graph_proj): Sequential(
+    (0): Linear(in_features=100, out_features=100, bias=True)
+    (1): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Dropout(p=0, inplace=False)
+  )
+  (fp_proj): Sequential(
+    (0): Linear(in_features=4411, out_features=100, bias=True)
+    (1): Dropout(p=0, inplace=False)
+  )
+  (Linear_out1): Linear(in_features=200, out_features=200, bias=True)
+  (Linear_out2): Linear(in_features=200, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+)
+2026-06-11 23:27:41,401 - INFO - root - Epoch 0
+2026-06-11 23:27:57,655 - INFO - root - val:auc = 0.8163265306122449
+2026-06-11 23:27:57,655 - INFO - root - train:auc = 0.6354619465308052
+2026-06-11 23:27:57,661 - INFO - root - Epoch 1
+2026-06-11 23:28:14,450 - INFO - root - val:auc = 0.8124583166599973
+2026-06-11 23:28:14,450 - INFO - root - train:auc = 0.8110582592725859
+2026-06-11 23:28:14,451 - INFO - root - Epoch 2
+2026-06-11 23:28:30,697 - INFO - root - val:auc = 0.8279311724689876
+2026-06-11 23:28:30,698 - INFO - root - train:auc = 0.8626301071122803
+2026-06-11 23:28:30,705 - INFO - root - Epoch 3
+2026-06-11 23:28:47,126 - INFO - root - val:auc = 0.8089902627717753
+2026-06-11 23:28:47,127 - INFO - root - train:auc = 0.9165920630051398
+2026-06-11 23:28:47,127 - INFO - root - Epoch 4
+2026-06-11 23:29:03,779 - INFO - root - val:auc = 0.8155262104841937
+2026-06-11 23:29:03,779 - INFO - root - train:auc = 0.9338708970594679
+2026-06-11 23:29:03,779 - INFO - root - Epoch 5
+2026-06-11 23:29:20,681 - INFO - root - val:auc = 0.8049886621315193
+2026-06-11 23:29:20,681 - INFO - root - train:auc = 0.9325728976896863
+2026-06-11 23:29:20,681 - INFO - root - Epoch 6
+2026-06-11 23:29:37,146 - INFO - root - val:auc = 0.8147258903561425
+2026-06-11 23:29:37,146 - INFO - root - train:auc = 0.9071012251695015
+2026-06-11 23:29:37,146 - INFO - root - Epoch 7
+2026-06-11 23:29:53,899 - INFO - root - val:auc = 0.8163265306122449
+2026-06-11 23:29:53,900 - INFO - root - train:auc = 0.9474034063829966
+2026-06-11 23:29:53,900 - INFO - root - Epoch 8
+2026-06-11 23:30:10,784 - INFO - root - val:auc = 0.8141923436041083
+2026-06-11 23:30:10,784 - INFO - root - train:auc = 0.963266833334727
+2026-06-11 23:30:10,784 - INFO - root - Epoch 9
+2026-06-11 23:30:26,822 - INFO - root - val:auc = 0.8152594371081766
+2026-06-11 23:30:26,823 - INFO - root - train:auc = 0.9662311482286065
+2026-06-11 23:30:26,823 - INFO - root - Epoch 10
+2026-06-11 23:30:43,309 - INFO - root - val:auc = 0.8103241296518607
+2026-06-11 23:30:43,310 - INFO - root - train:auc = 0.9711975016513515
+2026-06-11 23:30:43,310 - INFO - root - Epoch 11
+2026-06-11 23:30:59,676 - INFO - root - val:auc = 0.8191276510604242
+2026-06-11 23:30:59,677 - INFO - root - train:auc = 0.9754583333333333
+2026-06-11 23:30:59,677 - INFO - root - Epoch 12
+2026-06-11 23:31:15,588 - INFO - root - val:auc = 0.805655595571562
+2026-06-11 23:31:15,588 - INFO - root - train:auc = 0.9593031599483359
+2026-06-11 23:31:15,588 - INFO - root - Epoch 13
+2026-06-11 23:31:31,431 - INFO - root - val:auc = 0.8161931439242365
+2026-06-11 23:31:31,431 - INFO - root - train:auc = 0.9793029967448572
+2026-06-11 23:31:31,431 - INFO - root - Epoch 14
+2026-06-11 23:31:48,838 - INFO - root - val:auc = 0.8173936241163132
+2026-06-11 23:31:48,838 - INFO - root - train:auc = 0.981563385077949
+2026-06-11 23:31:48,838 - INFO - root - Epoch 15
+2026-06-11 23:32:05,769 - INFO - root - val:auc = 0.8139255702280912
+2026-06-11 23:32:05,769 - INFO - root - train:auc = 0.9856144984592896
+2026-06-11 23:32:05,769 - INFO - root - Epoch 16
+2026-06-11 23:32:22,021 - INFO - root - val:auc = 0.8212618380685608
+2026-06-11 23:32:22,021 - INFO - root - train:auc = 0.9856863263026755
+2026-06-11 23:32:22,021 - INFO - root - Epoch 17
+2026-06-11 23:32:38,257 - INFO - root - val:auc = 0.8172602374283047
+2026-06-11 23:32:38,257 - INFO - root - train:auc = 0.981478746835996
+2026-06-11 23:32:38,257 - INFO - root - Epoch 18
+2026-06-11 23:32:54,096 - INFO - root - val:auc = 0.8191276510604242
+2026-06-11 23:32:54,096 - INFO - root - train:auc = 0.9899459025497142
+2026-06-11 23:32:54,096 - INFO - root - Epoch 19
+2026-06-11 23:33:11,116 - INFO - root - val:auc = 0.81859410430839
+2026-06-11 23:33:11,117 - INFO - root - train:auc = 0.99076875
+2026-06-11 23:33:11,117 - INFO - root - Best validation auc = 0.827931 on epoch 2
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.cls_token.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.in_proj_bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.self_attn.out_proj.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.linear2.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.0.norm2.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.in_proj_bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.self_attn.out_proj.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.linear2.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: atom_Transformer.transformer_encoder.layers.1.norm2.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.initial_conv.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.initial_conv.lin.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.fnn.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.fnn.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.conv1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.conv1.lin.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.conv2.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: GCN_atom.conv2.lin.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: graph_proj.0.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: graph_proj.0.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: graph_proj.1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: graph_proj.1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: fp_proj.0.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: fp_proj.0.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: Linear_out1.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: Linear_out1.bias.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: Linear_out2.weight.
+2026-06-11 23:33:11,125 - DEBUG - root - Load parameter: Linear_out2.bias.
+2026-06-11 23:33:12,640 - INFO - root - test:auc = 0.8254545454545456
+2026-06-11 23:33:12,640 - DEBUG - root - Fold completed, sentinel written to model_save_moleculeformer_mini_random_auc_0_MMFF_Data_BreastCellLines_SK-BR-3/Seed_9/completed.sentinel
+2026-06-11 23:33:12,776 - INFO - root - Running 10 new folds in total (out of 10 configured).
+2026-06-11 23:33:12,780 - INFO - root - Seed 0,test:auc = [0.86160714]
+2026-06-11 23:33:12,780 - INFO - root - Seed 1,test:auc = [0.84079246]
+2026-06-11 23:33:12,780 - INFO - root - Seed 2,test:auc = [0.86570122]
+2026-06-11 23:33:12,780 - INFO - root - Seed 3,test:auc = [0.87077486]
+2026-06-11 23:33:12,780 - INFO - root - Seed 4,test:auc = [0.84571429]
+2026-06-11 23:33:12,781 - INFO - root - Seed 5,test:auc = [0.89941272]
+2026-06-11 23:33:12,781 - INFO - root - Seed 6,test:auc = [0.89416469]
+2026-06-11 23:33:12,781 - INFO - root - Seed 7,test:auc = [0.89252271]
+2026-06-11 23:33:12,781 - INFO - root - Seed 8,test:auc = [0.85269007]
+2026-06-11 23:33:12,781 - INFO - root - Seed 9,test:auc = [0.82545455]
+2026-06-11 23:33:12,781 - INFO - root - Label: auc 0.865+/-0.023
+2026-06-11 23:33:12,781 - INFO - root - Training ends at ('2026-06-11 23:33:12', 'Data/BreastCellLines/SK-BR-3.csv')
+2026-06-11 23:33:12,781 - INFO - root - Training for dataset Data/BreastCellLines/SK-BR-3.csv took 4502.83 seconds.
